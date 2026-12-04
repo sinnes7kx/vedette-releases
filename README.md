@@ -11,6 +11,8 @@ This repository only publishes the installers. The source code is private.
 ## Install
 
 1. Download `Vedette-Setup.exe` from the [latest release](https://github.com/sinnes7kx/vedette-releases/releases/latest).
+   If your browser blocks the .exe, download `Vedette-Setup-X.Y.Z.zip` instead and extract it: the
+   installer inside is the same file.
 2. Optional: check that the file is intact. The SHA-256 is in the release notes. In PowerShell:
 
    ```powershell
