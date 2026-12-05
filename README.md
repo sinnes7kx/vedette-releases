@@ -8,10 +8,7 @@ findings into issues and proves the ones it can with a harmless check. After a f
 fix. Everything runs and is stored on your own computer.
 
 Use it only on systems you own or have written permission to test. Vedette enforces the scope you
-declare, but it cannot prove that you were authorized. See [SECURITY.md](SECURITY.md).
-
-What is built and verified is listed in [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md). Product direction
-is in [ROADMAP.md](ROADMAP.md), and the changes are in [CHANGELOG.md](CHANGELOG.md).
+declare, but it cannot prove that you were authorized.
 
 ## What it does
 
