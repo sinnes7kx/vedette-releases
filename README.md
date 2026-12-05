@@ -59,10 +59,6 @@ once by hand; later versions announce themselves.
 **Requirements:** Windows 10 or 11 (64-bit) and Microsoft Edge. Optional scanning tools (nmap, ZAP,
 the browser engine and others) are installed later from **System & tools**.
 
-Details, data locations, moving to another drive and uninstalling:
-[packaging/desktop/README.md](packaging/desktop/README.md). How a release is published:
-[Releasing an update](packaging/desktop/README.md#releasing-an-update).
-
 ## Getting started
 
 1. Open **Testing Lab** to try the guided exercises and the local Acme Office storefront.
@@ -71,9 +67,7 @@ Details, data locations, moving to another drive and uninstalling:
    verified against a pinned SHA-256 hash.
 3. Prove the issues, record fixes with **Check fixes**, and export a signed report from
    **Findings & reports**.
-
-The [Terraform runbook](deployment/aws/README.md) covers the private AWS deployment.
-
+   
 ## Review API traffic captured in ZAP
 
 In an active engagement, open **Import findings, review traffic, or review a Terraform plan**. Choose
@@ -122,6 +116,6 @@ both on every pull request.
 The UI talks only to the local API on 127.0.0.1, which requires a per-installation token and refuses
 requests from other websites. The API holds the scope gate, the job engine, the tool adapters, the
 proof checks and the report signer; data lives in a local SQLite database changed only through
-migrations. See [ARCHITECTURE.md](ARCHITECTURE.md).
+migrations.
 
 The earlier Tkinter app was removed from this repository; git history keeps it.
