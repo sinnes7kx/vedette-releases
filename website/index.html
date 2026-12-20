@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vedette — Local-first security reporting for Windows</title>
+  <meta name="description" content="Organize authorized assessment findings, track fixes and deliver clear client reports in Vedette for Windows.">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style_structured.css">
+  <script defer src="site.js"></script>
+</head>
+
+<body id="top">
+<div class="cursor-light" aria-hidden="true"></div>
+<div id="arg-toast" role="status" aria-live="polite"></div>
+
+<button id="scout" popovertarget="scout-guide" aria-label="Scout website guide">
+  <span class="face" aria-hidden="true"><span class="scout-eyes"></span></span>
+</button>
+
+<aside id="scout-guide" popover aria-label="Scout website guide">
+  <strong>Hi, I’m Scout.</strong>
+  <p>I can show you around. Inside Vedette, look for me on Overview for a summary of what changed and what needs attention.</p>
+  <a href="#tour" data-view="overview">See Scout in Vedette</a>
+  <a href="#tour" data-view="proxy">HTTP history</a>
+  <a href="#workbench">Visual workflows</a>
+  <a href="#tour" data-view="studio">Report Studio</a>
+  <a href="#plans">Compare plans</a>
+  <a href="#guide">Getting started</a>
+  <div id="arg-guide"><p>Some signals are visible only through the flashlight.</p><span id="arg-status" aria-live="polite"></span><p id="arg-reward" hidden></p></div></aside>
+
+<header>
+  <a href="#top"><p class="brand"><img src="mark.svg" alt="">Vedette</p></a>
+  <nav id="links">
+    <a href="#workbench">Product</a>
+    <a href="#plans">Plans</a>
+    <a href="#guide">Support</a>
+  </nav>
+  <div class="header-actions">
+    <button id="open-palette" type="button" aria-label="Search Vedette website" aria-haspopup="dialog" title="Search — Ctrl/⌘ K"><span class="search-icon" aria-hidden="true"></span><kbd>Ctrl K</kbd></button>
+    <a class="button" href="#download">Availability</a>
+  </div>
+  <button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="links">☰</button>
+</header>
+
+<main>
+<section class="intro">
+  <div class ="intro-text">
+    <small>LOCAL-FIRST SECURITY FOR WINDOWS</small>
+    <h1 class="intro-h1">Prove it. Fix it.<br><em>Prove the fix.</em></h1>
+    <p class="intro-p">Vedette is a local-first security assessment workspace for Windows. Review HTTP traffic, track findings, verify fixes and create client-ready reports.</p>
+    <div class="actions">
+      <a class="button primary" href="#workbench">Explore Vedette
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+      </a>
+      <a class="button" href="#plans">Compare plans</a>
+    </div>
+  </div>
+
+  <div class="art">
+    <span class="orbit" aria-hidden="true"></span>
+    <span class="radar-sweep" aria-hidden="true"></span>
+    <span class="radar" aria-hidden="true"></span>
+    <img src="mark.svg" alt="">
+    <span class="secret arg-clue arg-first" data-fragment="0" aria-hidden="true">01 / THE</span>
+  </div>
+</section>
+
+<section id="workbench" class="showcase" aria-labelledby="workbench-title">
+  <div class="section-head">
+    <div><h2 id="workbench-title">The Workbench.</h2><p>Connect retests, comparisons and notifications in one visual workflow.</p></div>
+  </div>
+
+  <button class="workbench-preview product-window" aria-label="Enlarge Workbench screenshot" aria-haspopup="dialog">
+    <img src="workbench.png" srcset="workbench@2x.webp 2x" width="1920" height="1016" alt="Vedette Workbench visual workflow editor" draggable="false">
+  </button>
+
+  <span class="arg-clue arg-second" data-fragment="1" aria-hidden="true">02 / OWL</span>
+</section>
+
+<section id="tour" class="showcase" aria-labelledby="tour-title">
+  <div class="section-head">
+    <div><h2 id="tour-title">Explore the workspace.</h2><p>See how Vedette organizes your assessment in one place.</p></div>
+  </div>
+  <select id="screen-picker" aria-label="Choose a Vedette screen"></select>
+  <div class="tour-navigation">
+  <div class="screens" role="group" aria-label="Choose a screen">
+    <button data-screen="proxy" aria-pressed="true" data-caption="Review the HTTP history of a local demo and see a request alongside its response.">Proxy</button>
+    <button data-screen="overview" aria-pressed="false" data-caption="See active engagements, work in progress and Scout’s summary of what changed.">Overview</button>
+    <button class="secondary-screen" data-screen="scope" aria-pressed="false" data-caption="See which engagements are active, who authorized each one and how many systems are in scope.">Engagements</button>
+    <button class="secondary-screen" data-screen="scans" aria-pressed="false" data-caption="Compare completed runs and review results from Vedette’s built-in benchmark.">Scans</button>
+    <button data-screen="review" aria-pressed="false" data-caption="Filter findings by severity or review status, then compare the latest results with earlier runs.">Findings</button>
+    <button class="secondary-screen" data-screen="lab" aria-pressed="false" data-caption="Explore lessons and guided exercises with fictional sites and data on your PC.">Testing Lab</button>
+    <button data-screen="studio" aria-pressed="false" data-caption="Choose a report or retest letter, add your executive summary and preview the client’s copy.">Report Studio</button>
+  </div>
+  <details class="more-screens"><summary>More views</summary><div class="more-options"></div></details>
+  </div>
+  <button class="preview product-window" aria-label="Enlarge Vedette screenshot" aria-haspopup="dialog">
+    <img src="proxy.png" srcset="proxy@2x.webp 2x" width="1920" height="1014" alt="Vedette Proxy showing HTTP history for a local demo" loading="lazy" draggable="false">
+  </button>
+  <div class="tour-bar">
+    <p aria-live="polite"></p>
+    <div class="steps">
+      <button data-step="-1" aria-label="Previous screenshot">←</button>
+      <button data-step="1" aria-label="Next screenshot">→</button>
+    </div>
+  </div>
+</section>
+<dialog id="image-viewer" aria-labelledby="viewer-title">
+  <div class="tour-bar">
+    <strong id="viewer-title" aria-live="polite"></strong>
+    <div class="steps">
+      <button data-step="-1" aria-label="Previous screenshot">←</button>
+      <button data-step="1" aria-label="Next screenshot">→</button>
+      <button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+      <button id="zoom" aria-label="Fit or actual size" title="Fit or actual size" aria-pressed="false">Fit</button>
+      <button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+      <button id="close" aria-label="Close screenshot" autofocus>×</button>
+    </div>
+  </div>
+  <div class="canvas" tabindex="0"><img alt="" draggable="false"></div>
+</dialog>
+</main>
+<dialog id="command-palette" aria-label="Search Vedette">
+  <div class="palette-search"><span class="search-icon" aria-hidden="true"></span><input id="palette-input" type="search" placeholder="Find a page or feature…" autocomplete="off" aria-label="Search pages and features" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="palette-results"><button type="button" id="palette-close" aria-label="Close search"><kbd>Esc</kbd></button></div>
+  <div id="palette-results" role="listbox" aria-label="Search results"></div>
+  <div class="palette-footer"><span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span><span><kbd>↵</kbd> Open</span></div>
+</dialog>
+<section id="features" class="features">
+<article>
+<h3>
+<svg viewBox="0 0 24 24" fill="none" stroke="#c49aff" stroke-width="1.6" stroke-linejoin="round">
+<path d="M12 2L3 6V12Q4 19 12 22Q20 19 21 12V6Z M8 12l3 3 5-6"/>
+</svg>Scout’s briefing</h3>
+<p>Open a project to see what’s changed since your last report and which findings still need review.</p>
+</article>
+<article>
+<h3>
+<svg viewBox="0 0 24 24" fill="none" stroke="#c49aff" stroke-width="1.6" stroke-linejoin="round">
+<path d="M3 12a9 9 0 1 0 3-7L3 8M3 3v5h5M8 12l3 3 5-6"/>
+</svg>Retest letters</h3>
+<p>Compare the latest results with the original findings and give clients a letter showing which fixes held.</p>
+</article>
+<article>
+<h3>
+<svg viewBox="0 0 24 24" fill="none" stroke="#c49aff" stroke-width="1.6" stroke-linejoin="round">
+<path d="M5 2h10l5 5v15H5ZM14 2v6h6M9 12h7M9 16h5"/>
+</svg>Signed reports</h3>
+<p>Give clients a way to verify the documents you send with Team.</p>
+</article>
+</section>
+
+<section class="story" id="report">
+  <div>
+    <small>CLIENT REPORTING</small>
+    <h2>Give every finding<br>a clear next step.</h2>
+    <p>Start with a plain-language summary for decision makers. Give engineers the evidence and fix plan in the same document.</p>
+    <a href="report@2x.webp" data-report-link>Open sample page ↗</a>
+  </div>
+  <figure><button class="report-preview" type="button" aria-label="Enlarge sample report" aria-haspopup="dialog"><img loading="lazy" src="report.png" srcset="report@2x.webp 2x" alt="Vedette sample assessment report with an executive summary and coverage limitations" draggable="false"></button></figure>
+  <span class="arg-clue arg-third" data-fragment="2" aria-hidden="true">03 / REMEMBERS</span>
+</section>
+<section class="stack" id="plans">
+  <small>PLANS</small>
+  <h2>Choose how you report.</h2>
+  <div class="grid">
+    <article>
+      <h3>Scout</h3><p>Free for individual projects.</p>
+      <ul><li>One active engagement</li><li>HTML reports</li><li>Recovery and audit history</li></ul>
+    </article>
+    <article>
+      <h3>Pro</h3><p>For independent consultants.</p>
+      <ul><li>Everything in Scout</li><li>PDF and Word exports</li><li>Custom logo and colours</li><li>Fix plans and CVSS scores</li></ul>
+    </article>
+    <article>
+      <h3>Team</h3><p>For firms delivering client work.</p>
+      <ul><li>Everything in Pro</li><li>White-label reports</li><li>Document signatures</li><li>CSV and JSON Lines audit exports</li></ul>
+    </article>
+  </div>
+</section>
+<section id="guide">
+  <div><small>GETTING STARTED</small><h2>Before you install.</h2></div>
+  <div class="questions">
+    <details open><summary>What do I need to run Vedette?</summary>
+      <p>Use a 64-bit Windows 10 or 11 PC with Microsoft Edge. The installer includes Python and installs for your Windows account.</p></details>
+    <details><summary>Where does my work live?</summary>
+      <p>Vedette stores engagement data on your computer. You choose when to export a report or share it with a client. Optional integrations can send data to services you configure.</p></details>
+    <details><summary>How do I activate a paid plan?</summary>
+      <p>Open System → Licence and import your Pro or Team licence file. Vedette checks the signature offline. If your licence expires, the app returns to Scout.</p></details>
+    <details><summary>How do I get updates?</summary>
+      <p>Open System → Updates and choose Check for updates. You can also enable checks at startup. Review the release notes before installing.</p></details>
+    <details><summary>What permissions do I need?</summary>
+      <p>Only assess systems you own or have explicit written permission to test. Record the approved scope and time window for each engagement. Read the <a href="EULA.txt">licence agreement</a>.</p></details>
+  </div>
+</section>
+<section id="download">
+  <div><small>VEDETTE FOR WINDOWS</small><h2>Windows 10 and 11</h2>
+    <p>Public downloads are currently unavailable. Explore a sample report directly in your browser.</p>
+  </div>
+  <a class="button primary" href="report@2x.webp" data-report-link>Open sample report ↗</a>
+</section>
+<footer>
+  <b class="brand"><img src="mark.svg" alt="">Vedette</b>
+  <a href="EULA.txt">Licence agreement</a>
+  <a href="#guide">Getting started</a>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>

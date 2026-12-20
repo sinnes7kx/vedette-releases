@@ -1,0 +1,37 @@
+﻿VEDETTE END USER LICENCE AGREEMENT
+
+Copyright (c) 2026 Daniel Lindesjö ("the Licensor"). All rights reserved.
+
+Please read this agreement before installing Vedette. By installing or using Vedette you agree to it. If you do not agree, do not install or use Vedette.
+
+1. LICENCE
+The Licensor grants you a personal, non-exclusive, non-transferable licence to install and use Vedette on computers you own or control, for the edition you are entitled to (Community, Pro or Business), under the terms of this agreement. Vedette is licensed, not sold. The Licensor keeps all rights not expressly granted.
+
+2. AUTHORISED SECURITY TESTING ONLY
+Vedette is a tool for authorised security assessment. You may use it only against systems you own or that you have explicit, written permission to test, within the scope and time of that permission. You are solely responsible for obtaining that permission and for all consequences of your use, including any change to a system you test. Using Vedette against systems without authorisation is prohibited and may be a crime.
+
+3. RESTRICTIONS
+You may not, except as expressly permitted by applicable law that cannot be excluded by contract:
+(a) copy, modify, translate or create derivative works of Vedette;
+(b) decompile, disassemble or reverse engineer Vedette;
+(c) sell, rent, lease, lend, sublicense, distribute or otherwise make Vedette available to third parties;
+(d) remove, bypass or tamper with licence keys, edition limits, copyright notices or other protection;
+(e) use Vedette to build a competing product.
+
+4. THIRD-PARTY COMPONENTS
+Vedette uses and can install third-party components (for example Python libraries, Playwright, OWASP ZAP, Nmap and others). Those components are licensed under their own terms, which apply to them instead of this agreement.
+
+5. UPDATES AND ACTIVATION
+Vedette may check for updates and validate licence keys. Paid editions may require a valid licence key.
+
+6. NO WARRANTY
+Vedette is provided "as is", without warranty of any kind, express or implied, including fitness for a particular purpose and non-infringement. Security testing cannot find every weakness; a clean result does not mean a system is secure.
+
+7. LIMITATION OF LIABILITY
+To the extent permitted by law, the Licensor is not liable for any indirect, incidental, special or consequential damages, loss of data, loss of profit or business interruption arising from the use of, or inability to use, Vedette. The Licensor's total liability is limited to the amount you paid for Vedette in the twelve months before the claim. Nothing in this agreement limits liability that cannot be limited by law.
+
+8. TERMINATION
+This licence ends automatically if you breach this agreement. You must then stop using Vedette and delete all copies.
+
+9. GOVERNING LAW
+This agreement is governed by the laws of Sweden. Disputes are settled by Swedish courts, unless mandatory consumer protection law where you live says otherwise.
