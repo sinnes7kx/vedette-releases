@@ -26,7 +26,7 @@
       <circle r="54" opacity=".25"/>
       <path d="M-151 0h32m238 0h32M0-151v32M0 119v32" opacity=".7"/>
     </g>
-    <path d="M0 0L-107-107A151 151 0 0 1 0-151Z" fill="#c2afff" opacity=".08"/>
+    <path transform="rotate(45)" d="M0 0L-107-107A151 151 0 0 1 0-151Z" fill="#c2afff" opacity=".08"/>
     <g fill="#e1d7ff">
       <circle cx="-107" cy="-107" r="3"/><circle cx="131" cy="-75" r="2"/>
       <circle cx="107" cy="107" r="3"/><circle cx="-118" cy="48" r="2"/>

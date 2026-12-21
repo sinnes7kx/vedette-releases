@@ -1582,7 +1582,13 @@ header {
 
 .radar-sweep {
   background: conic-gradient(from 0deg,transparent 0deg 290deg,#b79bd300 302deg,#b79bd311 351deg,#d9c5ff2b 359deg,transparent 360deg);
+  /* Start one eighth of a turn in so contact timing follows the sweep. */
   animation-duration: 25s;
+  animation-delay: -3.125s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar-sweep { transform: rotate(45deg); }
 }
 
 .blip {
