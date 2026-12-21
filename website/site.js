@@ -28,6 +28,15 @@ screens.filter(button => button.classList.contains('secondary-screen')).forEach(
   more.querySelector('.more-options').append(button)
   button.addEventListener('click', () => { more.open = false })
 })
+// Connect only the visible choices, after secondary screens move to More views.
+for (const row of document.querySelectorAll('.screens, .vedette-compare')) {
+  for (const button of row.querySelectorAll('button + button')) {
+    const link = document.createElement('span')
+    link.className = 'connector'
+    link.setAttribute('aria-hidden', 'true')
+    button.before(link)
+  }
+}
 const picker = document.querySelector('#screen-picker')
 const preview = document.querySelector('.preview')
 const workbench = document.querySelector('.workbench-preview')
