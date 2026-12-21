@@ -236,11 +236,10 @@ main {
 
 .kali {
   display: flex;
-  justify-content: flex-start;
   margin: 0 0 5px;
-  font-size: clamp(11px, 1.2vw, 10.5px);
+  font-size: clamp(11px, 1.2vw, 10px);
   letter-spacing: .13em;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .intro small::before {
