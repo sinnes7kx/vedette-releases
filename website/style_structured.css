@@ -325,7 +325,7 @@ main {
 
 .radar-sweep {
   background: conic-gradient(from 0deg,transparent 0deg 290deg,#b79bd300 302deg,#b79bd316 351deg,#d9c5ff30 359deg,transparent 360deg);
-  animation: sweep 19s linear infinite;
+  animation: sweep 13s linear infinite;
   mask-image: radial-gradient(circle,transparent 0 30%,#000 46% 100%);
   z-index: -1;
 }
