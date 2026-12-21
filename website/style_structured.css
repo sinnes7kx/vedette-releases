@@ -2651,7 +2651,7 @@ header .brand { justify-self: start; }
   position: relative;
   isolation: isolate;
   padding-block: clamp(52px,6vw,88px);
-  grid-template-columns: .85fr 1.15fr;
+  grid-template-columns: 1.15fr .85fr;
   gap: 3%;
 }
 .intro::before {
@@ -2662,18 +2662,18 @@ header .brand { justify-self: start; }
   background:
     linear-gradient(#bca8ff0b 1px,transparent 1px) center / 46px 46px,
     linear-gradient(90deg,#bca8ff0b 1px,transparent 1px) center / 46px 46px,
-    radial-gradient(ellipse at 29% 50%,#7861f027,transparent 55%);
-  mask-image: radial-gradient(ellipse 52% 58% at 29% 50%,black 22%,transparent 100%);
+    radial-gradient(ellipse at 71% 50%,#7861f027,transparent 55%);
+  mask-image: radial-gradient(ellipse 52% 58% at 71% 50%,black 22%,transparent 100%);
   z-index: -1;
 }
-.intro .art { width: min(94%, 29vw, 382px); }
+.intro .art { order: 0; width: min(94%, 29vw, 382px); }
 .dial { position: absolute; width: 100%; color: #b9a7ff99; pointer-events: none; }
 .dial g { color: #dfd6ff; filter: drop-shadow(0 0 5px #a88aff); }
 .orbit {
   border-color: #bca9ff44;
   background: repeating-radial-gradient(circle,transparent 0 19.7%,#bca9ff33 19.9% 20.1%,transparent 20.3% 29.8%);
 }
-.art img { width: 44%; filter: drop-shadow(0 0 16px #b39cff85); }
+.art img { opacity: .84; width: 44%; filter: drop-shadow(0 0 16px #b39cff85); }
 .radar-sweep { background: conic-gradient(transparent 283deg,#a58cff06 306deg,#ab90ff33 359deg,#e1daff80); }
 .intro small::before { display: none; }
 .intro small, section small {
@@ -2683,18 +2683,28 @@ header .brand { justify-self: start; }
   font-size: 10.5px;
   font-weight: 600;
 }
-.intro .intro-h1 {
-  font-size: clamp(48px,5.3vw,76px);
-  font-weight: 500;
-  letter-spacing: -.04em;
-  line-height: 1.07;
+.intro .intro-h1, .intro .tagline {
+  font-family: "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+  font-weight: 300;
+  letter-spacing: .005em;
+  line-height: 1.12;
+  color: #f8f7ff;
 }
-.intro h1 em {
-  font-family: Georgia, serif;
+.intro .intro-h1 {
+  font-size: clamp(76px,7vw,106px);
+  text-shadow: 0 0 6px #b19dff66, 0 0 18px #b19dff59;
+}
+.intro .tagline {
+  margin: 12px 0 0;
+  font-size: clamp(24px,2.4vw,36px);
+  letter-spacing: .0125em;
+}
+.tagline em { color: #cbbeff; white-space: nowrap; }
+.intro .intro-text small {
+  order: 1;
+  margin: 28px 0 0;
   font-weight: 400;
-  font-style: italic;
-  letter-spacing: -.04em;
-  color: #cbbfff;
+  letter-spacing: .18em;
 }
 .intro .intro-p { max-width: 485px; text-wrap: balance; line-height: 1.65; }
 .intro .button, #download .button {
@@ -2714,7 +2724,7 @@ header .brand { justify-self: start; }
 }
 
 /* Product sections */
-h2, #report h2 { font-weight: 500; letter-spacing: -.04em; }
+h2, #report h2 { font-weight: 300; letter-spacing: .005em; }
 .section-head { gap: 12px; }
 .section-head small { display: block; margin-bottom: 10px; }
 #workbench { border-top: 1px solid var(--line); padding-top: 44px; }
@@ -2753,11 +2763,12 @@ h2, #report h2 { font-weight: 500; letter-spacing: -.04em; }
 }
 @media(max-width:850px) {
   .intro { grid-template-columns: 1fr; gap: 24px; padding-block: 34px 46px; }
-  .intro .art { width: clamp(160px,42vw,224px); }
+  .intro .art { order: -1; width: clamp(160px,42vw,224px); }
   .intro::before { mask-image: radial-gradient(ellipse 65% 36% at 50% 24%,black,transparent); }
-  .intro .intro-h1 { font-size: clamp(38px,10.6vw,58px); }
+  .intro .intro-h1 { font-size: clamp(56px,16vw,84px); }
+  .intro .tagline { font-size: clamp(18px,5.25vw,28px); }
   .intro .intro-p { margin-top: 16px; }
-  .intro small { font-size: 9px; letter-spacing: .1em; }
+  .intro .intro-text small { font-size: 9px; letter-spacing: .12em; margin-top: 21px; }
   .intro .button { padding-inline: 12px; font-size: 13px; }
   .expand span { display: none; }
   .expand { padding: 12px; }
