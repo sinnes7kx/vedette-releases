@@ -33,9 +33,11 @@ In the [sample assessment](website/report@2x.webp), five issues were reported. O
 
 | Plan | Designed for | Included |
 | --- | --- | --- |
-| **Scout** | Individual projects | One active engagement, HTML reports, recovery and audit history. Free for individual use. |
-| **Pro** | Independent consultants | Everything in Scout, plus PDF and Word exports, custom branding, fix plans and CVSS scores. |
-| **Team** | Firms delivering client work | Everything in Pro, plus white-label reports, document signatures and audit exports in CSV and JSON Lines. |
+| **Scout** | Individual projects | One active engagement, one recorded login per engagement, one scan at a time, HTML reports, recovery and audit history. Free for individual use. |
+| **Pro** | Independent consultants | Scout features with unlimited engagements and recorded logins, Workbench, imports, integrations and retests. Includes PDF and Word reports, custom logos and colours, fix plans, CVSS scores and retest letters. |
+| **Team** | Firms delivering client work | Pro features plus white-label reports, document signatures, scheduling, CI, signed webhooks, findings exports and audit exports in CSV or JSON Lines. |
+
+Pro reports keep the Vedette mark. Team can remove it when you set your own branding. Shared seats are currently unavailable.
 
 ## Windows and data storage
 

@@ -99,10 +99,12 @@ function selectScreen(index) {
     image.getAnimations().forEach(animation => animation.cancel())
     if(image===viewImage) image.src=screen.dataset.screen+'@2x.webp'
     else {image.src=screen.dataset.screen+'.png';image.srcset=screen.dataset.screen+'@2x.webp 2x'}
-    image.alt = 'Vedette ' + screen.textContent + ' — ' + screen.dataset.caption
+    image.alt = screen.dataset.alt
     if (!reduceMotion.matches && image === preview.querySelector('img')) image.animate([{opacity:.55},{opacity:1}], {duration:420,easing:'ease-out'})
   }
-  document.querySelector('#tour .tour-bar p').textContent = screen.dataset.caption
+  document.querySelector('#screen-heading').textContent = screen.dataset.heading
+  document.querySelector('#screen-caption').textContent = screen.dataset.caption
+  preview.setAttribute('aria-label', 'Enlarge ' + screen.textContent + ' screenshot')
   if (!viewer.classList.contains('single-view')) document.querySelector('#viewer-title').textContent = screen.textContent
   resetZoom()
 }
@@ -124,7 +126,7 @@ preview.addEventListener('click', () => {
 workbench.addEventListener('click', () => {
   setViewerMode('workbench')
   canvas.querySelector('img').src = 'workbench@2x.webp'
-  canvas.querySelector('img').alt = 'Vedette Workbench visual workflow editor'
+  viewImage.alt = workbench.querySelector('img').alt
   document.querySelector('#viewer-title').textContent = 'Workbench'
   resetZoom()
   viewer.showModal()
@@ -133,7 +135,7 @@ workbench.addEventListener('click', () => {
 function openReport() {
   setViewerMode('report')
   viewImage.src='report@2x.webp'
-  viewImage.alt='Vedette sample assessment report'
+  viewImage.alt = document.querySelector('.report-preview img').alt
   document.querySelector('#viewer-title').textContent='Sample report'
   resetZoom()
   viewer.showModal()
@@ -348,18 +350,18 @@ const paletteInput=document.querySelector('#palette-input')
 const paletteResults=document.querySelector('#palette-results')
 const paletteOpen=document.querySelector('#open-palette')
 const entries=[
-  {name:'Workbench',description:'Visual workflow',target:'workbench'},
+  {name:'Workbench',description:'Compare runs and track recurring issues',target:'workbench'},
   {name:'Sample report',description:'Client-ready assessment summary',target:'report'},
-  ...screens.map((screen,index)=>({name:screen.textContent,description:screen.dataset.caption,target:'tour',index})),
+  ...screens.map((screen,index)=>({name:screen.textContent,description:screen.dataset.heading,keywords:screen.dataset.caption,target:'tour',index})),
   {name:'Plans',description:'Compare editions',target:'plans'},
   {name:'Support',description:'Frequently asked questions and help',target:'guide'},
   {name:'Availability',description:'Windows availability and sample report',target:'download'},
-  {name:'Back to top',description:'Return to Silver Observatory',target:'top'}
+  {name:'Back to top',description:'Return to the Vedette homepage',target:'top'}
 ]
 let activeIndex=0, matched=[]
 function renderPalette(){
   const terms=paletteInput.value.toLowerCase().trim().split(/\s+/).filter(Boolean)
-  matched=entries.filter(item=>terms.every(term=>(item.name+' '+item.description).toLowerCase().includes(term)))
+  matched=entries.filter(item=>terms.every(term=>(item.name+' '+item.description+' '+(item.keywords || '')).toLowerCase().includes(term)))
   paletteResults.replaceChildren()
   paletteInput.removeAttribute('aria-activedescendant')
   if(!matched.length){

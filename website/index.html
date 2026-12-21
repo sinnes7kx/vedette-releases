@@ -81,7 +81,7 @@
 
 <section id="workbench" class="showcase" aria-labelledby="workbench-title">
   <div class="section-head">
-    <div><small>Visual workflows</small><h2 id="workbench-title">The Workbench.</h2><p>Connect retests, comparisons and notifications in one visual workflow.</p></div>
+    <div><small>Visual workflows · Pro and Team</small><h2 id="workbench-title">The Workbench.</h2><p>Follow the lines from left to right. This workflow brings several results together, compares them with the previous run and sends a notification if a problem returns.</p></div>
     <button class="expand" type="button" aria-haspopup="dialog" aria-label="Expand Workbench preview">
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.4"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
       <span>Expand</span>
@@ -89,7 +89,7 @@
   </div>
 
   <button class="workbench-preview product-window" aria-label="Enlarge Workbench screenshot" aria-haspopup="dialog">
-    <img src="workbench.png" srcset="workbench@2x.webp 2x" width="1920" height="1016" alt="Vedette Workbench visual workflow editor" draggable="false">
+    <img src="workbench.png" srcset="workbench@2x.webp 2x" width="1920" height="1016" alt="Workbench diagram with parallel branches feeding a comparison step and a conditional notification." draggable="false">
   </button>
 
 </section>
@@ -101,26 +101,50 @@
   <select id="screen-picker" aria-label="Choose a Vedette screen"></select>
   <div class="tour-navigation">
   <div class="screens" role="group" aria-label="Choose a screen">
-    <button data-screen="proxy" aria-pressed="true" data-caption="Review the HTTP history of a local demo and see a request alongside its response.">Proxy</button>
-    <button data-screen="overview" aria-pressed="false" data-caption="See active engagements, work in progress and Scout’s summary of what changed.">Overview</button>
-    <button class="secondary-screen" data-screen="scope" aria-pressed="false" data-caption="See which engagements are active, who authorized each one and how many systems are in scope.">Engagements</button>
-    <button class="secondary-screen" data-screen="scans" aria-pressed="false" data-caption="Compare completed runs and review results from Vedette’s built-in benchmark.">Scans</button>
-    <button data-screen="review" aria-pressed="false" data-caption="Filter findings by severity or review status, then compare the latest results with earlier runs.">Findings</button>
-    <button class="secondary-screen" data-screen="lab" aria-pressed="false" data-caption="Explore lessons and guided exercises with fictional sites and data on your PC.">Testing Lab</button>
-    <button data-screen="studio" aria-pressed="false" data-caption="Choose a report or retest letter, add your executive summary and preview the client’s copy.">Report Studio</button>
+    <button data-screen="proxy" aria-pressed="true"
+      data-heading="Match a request to its response"
+      data-caption="Proxy pairs each browser request with the server’s reply. In this example, the request on the left contains the search term “jacket”. The response on the right shows the demo shop’s results page."
+      data-alt="Seven HTTP exchanges above a selected search request for “jacket” and its 200 OK response.">Proxy</button>
+    <button data-screen="overview" aria-pressed="false"
+      data-heading="Pick up where you left off"
+      data-caption="The dashboard shows active engagements, running jobs and anything waiting for recovery. Scout explains what changed since the previous run. In this project, the first run sets the baseline for future comparisons."
+      data-alt="Demo dashboard with one active engagement, no active jobs and Scout’s first-run briefing.">Overview</button>
+    <button class="secondary-screen" data-screen="scope" aria-pressed="false"
+      data-heading="Keep each approval with its project"
+      data-caption="An engagement records who approved the work and which systems it covers. The demo project has three engagements with the same name. The status column distinguishes the current approval from the two closed records."
+      data-alt="Three Acme Portal engagements with status, scope, authorizer and creation date. Two are closed and one is active.">Engagements</button>
+    <button class="secondary-screen" data-screen="scans" aria-pressed="false"
+      data-heading="Compare results over time"
+      data-caption="Each row summarizes one completed run, newest first. The previous run lists one critical and three high findings. Neither appears in the latest summary. The counts show what changed, while the individual findings explain why."
+      data-alt="Four completed benchmark runs with severity totals. The newest lists one medium, one low and two informational findings.">Scans</button>
+    <button data-screen="review" aria-pressed="false"
+      data-heading="Separate open questions from confirmed findings"
+      data-caption="All 14 findings in this example are still awaiting review. Filter by severity, review status or follow-up to narrow the list. Include older runs to see how the latest results compare with the original assessment."
+      data-alt="Findings dashboard with one medium, five low and eight informational results above a table of 15 tests.">Findings</button>
+    <button class="secondary-screen" data-screen="lab" aria-pressed="false"
+      data-heading="Learn with fictional projects"
+      data-caption="Choose a short lesson, a guided exercise or a practice shop. The sites and their data run on your PC. The progress indicator keeps track of completed missions so you can resume a lesson later."
+      data-alt="Testing Lab showing progress through 28 missions and two fictional stores, Pinecrest and Acme Office Supply.">Testing Lab</button>
+    <button data-screen="studio" aria-pressed="false"
+      data-heading="Write for the person reading the report"
+      data-caption="Choose an executive summary or a technical report, then check the live preview as you edit. For a follow-up, switch to a retest letter to show the client which fixes held and what remains open."
+      data-alt="Report Studio with the Technical option selected and a preview of the confidential Acme Portal report showing medium overall risk.">Report Studio</button>
   </div>
   <details class="more-screens"><summary>More views</summary><div class="more-options"></div></details>
   </div>
-  <button class="preview product-window" aria-label="Enlarge Vedette screenshot" aria-haspopup="dialog">
-    <img src="proxy.png" srcset="proxy@2x.webp 2x" width="1920" height="1014" alt="Vedette Proxy showing HTTP history for a local demo" loading="lazy" draggable="false">
-  </button>
   <div class="tour-bar">
-    <p aria-live="polite"></p>
+    <div class="screen-copy" aria-live="polite" aria-atomic="true">
+      <h3 id="screen-heading"></h3>
+      <p id="screen-caption"></p>
+    </div>
     <div class="steps">
       <button data-step="-1" aria-label="Previous screenshot">←</button>
       <button data-step="1" aria-label="Next screenshot">→</button>
     </div>
   </div>
+  <button class="preview product-window" aria-label="Enlarge Vedette screenshot" aria-haspopup="dialog">
+    <img src="proxy.png" srcset="proxy@2x.webp 2x" width="1920" height="1014" alt="Seven HTTP exchanges above a selected search request for “jacket” and its 200 OK response." loading="lazy" draggable="false">
+  </button>
 </section>
 <dialog id="image-viewer" aria-labelledby="viewer-title">
   <div class="tour-bar">
@@ -148,21 +172,21 @@
 <svg viewBox="0 0 24 24" fill="none" stroke="#c49aff" stroke-width="1.6" stroke-linejoin="round">
 <path d="M12 2L3 6V12Q4 19 12 22Q20 19 21 12V6Z M8 12l3 3 5-6"/>
 </svg>Scout’s briefing</h3>
-<p>Open a project to see what’s changed since your last report and which findings still need review.</p>
+<p>Scout compares the latest run with the previous one and flags items that still need review. On the first run, it tells you there’s no comparison yet.</p>
 </article>
 <article>
 <h3>
 <svg viewBox="0 0 24 24" fill="none" stroke="#c49aff" stroke-width="1.6" stroke-linejoin="round">
 <path d="M3 12a9 9 0 1 0 3-7L3 8M3 3v5h5M8 12l3 3 5-6"/>
 </svg>Retest letters</h3>
-<p>Compare the latest results with the original findings and give clients a letter showing which fixes held.</p>
+<p>Give clients a short update after a fix. A retest letter pairs the original finding with its latest result so readers can see what changed.</p>
 </article>
 <article>
 <h3>
 <svg viewBox="0 0 24 24" fill="none" stroke="#c49aff" stroke-width="1.6" stroke-linejoin="round">
 <path d="M5 2h10l5 5v15H5ZM14 2v6h6M9 12h7M9 16h5"/>
 </svg>Signed reports</h3>
-<p>Give clients a way to verify the documents you send with Team.</p>
+<p>The Team plan adds a digital signature to reports. Recipients can use Verify a report in Vedette to check whether the document changed after signing.</p>
 </article>
 </section>
 
@@ -170,14 +194,14 @@
   <div>
     <small>CLIENT REPORTING</small>
     <h2>Give every finding<br>a clear next step.</h2>
-    <p>Start with a plain-language summary for decision makers. Give engineers the evidence and fix plan in the same document.</p>
+    <p>The sample report lists five issues, but only one was confirmed. Its first page explains the risk in plain language and points out gaps in coverage. Engineers can follow the fix plan for the details.</p>
     <a href="report@2x.webp" data-report-link>Open sample page ↗</a>
   </div>
-  <figure><button class="report-preview" type="button" aria-label="Enlarge sample report" aria-haspopup="dialog"><img loading="lazy" src="report.png" width="943" height="1100" srcset="report@2x.webp 2x" alt="Vedette sample assessment report with an executive summary and coverage limitations" draggable="false"></button></figure>
+  <figure><button class="report-preview" type="button" aria-label="Enlarge sample report" aria-haspopup="dialog"><img loading="lazy" src="report.png" width="943" height="1100" srcset="report@2x.webp 2x" alt="Sample report with a high overall risk rating, five issues on one system and two checks with incomplete or missing results." draggable="false"></button></figure>
 </section>
 <section class="stack" id="plans">
   <small>PLANS</small>
-  <h2>Choose how you report.</h2>
+  <h2>Compare plans.</h2>
   <div class="grid">
     <article class="plan-scout">
       <svg class="plan-art" aria-hidden="true" viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="1.2">
@@ -189,7 +213,7 @@
           <circle cx="60" cy="50" r="2" fill="currentColor"/>
       </svg>
       <h3>Scout</h3><p>Free for individual projects.</p>
-      <ul><li>One active engagement</li><li>HTML reports</li><li>Recovery and audit history</li></ul>
+      <ul><li>One active engagement</li><li>One recorded login per engagement</li><li>One scan at a time</li><li>HTML reports</li><li>Recovery and audit history</li></ul>
     </article>
     <article class="plan-pro">
       <svg class="plan-art" aria-hidden="true" viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="1.2">
@@ -203,7 +227,7 @@
           </g>
       </svg>
       <h3>Pro</h3><p>For independent consultants.</p>
-      <ul><li>Everything in Scout</li><li>PDF and Word exports</li><li>Custom logo and colours</li><li>Fix plans and CVSS scores</li></ul>
+      <ul><li>Unlimited engagements and recorded logins</li><li>Workbench flows and simulations</li><li>Project imports and integrations</li><li>Verification, retests and retest letters</li><li>PDF and Word reports with your logo and colours</li><li>Fix plans and CVSS scores</li></ul>
     </article>
     <article class="plan-team">
       <svg class="plan-art" aria-hidden="true" viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="1.2">
@@ -218,7 +242,7 @@
           </g>
       </svg>
       <h3>Team</h3><p>For firms delivering client work.</p>
-      <ul><li>Everything in Pro</li><li>White-label reports</li><li>Document signatures</li><li>CSV and JSON Lines audit exports</li></ul>
+      <ul><li>Everything in Pro</li><li>White-label reports and digital signatures</li><li>Scheduled runs and CI integration</li><li>CSV, JSON and SARIF findings exports</li><li>Signed webhooks</li><li>CSV and JSON Lines audit exports</li></ul>
     </article>
   </div>
 </section>
@@ -229,6 +253,9 @@
       <p>Use a 64-bit Windows 10 or 11 PC with Microsoft Edge. The installer includes Python and installs for your Windows account.</p></details>
     <details><summary>Where does my work live?</summary>
       <p>Vedette stores engagement data on your computer. You choose when to export a report or share it with a client. Optional integrations can send data to services you configure.</p></details>
+    <details><summary>What does Pro add to Scout?</summary>
+      <p>Pro includes Scout and removes its limits on active engagements, recorded logins and concurrent scans. It adds Workbench, more assessment options, imports from Burp Suite, ZAP and Terraform, and support for OpenAPI, Swagger and Postman.</p>
+      <p>For client work, Pro adds retest letters, PDF and Word exports, fix plans, CVSS scores and your logo and colours. Vedette’s mark remains on Pro reports. Removing it and signing documents require Team. Shared seats are not currently available.</p></details>
     <details><summary>How do I activate a paid plan?</summary>
       <p>Open System → Licence and import your Pro or Team licence file. Vedette checks the signature offline. If your licence expires, the app returns to Scout.</p></details>
     <details><summary>How do I get updates?</summary>

@@ -539,8 +539,29 @@ main {
   padding: 17px 0;
 }
 
-.tour-bar p {
-  font-size: 14px;
+#tour .tour-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  padding: 8px 0 24px;
+}
+.screen-copy h3 {
+  font-size: clamp(18px, 1.65vw, 22px);
+  letter-spacing: -.015em;
+  font-weight: 500;
+}
+.screen-copy p, #workbench .section-head p {
+  max-width: 86ch;
+  margin-top: 7px;
+  font-size: 15px;
+  text-wrap: pretty;
+}
+@media (max-width: 850px) {
+  #tour .tour-bar { padding: 0 0 18px; align-items: center; }
+  .screen-copy { display: contents; }
+  .screen-copy p { grid-column: 1 / -1; margin: 0; }
+  #tour .steps { grid-area: 1 / 2; }
+  .screen-copy p, #workbench .section-head p { font-size: 14px; }
 }
 
 .steps {
@@ -2489,13 +2510,19 @@ header {
 .brand { gap: 9px; font-size: 19px; letter-spacing: -.035em; }
 header .brand { justify-self: start; }
 .brand img { width: 28px; }
-#links { gap: 3px; font-weight: 400; }
+#links { gap: 4px; font-weight: 400; }
 @media (min-width: 851px) {
-  #links {
-    padding: 3px;
-    background: linear-gradient(180deg, #e1d9ff09, #bba7ff04);
-    border: 1px solid #d5ccff16;
-    border-radius: 20px;
+  #links { gap: 24px; }
+  #links a + a::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -13px;
+    width: 1px;
+    height: 12px;
+    transform: translateY(-50%);
+    background: #d3cbff42;
+    pointer-events: none;
   }
 }
 #links a, header .brand, .menu, footer .back-top {
@@ -2503,8 +2530,11 @@ header .brand { justify-self: start; }
               box-shadow .55s ease, text-shadow .55s ease;
 }
 #links a {
-  padding: 6px 17px;
-  border-radius: 16px;
+  position: relative;
+  padding: 7px 15px;
+  border-radius: 5px;
+  background-color: #e1d9ff06;
+  box-shadow: inset 0 0 0 1px #d5ccff13;
   color: #c1c0d0;
   font-size: 13px;
   letter-spacing: .025em;
@@ -2564,7 +2594,7 @@ header .brand:is(:hover, :focus-visible) {
     background: #15151f;
     box-shadow: 0 14px 36px #0009;
   }
-  #links a { padding: 13px; font-size: 15px; border-radius: 7px; }
+  #links a { padding: 13px; font-size: 15px; }
   #open-palette { width: 38px; min-height: 40px; padding: 0; }
   .header-actions { gap: 3px; }
   .header-actions .button { padding-inline: 10px; font-size: 12px; }
