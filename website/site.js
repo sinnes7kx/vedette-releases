@@ -248,19 +248,90 @@ guide.addEventListener('click', event => {
   guide.hidePopover()
 })
 
-// Place contacts once. Their CSS delays match the sweep angle clockwise from north.
+// One browser-driven sweep. Seek its timeline only while steering the dial.
 const radar = document.querySelector('.radar')
-for (let i = 0; i < 12; i++) {
-  const turn = (i * .618034 + .04) % 1
-  const angle = turn * Math.PI * 2
-  const radius = 30 + (i * 7) % 17
+const dial = radar.parentElement
+const period = 25000
+const rotation = dial.querySelector('.radar-sweep').animate(
+  [{ transform: 'rotate(0turn)' }, { transform: 'rotate(1turn)' }],
+  { duration: period, iterations: Infinity }
+)
+rotation.pause()
+rotation.currentTime = period / 8
+let tracking = false, aim = 0, steeringFrame = 0, contactTimer = 0
+let visible = !('IntersectionObserver' in window)
+const turn = () => rotation.currentTime / period % 1
+const shortest = delta => delta - Math.round(delta)
+
+function contact(angle) {
+  const radius = 29 + Math.random() * 18
   const dot = document.createElement('i')
   dot.className = 'blip'
-  dot.style.left = 50 + radius * Math.sin(angle) + '%'
-  dot.style.top = 50 - radius * Math.cos(angle) + '%'
-  dot.style.setProperty('--turn', turn)
+  dot.style.left = 50 + radius * Math.sin(angle * Math.PI * 2) + '%'
+  dot.style.top = 50 - radius * Math.cos(angle * Math.PI * 2) + '%'
   radar.append(dot)
+  dot.addEventListener('animationend', event => {
+    if (event.animationName === 'blip') dot.remove()
+  })
 }
+
+function scheduleContact() {
+  const start = turn()
+  contactTimer = setTimeout(() => {
+    const angle = turn()
+    if (Math.abs(shortest(angle - start)) > .012) contact(angle)
+    scheduleContact()
+  }, tracking ? 380 + Math.random() * 480 : 1100 + Math.random() * 1500)
+}
+
+function syncSweep() {
+  clearTimeout(contactTimer)
+  cancelAnimationFrame(steeringFrame)
+  steeringFrame = 0
+  if (!visible || document.hidden || reduceMotion.matches) {
+    tracking = false
+    rotation.pause()
+    radar.replaceChildren()
+    if (reduceMotion.matches) rotation.currentTime = period / 8
+    return
+  }
+  if (tracking) rotation.pause()
+  else rotation.play()
+  scheduleContact()
+}
+
+function steer() {
+  steeringFrame = 0
+  const angle = turn()
+  const delta = shortest(aim - angle)
+  const next = Math.abs(delta) < .0005 ? aim : angle + delta * .28
+  rotation.currentTime = ((next + 1) % 1) * period
+  if (next !== aim) steeringFrame = requestAnimationFrame(steer)
+}
+function releaseSweep() {
+  if (!tracking) return
+  tracking = false
+  syncSweep()
+}
+dial.addEventListener('pointermove', event => {
+  if (!visible || reduceMotion.matches || event.pointerType === 'touch') return
+  const radius = dial.clientWidth / 2
+  const x = event.offsetX - radius, y = event.offsetY - radius
+  const distance = Math.hypot(x, y)
+  if (distance > radius) return releaseSweep()
+  if (distance < 3) return
+  aim = Math.atan2(x, -y) / (Math.PI * 2)
+  if (!tracking) {
+    tracking = true
+    syncSweep()
+  }
+  if (!steeringFrame) steeringFrame = requestAnimationFrame(steer)
+})
+dial.addEventListener('pointerleave', releaseSweep)
+dial.addEventListener('pointercancel', releaseSweep)
+reduceMotion.addEventListener('change', syncSweep)
+document.addEventListener('visibilitychange', syncSweep)
+syncSweep()
 
 document.addEventListener('click', event => {
   if (!more.contains(event.target)) more.open = false
@@ -310,43 +381,19 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('section:not(.intro)').forEach(section => reveal.observe(section))
 }
 
-// The dial stays fixed. Only the two overlay transforms change on pointer input.
-const dial = radar.parentElement
-const pointerLayer = dial.querySelector('.radar-pointer')
-const [beam, point] = pointerLayer.children
-let pointerFrame = 0
-function clearRadarPointer() {
-  cancelAnimationFrame(pointerFrame)
-  pointerFrame = 0
-  pointerLayer.classList.remove('tracking')
-}
-dial.addEventListener('pointermove', event => {
-  if (reduceMotion.matches || event.pointerType === 'touch') return
-  const { offsetX, offsetY } = event
-  cancelAnimationFrame(pointerFrame)
-  pointerFrame = requestAnimationFrame(() => {
-    pointerFrame = 0
-    const radius = dial.clientWidth / 2
-    const x = offsetX - radius, y = offsetY - radius
-    const inside = Math.hypot(x, y) <= radius
-    pointerLayer.classList.toggle('tracking', inside)
-    if (!inside) return
-    beam.style.transform = 'rotate(' + Math.atan2(x, -y) + 'rad)'
-    point.style.transform = 'translate(' + x + 'px,' + y + 'px)'
-  })
-})
-dial.addEventListener('pointerleave', clearRadarPointer)
-dial.addEventListener('pointercancel', clearRadarPointer)
-reduceMotion.addEventListener('change', clearRadarPointer)
-
 // Pause decorative motion outside the viewport.
 if ('IntersectionObserver' in window) {
   const visibility = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      entry.target.classList.toggle('in-view', entry.isIntersecting)
+      if (entry.target === dial) {
+        visible = entry.isIntersecting
+        syncSweep()
+      } else {
+        entry.target.classList.toggle('in-view', entry.isIntersecting)
+      }
     }
   })
-  visibility.observe(document.querySelector('.art'))
+  visibility.observe(dial)
   visibility.observe(document.querySelector('#plans'))
   visibility.observe(document.querySelector('.vedette-particles'))
   document.querySelectorAll('section:not(.intro)').forEach((section, index) => {

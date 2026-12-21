@@ -390,15 +390,9 @@ to {
 
 .radar-sweep {
   background: conic-gradient(from 0deg,transparent 0deg 290deg,#b79bd300 302deg,#b79bd316 351deg,#d9c5ff30 359deg,transparent 360deg);
-  animation: sweep var(--period) linear infinite paused;
+  transform: rotate(45deg);
   mask-image: radial-gradient(circle,transparent 0 30%,#000 46% 100%);
   z-index: -1;
-}
-
-@keyframes sweep {
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 .blip {
@@ -410,8 +404,7 @@ to {
   background: #e2d5f7;
   box-shadow: 0 0 8px #cab2f5;
   opacity: 0;
-  animation: blip var(--period) linear infinite paused;
-  animation-delay: calc((var(--turn) - 1.125) * var(--period));
+  animation: blip 4s linear;
 }
 
 .blip::after {
@@ -424,50 +417,18 @@ to {
   border: 1px solid #d5b9ff9e;
   border-radius: 50%;
   opacity: 0;
-  animation: echo var(--period) ease-out infinite paused;
-  animation-delay: inherit;
+  animation: echo 2.2s ease-out;
 }
 
-.art { --period: 25s; }
-.radar-pointer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity .32s ease;
-  z-index: 2;
-}
-.radar-pointer.tracking { opacity: 1; }
-.radar-pointer i {
-  position: absolute;
-  inset: 2%;
-  border-radius: 50%;
-  background: conic-gradient(transparent 320deg, #c4aaff30 359deg, #ede5ffbb);
-  mask-image: radial-gradient(circle, transparent 30%, black 47%);
-}
-.radar-pointer b {
-  position: absolute;
-  top: calc(50% - 9px);
-  left: calc(50% - 9px);
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  border: 1px solid #e4d7ff99;
-  background: radial-gradient(circle, #f7f3ff 1.5px, transparent 2px);
-  box-shadow: 0 0 9px #b69aff4d;
-}
-.art.in-view :is(.radar-sweep, .blip), .art.in-view .blip::after {
-  animation-play-state: running;
-}
 @keyframes blip {
-  0%, 19%, 100% { opacity: 0; }
-  .7% { opacity: 1; }
-  6% { opacity: .63; }
+  0%, 100% { opacity: 0; }
+  4% { opacity: 1; }
+  32% { opacity: .63; }
 }
 @keyframes echo {
   0% { transform: translate(-50%,-50%) scale(.12); opacity: 0; }
-  1% { opacity: .8; }
-  11%, 100% { transform: translate(-50%,-50%) scale(1.6); opacity: 0; }
+  9% { opacity: .8; }
+  100% { transform: translate(-50%,-50%) scale(1.6); opacity: 0; }
 }
 
 /* ============================================================
@@ -1770,17 +1731,6 @@ header {
 .orbit {
   border-color: #c4b5e024;
   background: repeating-radial-gradient(circle,transparent 0 19.7%,#bfc4da16 19.9% 20.1%,transparent 20.3% 29.8%);
-}
-
-.radar-sweep {
-  background: conic-gradient(from 0deg,transparent 0deg 290deg,#b79bd300 302deg,#b79bd311 351deg,#d9c5ff2b 359deg,transparent 360deg);
-  /* Start one eighth of a turn in so contact timing follows the sweep. */
-  animation-duration: var(--period);
-  animation-delay: calc(-.125 * var(--period));
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .radar-sweep { transform: rotate(45deg); }
 }
 
 .blip {
