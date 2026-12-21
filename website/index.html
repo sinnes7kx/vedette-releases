@@ -31,25 +31,27 @@
   <div id="arg-guide"><p>Some signals are visible only through the flashlight.</p><span id="arg-status" aria-live="polite"></span><p id="arg-reward" hidden></p></div></aside>
 
 <header>
-  <a href="#top"><p class="brand"><img src="mark.svg" alt="">Vedette</p></a>
-  <nav id="links">
+  <a class="brand" href="#top"><img src="mark.svg" alt="">Vedette</a>
+  <button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="links"></button>
+  <nav id="links" aria-label="Main">
     <a href="#workbench">Product</a>
     <a href="#plans">Plans</a>
     <a href="#guide">Support</a>
   </nav>
   <div class="header-actions">
     <button id="open-palette" type="button" aria-label="Search Vedette website" aria-haspopup="dialog" title="Search — Ctrl/⌘ K"><span class="search-icon" aria-hidden="true"></span><kbd>Ctrl K</kbd></button>
-    <a class="button" href="#download">Availability</a>
+    <a class="button" href="#download">Availability
+      <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg>
+    </a>
   </div>
-  <button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="links">☰</button>
 </header>
 
 <main>
 <section class="intro">
-  <div class ="intro-text">
-    <small>LOCAL-FIRST SECURITY FOR WINDOWS</small>
+  <div class="intro-text">
+    <small><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="currentColor"><path d="M0 0h7v7H0zm9 0h7v7H9zM0 9h7v7H0zm9 0h7v7H9z"/></svg>Local-first security for Windows</small>
     <h1 class="intro-h1">Prove it. Fix it.<br><em>Prove the fix.</em></h1>
-    <p class="intro-p">Vedette is a local-first security assessment workspace for Windows. Review HTTP traffic, track findings, verify fixes and create client-ready reports.</p>
+    <p class="intro-p">Review HTTP traffic, track findings and verify fixes in one workspace. Turn your evidence into a client-ready report.</p>
     <div class="actions">
       <a class="button primary" href="#workbench">Explore Vedette
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
@@ -59,6 +61,16 @@
   </div>
 
   <div class="art">
+    <svg class="dial" aria-hidden="true" viewBox="0 0 400 400" fill="none" stroke="currentColor">
+      <circle cx="200" cy="200" r="191" pathLength="180" stroke-dasharray=".13 .87" stroke-width="4" opacity=".4"/>
+      <circle cx="200" cy="200" r="191" pathLength="12" stroke-dasharray=".012 .988" stroke-width="10"/>
+      <circle cx="200" cy="200" r="156" pathLength="120" stroke-dasharray=".25 .75" opacity=".42"/>
+      <path d="M200 25v38m0 274v38M25 200h38m274 0h38" opacity=".55"/>
+      <g fill="currentColor" stroke="none">
+        <circle cx="70" cy="70" r="3"/><circle cx="359.35" cy="108" r="2"/>
+        <circle cx="108" cy="359.35" r="2"/><circle cx="330" cy="330" r="3"/>
+      </g>
+    </svg>
     <span class="orbit" aria-hidden="true"></span>
     <span class="radar-sweep" aria-hidden="true"></span>
     <span class="radar" aria-hidden="true"></span>
@@ -69,7 +81,11 @@
 
 <section id="workbench" class="showcase" aria-labelledby="workbench-title">
   <div class="section-head">
-    <div><h2 id="workbench-title">The Workbench.</h2><p>Connect retests, comparisons and notifications in one visual workflow.</p></div>
+    <div><small>Visual workflows</small><h2 id="workbench-title">The Workbench.</h2><p>Connect retests, comparisons and notifications in one visual workflow.</p></div>
+    <button class="expand" type="button" aria-haspopup="dialog" aria-label="Expand Workbench preview">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.4"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
+      <span>Expand</span>
+    </button>
   </div>
 
   <button class="workbench-preview product-window" aria-label="Enlarge Workbench screenshot" aria-haspopup="dialog">
@@ -81,7 +97,7 @@
 
 <section id="tour" class="showcase" aria-labelledby="tour-title">
   <div class="section-head">
-    <div><h2 id="tour-title">Explore the workspace.</h2><p>See how Vedette organizes your assessment in one place.</p></div>
+    <div><small>Product tour</small><h2 id="tour-title">Explore the workspace.</h2><p>Follow an assessment from the first request to the final report.</p></div>
   </div>
   <select id="screen-picker" aria-label="Choose a Vedette screen"></select>
   <div class="tour-navigation">
@@ -158,7 +174,7 @@
     <p>Start with a plain-language summary for decision makers. Give engineers the evidence and fix plan in the same document.</p>
     <a href="report@2x.webp" data-report-link>Open sample page ↗</a>
   </div>
-  <figure><button class="report-preview" type="button" aria-label="Enlarge sample report" aria-haspopup="dialog"><img loading="lazy" src="report.png" srcset="report@2x.webp 2x" alt="Vedette sample assessment report with an executive summary and coverage limitations" draggable="false"></button></figure>
+  <figure><button class="report-preview" type="button" aria-label="Enlarge sample report" aria-haspopup="dialog"><img loading="lazy" src="report.png" width="943" height="1100" srcset="report@2x.webp 2x" alt="Vedette sample assessment report with an executive summary and coverage limitations" draggable="false"></button></figure>
   <span class="arg-clue arg-third" data-fragment="2" aria-hidden="true">03 / REMEMBERS</span>
 </section>
 <section class="stack" id="plans">

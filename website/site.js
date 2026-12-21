@@ -4,10 +4,14 @@ const links = document.querySelector('#links')
 function showMenu(open) {
   links.classList.toggle('open', open)
   menu.setAttribute('aria-expanded', String(open))
-  menu.textContent = open ? '×' : '☰'
+  menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation')
 }
 
 menu.addEventListener('click', () => showMenu(!links.classList.contains('open')))
+matchMedia('(max-width: 850px)').addEventListener('change', () => showMenu(false))
+document.addEventListener('focusin', event => {
+  if (event.target !== menu && !links.contains(event.target)) showMenu(false)
+})
 document.addEventListener('click', event => {
   if (!menu.contains(event.target) && (!links.contains(event.target) || event.target.closest('a'))) showMenu(false)
 })
@@ -27,6 +31,7 @@ screens.filter(button => button.classList.contains('secondary-screen')).forEach(
 const picker = document.querySelector('#screen-picker')
 const preview = document.querySelector('.preview')
 const workbench = document.querySelector('.workbench-preview')
+document.querySelector('.expand').addEventListener('click', () => workbench.click())
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
 const viewer = document.querySelector('#image-viewer')
 const canvas = viewer.querySelector('.canvas')
