@@ -2651,7 +2651,7 @@ header .brand:is(:hover, :focus-visible) {
   justify-self: start;
   text-align: left;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.55;
   text-wrap: pretty;
 }
