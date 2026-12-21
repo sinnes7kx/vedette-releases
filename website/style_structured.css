@@ -822,7 +822,7 @@ figure img {
 
 .questions > div {
   border-bottom: 1px solid var(--line);
-  padding: 16px 0;
+  padding: clamp(24px, 2.2vw, 32px) 0;
 }
 
 .questions > div:first-child {
@@ -842,13 +842,15 @@ figure img {
 .questions h3 { font-size: 16px; letter-spacing: 0; }
 #download {
   margin-top: 32px;
+  display: grid;
+  justify-items: start;
   max-width: 365px;
   padding-top: 24px;
   border-top: 1px solid var(--line);
   scroll-margin-top: 112px;
 }
-#download h3 { display: flex; align-items: center; gap: 10px; }
-#download svg { color: var(--violet); }
+#download h3 { white-space: nowrap; display: flex; align-items: center; gap: 10px; }
+#download svg { flex: none; color: var(--violet); }
 #download p { margin: 12px 0 18px; font-size: 14px; text-wrap: pretty; }
 
 /* ============================================================
@@ -2514,19 +2516,35 @@ header {
 header .brand { justify-self: start; }
 .brand img { width: 28px; }
 #links { gap: 4px; font-weight: 400; }
+.connector { display: none; }
 @media (min-width: 851px) {
-  #links { gap: 24px; }
-  #links a + a::before {
+  #links { gap: 0; }
+  .connector {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 28px;
+  }
+  .connector::before {
     content: "";
-    position: absolute;
-    top: 50%;
-    left: -19px;
     width: 14px;
     height: 1px;
-    transform: translateY(-50%);
-    background: #d3cbff42;
-    pointer-events: none;
+    background: #d3cbff42 linear-gradient(90deg, transparent, #e6deff, transparent) no-repeat -8px 0 / 8px 1px;
+    transition: background-color var(--hover), box-shadow var(--hover);
   }
+  #links a:is(:hover, :focus-visible) + .connector::before,
+  .connector:is(:hover, :has(+ a:is(:hover, :focus-visible)))::before {
+    background-color: #b7a5ff73;
+    box-shadow: 0 0 6px #b19dff66;
+    animation: nav-pulse .7s ease-in-out;
+  }
+  .connector:has(+ a:is(:hover, :focus-visible))::before {
+    animation-direction: reverse;
+  }
+}
+@keyframes nav-pulse {
+  from { background-position: -8px 0; }
+  to { background-position: 14px 0; }
 }
 #links a, header .brand, .menu, footer .back-top {
   transition: color var(--hover), background-color var(--hover),
