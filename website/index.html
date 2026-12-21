@@ -31,6 +31,29 @@
 .questions details p{margin-top:12px}
 .questions summary:focus-visible{outline:2px solid #bca9ed;outline-offset:5px}
 @media(prefers-reduced-motion:no-preference){.intro .button,.header-actions .button{transition:background .2s,border-color .2s,box-shadow .2s}.intro .button:hover,.header-actions .button:hover{box-shadow:0 0 18px #b69aff19}}
+
+.intro .vedette-ambient{position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 280px 220px at var(--mx,70%) var(--my,40%),#b39aff13,transparent 90%);opacity:0;transition:opacity .4s}
+.intro:hover .vedette-ambient{opacity:1}
+.intro .art{translate:var(--rx,0px) var(--ry,0px);transition:translate .35s ease}
+.vedette-section-nav{position:fixed;right:18px;top:50%;translate:0 -50%;display:grid;gap:14px;z-index:20}
+.vedette-section-nav a{width:9px;height:9px;border:1px solid #b5a3d97a;border-radius:50%;position:relative;background:#14131a}
+.vedette-section-nav a[aria-current]{background:#cbbaff;box-shadow:0 0 8px #b29aff55}
+.vedette-section-nav a span{position:absolute;right:18px;top:50%;translate:0 -50%;white-space:nowrap;opacity:0;pointer-events:none;background:#17151e;padding:5px 9px;border-radius:5px;color:#ddd3f3;font-size:12px}
+.vedette-section-nav a:is(:hover,:focus-visible) span{opacity:1}
+body.vedette-scrolled > header{background-color:#101014f2;box-shadow:0 4px 20px #0002}
+body.vedette-scrolled > header .brand img{max-height:22px}
+.vedette-hotspot-wrap{position:relative}
+.vedette-hotspot{position:absolute;right:12px;bottom:12px;z-index:2;border:1px solid #b9a4f477;background:#15131fee;color:#e5dcff;border-radius:20px;padding:7px 12px;cursor:pointer;font:inherit;font-size:12px}
+.vedette-hotspot-note{position:absolute;right:12px;bottom:52px;z-index:3;max-width:min(330px,85%);background:#15131ff5;border:1px solid #b9a4f455;border-radius:9px;padding:14px;color:#e5dcff;font-size:13px;line-height:1.6;box-shadow:0 8px 24px #0005}
+.vedette-compare{margin:18px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vedette-compare button{cursor:pointer}
+.vedette-compare button[aria-pressed=true]{border-color:#bca9ed;color:#e3d8ff;background:#bca9ed18}
+#plans .vedette-plan-focus{outline:1px solid #bca9ed88;outline-offset:3px}
+#plans .vedette-plan-muted{opacity:.64}
+.vedette-plan-summary{font-size:13px;color:#c5b8e3}
+#scout-context{font-size:13px;color:#c5b8e3;border-top:1px solid #ffffff15;padding-top:10px}
+@media(max-width:1100px){.vedette-section-nav{display:none}}
+@media(prefers-reduced-motion:reduce){.intro .vedette-ambient{display:none}.intro .art{translate:none;transition:none}}
 </style>
 </head>
 
@@ -332,6 +355,16 @@ const nav=[...document.querySelectorAll('#links a[href^="#"]')].map(a=>({a,secti
 let pending=false;function refresh(){pending=false;const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform='scaleX('+Math.min(1,Math.max(0,max>0?scrollY/max:0))+')';let current=null;for(const item of nav){if(item.section.getBoundingClientRect().top<=Math.min(180,innerHeight*.3))current=item}for(const item of nav){if(item===current)item.a.setAttribute('aria-current','location');else item.a.removeAttribute('aria-current')}}
 function schedule(){if(!pending){pending=true;requestAnimationFrame(refresh)}}addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);refresh();
 document.querySelectorAll('.questions > div').forEach((item,i)=>{const h=item.querySelector('h3');if(!h)return;const d=document.createElement('details'),summary=document.createElement('summary');summary.textContent=h.textContent;d.append(summary);for(const node of [...item.childNodes])if(node!==h)d.append(node);d.open=i===0;item.replaceWith(d)});
+
+const intro=document.querySelector('.intro'),art=document.querySelector('.intro .art');
+if(intro&&art&&motion.matches&&matchMedia('(hover:hover) and (pointer:fine)').matches){const ambient=document.createElement('span');ambient.className='vedette-ambient';ambient.setAttribute('aria-hidden','true');intro.append(ambient);intro.addEventListener('pointermove',e=>{if(!motion.matches)return;const b=intro.getBoundingClientRect();const x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;ambient.style.setProperty('--mx',x*100+'%');ambient.style.setProperty('--my',y*100+'%');art.style.setProperty('--rx',(x-.5)*8+'px');art.style.setProperty('--ry',(y-.5)*6+'px')},{passive:true});intro.addEventListener('pointerleave',()=>{art.style.setProperty('--rx','0px');art.style.setProperty('--ry','0px')})}
+const sections=[['top','Home'],['workbench','Workbench'],['tour','Product tour'],['features','Features'],['report','Reporting'],['plans','Plans'],['guide','Support']].map(([id,label])=>({id,label,el:document.getElementById(id)})).filter(x=>x.el);
+const dots=document.createElement('nav');dots.className='vedette-section-nav';dots.setAttribute('aria-label','Section navigation');for(const item of sections){const a=document.createElement('a');a.href='#'+item.id;a.setAttribute('aria-label',item.label);const span=document.createElement('span');span.textContent=item.label;a.append(span);dots.append(a);item.dot=a}document.body.append(dots);
+const scoutGuide=document.querySelector('#scout-guide'),context=document.createElement('p');context.id='scout-context';if(scoutGuide)scoutGuide.append(context);
+const tips={top:'Start with the product tour to explore Vedette.',workbench:'Explore how Workbench connects assessment results.',tour:'Choose a workspace view or enlarge its screenshot.',features:'Explore briefings, retest letters and signed reports.',report:'Open the sample report to see how evidence is presented.',plans:'Compare Scout, Pro and Team by your workflow.',guide:'Find installation, licence and update information.'};
+let uxPending=false;function uxRefresh(){uxPending=false;document.body.classList.toggle('vedette-scrolled',scrollY>70);let current=sections[0];for(const item of sections.slice(1))if(item.el.getBoundingClientRect().top<=Math.min(220,innerHeight*.35))current=item;for(const item of sections){if(item===current)item.dot.setAttribute('aria-current','location');else item.dot.removeAttribute('aria-current')}if(context.textContent!==tips[current.id])context.textContent=tips[current.id]}function uxSchedule(){if(!uxPending){uxPending=true;requestAnimationFrame(uxRefresh)}}addEventListener('scroll',uxSchedule,{passive:true});addEventListener('resize',uxSchedule);uxRefresh();
+const preview=document.querySelector('#tour .preview');if(preview){const wrap=document.createElement('div');wrap.className='vedette-hotspot-wrap';preview.before(wrap);wrap.append(preview);const btn=document.createElement('button');btn.type='button';btn.className='vedette-hotspot';btn.textContent='＋ Explore this view';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','vedette-hotspot-note');const note=document.createElement('div');note.className='vedette-hotspot-note';note.id='vedette-hotspot-note';note.hidden=true;wrap.append(btn,note);function updateNote(){const selected=document.querySelector('[data-screen][aria-pressed="true"]');if(selected)note.textContent=selected.dataset.heading+' — '+selected.dataset.caption}btn.addEventListener('click',()=>{note.hidden=!note.hidden;btn.setAttribute('aria-expanded',String(!note.hidden));updateNote()});wrap.addEventListener('keydown',e=>{if(e.key==='Escape'&&!note.hidden){note.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus()}});const heading=document.querySelector('#screen-heading');if(heading)new MutationObserver(updateNote).observe(heading,{childList:true,subtree:true,characterData:true});}
+const plans=document.querySelector('#plans');if(plans){const grid=plans.querySelector('.grid'),bar=document.createElement('div');bar.className='vedette-compare';bar.setAttribute('role','group');bar.setAttribute('aria-label','Highlight plan differences');const summary=document.createElement('p');summary.className='vedette-plan-summary';summary.setAttribute('aria-live','polite');const options=[['all','All plans','Compare the complete plan summaries.'],['scout','Individual','Scout is free for individual projects, with one active engagement.'],['pro','Consultant','Pro adds unlimited engagements, Workbench and advanced reporting.'],['team','Firm','Team adds white-label reports, signatures and scheduled runs.']];for(const [id,label,copy] of options){const b=document.createElement('button');b.type='button';b.className='button';b.textContent=label;b.setAttribute('aria-pressed',String(id==='all'));bar.append(b);b.addEventListener('click',()=>{for(const other of bar.querySelectorAll('button'))other.setAttribute('aria-pressed',String(other===b));for(const card of grid.querySelectorAll('article')){const chosen=card.classList.contains('plan-'+id);card.classList.toggle('vedette-plan-focus',id!=='all'&&chosen);card.classList.toggle('vedette-plan-muted',id!=='all'&&!chosen)}summary.textContent=copy})}summary.textContent=options[0][2];grid.before(bar,summary)}
 })();
 </script>
 </body>
