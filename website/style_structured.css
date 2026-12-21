@@ -877,8 +877,8 @@ figure img {
 footer {
   border-top: 1px solid var(--line);
   padding: 18px 0;
-  /* Keep the last link clear of Scout at the bottom of the page. */
-  padding-right: max(0px, 86px - max(var(--gutter), (100vw - var(--width)) / 2));
+  /* Keep the last link clear of both floating controls at the bottom of the page. */
+  padding-right: max(0px, 150px - max(var(--gutter), (100vw - var(--width)) / 2));
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -906,7 +906,7 @@ footer .back-top:is(:hover, :focus-visible) {
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 10px 16px;
-    padding: 16px 0;
+    padding: 16px 0 calc(58px + max(15px,env(safe-area-inset-bottom)));
   }
   footer .back-top { grid-area: 1 / 2; justify-self: end; }
   footer a { justify-self: start; min-height: 32px; display: flex; align-items: center; }
@@ -929,11 +929,37 @@ footer .brand img {
    13 / SCOUT & GUIDE
    ============================================================ */
 
-#scout {
+.scout-tools {
   position: fixed;
   right: 22px;
-  bottom: max(20px,env(safe-area-inset-bottom));
+  bottom: max(22px,env(safe-area-inset-bottom));
   z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.scout-top {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #ddd6ff;
+  background: #14141ef2;
+  box-shadow: inset 0 0 0 1px #cec1ff30, 0 2px 12px #08080f66;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--hover), visibility var(--hover), box-shadow var(--hover), color var(--hover);
+}
+.vedette-scrolled .scout-top { opacity: 1; visibility: visible; }
+.scout-top svg { transition: transform var(--hover); }
+.scout-top:is(:hover, :focus-visible) {
+  color: white;
+  box-shadow: inset 0 0 0 1px #d2c5ff66, 0 0 16px #b19dff40;
+}
+.scout-top:is(:hover, :focus-visible) svg { transform: translateY(-2px); }
+
+#scout {
   border: 1px solid #ffffff26;
   background: #1a1b22f5;
   box-shadow: 0 8px 26px #0006;
@@ -1150,8 +1176,6 @@ footer .brand img {
   }
 
   #scout {
-    right: 12px;
-    bottom: 12px;
     padding: 6px;
   }
 
@@ -2158,8 +2182,6 @@ nav a[aria-current=location] {
 }
 
 #scout {
-  right: 22px;
-  bottom: max(22px,env(safe-area-inset-bottom));
   width: 46px;
   height: 46px;
   padding: 0;
@@ -2232,9 +2254,9 @@ nav a[aria-current=location] {
     gap: 18px;
   }
 
-  #scout {
+  .scout-tools {
     right: 15px;
-    bottom: 15px;
+    bottom: max(15px,env(safe-area-inset-bottom));
   }
 
 }

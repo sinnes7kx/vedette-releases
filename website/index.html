@@ -10,7 +10,7 @@
   <title>Vedette — Local-first security reporting for Windows</title>
   <meta name="description" content="Organize authorized assessment findings, track fixes and deliver clear client reports in Vedette for Windows.">
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="style_structured.css?v=pipe1">
+  <link rel="stylesheet" href="style_structured.css?v=up1">
   <script defer src="site.js?v=pipe1"></script>
 <style>
 @media(prefers-reduced-motion:no-preference){
@@ -57,9 +57,14 @@ body.vedette-scrolled > header .brand img{max-height:22px}
 
 <body id="top">
 
-<button id="scout" popovertarget="scout-guide" aria-label="Scout website guide">
-  <span class="face" aria-hidden="true"><span class="scout-eyes"></span></span>
-</button>
+<div class="scout-tools">
+  <a class="scout-top" href="#top" aria-label="Back to top" title="Back to top">
+    <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+  </a>
+  <button id="scout" popovertarget="scout-guide" aria-label="Scout website guide">
+    <span class="face" aria-hidden="true"><span class="scout-eyes"></span></span>
+  </button>
+</div>
 
 <aside id="scout-guide" popover aria-label="Scout website guide">
   <strong>Hi, I’m Scout.</strong>
