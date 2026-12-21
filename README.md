@@ -1,5 +1,3 @@
-# Vedette
-
 <img src="assets/header.svg" width="100%" alt="Vedette — Prove it. Fix it. Prove the fix. Local-first security for Windows.">
 
 **Vedette is a local-first Windows workspace for security assessment and reporting.** Keep the approved scope, findings and evidence together. When a client asks what changed after a fix, you can show the original finding, the retest result and what still needs attention.
