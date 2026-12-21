@@ -235,7 +235,6 @@ main {
 }
 
 .kali {
-  display: flex;
   margin: 0 0 5px;
   font-size: clamp(11px, 1.2vw, 10px);
   letter-spacing: .13em;
