@@ -294,17 +294,50 @@ document.documentElement.addEventListener('pointerleave',resetEyes)
 window.addEventListener('blur',resetEyes)
 reduceMotion.addEventListener('change',resetEyes)
 
-// Reveal each section once, independently of its looping background effects.
-if ('IntersectionObserver' in window && !reduceMotion.matches) {
+// Rearm only after a full exit so scrolling near an edge cannot replay the entrance.
+if ('IntersectionObserver' in window) {
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue
-      entry.target.classList.add('reveal-section')
-      reveal.unobserve(entry.target)
+      const section = entry.target
+      if (!entry.isIntersecting) {
+        section.classList.remove('reveal-section', 'from-above')
+      } else if (entry.intersectionRatio >= .04 && !section.classList.contains('reveal-section')) {
+        section.classList.toggle('from-above', entry.boundingClientRect.top < 0)
+        section.classList.add('reveal-section')
+      }
     }
-  }, { threshold: .12 })
+  }, { threshold: [0, .04] })
   document.querySelectorAll('section:not(.intro)').forEach(section => reveal.observe(section))
 }
+
+// The dial stays fixed. Only the two overlay transforms change on pointer input.
+const dial = radar.parentElement
+const pointerLayer = dial.querySelector('.radar-pointer')
+const [beam, point] = pointerLayer.children
+let pointerFrame = 0
+function clearRadarPointer() {
+  cancelAnimationFrame(pointerFrame)
+  pointerFrame = 0
+  pointerLayer.classList.remove('tracking')
+}
+dial.addEventListener('pointermove', event => {
+  if (reduceMotion.matches || event.pointerType === 'touch') return
+  const { offsetX, offsetY } = event
+  cancelAnimationFrame(pointerFrame)
+  pointerFrame = requestAnimationFrame(() => {
+    pointerFrame = 0
+    const radius = dial.clientWidth / 2
+    const x = offsetX - radius, y = offsetY - radius
+    const inside = Math.hypot(x, y) <= radius
+    pointerLayer.classList.toggle('tracking', inside)
+    if (!inside) return
+    beam.style.transform = 'rotate(' + Math.atan2(x, -y) + 'rad)'
+    point.style.transform = 'translate(' + x + 'px,' + y + 'px)'
+  })
+})
+dial.addEventListener('pointerleave', clearRadarPointer)
+dial.addEventListener('pointercancel', clearRadarPointer)
+reduceMotion.addEventListener('change', clearRadarPointer)
 
 // Pause decorative motion outside the viewport.
 if ('IntersectionObserver' in window) {
