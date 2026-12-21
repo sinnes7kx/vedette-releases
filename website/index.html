@@ -12,6 +12,20 @@
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="style_structured.css?v=screens2">
   <script defer src="site.js?v=screens2"></script>
+<style>
+@media(prefers-reduced-motion:no-preference){
+.vedette-reveal{opacity:0;translate:0 8px;transition:opacity .65s ease,translate .65s ease}
+.vedette-reveal.vedette-visible,.vedette-reveal:focus-within{opacity:1;translate:0 0}
+.vedette-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:50%}
+.vedette-particles i{position:absolute;width:2px;height:2px;border-radius:50%;background:#cbbaff;box-shadow:0 0 7px #b29aff;animation:vedette-drift 12s ease-in-out infinite alternate}
+@keyframes vedette-drift{from{transform:translate(0,0);opacity:.12}to{transform:translate(8px,-14px);opacity:.55}}
+}
+.vedette-demo{margin:28px 0 0;padding:20px;border:1px solid #ffffff16;border-radius:12px;background:#111119;color:#d4cce9}
+.vedette-demo header{position:static;display:flex;justify-content:space-between;align-items:center;background:none;border:0;padding:0;min-height:0}
+.vedette-demo pre{white-space:pre-wrap;min-height:7em;font:13px/1.8 ui-monospace,monospace;color:#c5b8e9;margin:18px 0}
+.vedette-demo button{font:inherit;cursor:pointer}
+.vedette-demo small{color:#a59ab9}
+</style>
 </head>
 
 <body id="top">
@@ -101,6 +115,8 @@
 
 </section>
 
+<div class="vedette-demo" id="vedette-demo"><header><strong>From finding to fix</strong><small>Interactive sample</small></header><pre aria-live="polite" id="vedette-demo-log">› Sample workspace ready.
+  No network requests are made.</pre><button type="button" class="button" id="vedette-demo-next">Review sample findings</button></div>
 <section id="tour" class="showcase" aria-labelledby="tour-title">
   <div class="section-head">
     <div><small>Product tour</small><h2 id="tour-title">Explore the workspace.</h2><p>Review HTTP traffic, track findings and verify fixes in one workspace. Turn your evidence into a client-ready report.</p></div>
@@ -299,5 +315,15 @@
     <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14V2M3 7l5-5 5 5"/></svg>
   </a>
 </footer>
+<script>
+(()=>{const motion=matchMedia('(prefers-reduced-motion: no-preference)');
+if(motion.matches){
+const art=document.querySelector('.intro .art');
+if(art){const layer=document.createElement('span');layer.className='vedette-particles';layer.setAttribute('aria-hidden','true');for(let i=0;i<12;i++){const p=document.createElement('i');p.style.left=(15+(i*37)%70)+'%';p.style.top=(12+(i*23)%76)+'%';p.style.animationDelay=(-i*1.7)+'s';layer.append(p)}art.append(layer)}
+if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){e.target.classList.add('vedette-visible');observer.unobserve(e.target)}}},{threshold:0,rootMargin:'0px 0px -24px 0px'});document.querySelectorAll('main section:not(.intro) .section-head, .vedette-demo').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('vedette-reveal');observer.observe(el)}});motion.addEventListener('change',()=>{document.querySelectorAll('.vedette-reveal').forEach(el=>el.classList.remove('vedette-reveal'));observer.disconnect();document.querySelector('.vedette-particles')?.remove()})}
+}
+const log=document.getElementById('vedette-demo-log'),button=document.getElementById('vedette-demo-next');if(!log||!button)return;let stage=0;const messages=['› Sample workspace ready.\n  No network requests are made.','› Reviewing fictional assessment.\n  3 sample findings recorded.\n  Evidence attached to each finding.','› Sample fixes marked complete.\n  Verification: 3 of 3 resolved.\n  Report ready for review.'];const labels=['Review sample findings','Verify sample fixes','Restart demo'];button.addEventListener('click',()=>{stage=(stage+1)%messages.length;log.textContent=messages[stage];button.textContent=labels[stage]});
+})();
+</script>
 </body>
 </html>
