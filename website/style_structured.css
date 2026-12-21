@@ -2658,7 +2658,7 @@ header .brand:is(:hover, :focus-visible) {
 .intro .hero-summary small {
   justify-content: flex-start;
   margin: 0 0 5px;
-  font-size: clamp(9px, 1.2vw, 10.5px);
+  font-size: clamp(11px, 1.2vw, 10.5px);
   letter-spacing: .13em;
   font-weight: 500;
 }
