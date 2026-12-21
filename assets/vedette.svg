@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="344" viewBox="0 0 1000 344">
+  <title>Vedette — Prove it. Fix it. Prove the fix.</title>
+  <defs>
+    <radialGradient id="sky" cx="79%" cy="50%" r="62%">
+      <stop stop-color="#292540"/><stop offset="1" stop-color="#0c0d15"/>
+    </radialGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#b39bff" stop-opacity=".36"/><stop offset="1" stop-color="#9173ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" x="22" y="12" patternUnits="userSpaceOnUse">
+      <path d="M0 32V0H32" stroke="#cbc4ff" stroke-opacity=".09" fill="none"/>
+    </pattern>
+    <linearGradient id="fade"><stop stop-color="#0c0d15"/><stop offset="1" stop-color="#0c0d15" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1000" height="344" rx="18" fill="url(#sky)"/>
+  <rect width="1000" height="344" rx="18" fill="url(#grid)"/>
+  <rect width="720" height="344" rx="18" fill="url(#fade)"/>
+  <g transform="translate(790 172)">
+    <circle r="165" fill="url(#aura)"/>
+    <g fill="none" stroke="#bcaaff">
+      <circle r="159" pathLength="180" stroke-dasharray=".15 .85" stroke-width="4" opacity=".55"/>
+      <circle r="159" pathLength="12" stroke-dasharray=".018 .982" stroke-width="10"/>
+      <circle r="151" opacity=".44"/>
+      <circle r="128" stroke-dasharray="1 5" opacity=".6"/>
+      <circle r="106" opacity=".3"/>
+      <circle r="54" opacity=".25"/>
+      <path d="M-151 0h32m238 0h32M0-151v32M0 119v32" opacity=".7"/>
+    </g>
+    <path d="M0 0L-107-107A151 151 0 0 1 0-151Z" fill="#c2afff" opacity=".08"/>
+    <g fill="#e1d7ff">
+      <circle cx="-107" cy="-107" r="3"/><circle cx="131" cy="-75" r="2"/>
+      <circle cx="107" cy="107" r="3"/><circle cx="-118" cy="48" r="2"/>
+      <circle cx="60" cy="-88" r="2"/><circle cx="-65" cy="84" r="2"/>
+    </g>
+  </g>
+  <svg x="704" y="106" width="172" height="132" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 344" fill="#fff">
+  <path d="M225 158C165 78 64 105 21 5c-1 35 15 75 34 97C25 123 7 151 5 186c25-46 77-62 123-45 47 17 74 47 93 98l-21 20c13 30 20 57 25 80 5-23 12-50 25-80l-21-20c19-51 46-81 93-98 46-17 98-1 123 45-2-35-20-63-50-84 19-22 35-62 34-97-43 100-144 73-204 153Z"/>
+  <path d="M46 162c12-4 23-6 32-7 12 38 47 78 107 59l11 14C126 269 72 224 46 162Zm358 0c-12-4-23-6-32-7-12 38-47 78-107 59l-11 14c70 41 124-4 150-66Z"/>
+</svg>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <g fill="#c6b7ff" transform="translate(60 63)">
+      <path d="M0 0h7v7H0zm9 0h7v7H9zM0 9h7v7H0zm9 0h7v7H9z"/>
+      <text x="30" y="13" font-size="14" font-weight="600" letter-spacing="2">LOCAL-FIRST SECURITY FOR WINDOWS</text>
+    </g>
+    <text x="55" y="190" font-size="108" font-weight="600" letter-spacing="-5" fill="#faf9ff">Vedette</text>
+    <text x="60" y="263" font-size="37" letter-spacing="-1" fill="#f3f1ff">Prove it. Fix it. <tspan fill="#cbbeff" font-family="Georgia, serif" font-style="italic">Prove the fix.</tspan></text>
+  </g>
+</svg>

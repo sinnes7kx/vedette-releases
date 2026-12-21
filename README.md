@@ -1,121 +1,48 @@
 # Vedette
 
-**Prove it. Fix it. Prove the fix.**
+![Vedette — Prove it. Fix it. Prove the fix.](assets/vedette.svg)
 
-Vedette is a Windows-first, local-first app for **authorized** security assessment. It records who
-authorized an engagement and what is in scope, runs checks and tools only within that scope, merges their
-findings into issues and proves the ones it can with a harmless check. After a fix, a retest proves the
-fix. Everything runs and is stored on your own computer.
+**Vedette is a local-first Windows workspace for security assessment and reporting.** Keep the approved scope, findings and evidence together. When a client asks what changed after a fix, you can show the original finding, the retest result and what still needs attention.
 
-Use it only on systems you own or have written permission to test. Vedette enforces the scope you
-declare, but it cannot prove that you were authorized.
+[View a sample report](website/report@2x.webp) · [Explore the workspace](#inside-vedette) · [Compare plans](#plans) · [Read the licence](website/EULA.txt)
 
-## What it does
+> **Availability**
+> Public downloads are currently unavailable. You can explore the screenshots and sample report here without installing Vedette. This repository contains the public website and release information.
 
-- **Engagements and scope.** An engagement holds the authorizer, a reference, a time window and the
-  scope (hosts, IPs, CIDRs and URLs, with exclusions). Once it is active, its authorization can't be
-  edited. Every check is compared with it before anything is contacted, and again right before it runs.
-- **Assessments.** A website checkup (Quick, Standard, or Deep, which crawls the site and tests every
-  input with harmless values), a site crawl, a browser crawl for JavaScript sites (Playwright driving
-  the installed Edge, locked to scope; Deep proves XSS by execution with a screenshot), a
-  sensitive-files check, nmap (with offline CVE matching, actively exploited first), WhatWeb, sslscan,
-  Nikto, Nuclei and a route trace, all through fixed, reviewed profiles. There is no free-form command
-  interface. Targets are DNS-pinned to the addresses that passed the scope check.
-- **OWASP ZAP.** Vedette runs ZAP headless with fixed profiles behind its scope proxy: Baseline
-  (read-only crawl and passive rules), Standard and Deep (active rules, only where the engagement allows
-  state changes). Install it from System & tools.
-- **Recorded logins.** Log in once in a Vedette browser window; authenticated runs (browser crawl, ZAP
-  and the built-in checks) then log in by themselves and again when the session runs out. The password
-  stays in Windows Credential Manager.
-- **Imports.** Burp Suite and OWASP ZAP results, ZAP HAR traffic coverage against an OpenAPI file, and
-  Terraform plan review for AWS.
-- **Issues and proof.** Findings from all tools are merged into issues with suggested CVSS scores. Proof
-  checks re-test an issue without causing harm. An issue is **verified** when the check reproduces it and
-  **fixed** when a retest no longer does. A regression watch re-checks proven issues on a schedule.
-- **Reports.** A client report and a retest letter as HTML, PDF and Word. Every download is signed
-  (Ed25519), and **Verify a document** checks whether a report was altered.
-- **Testing Lab.** Lessons and simulators on a fictional app with synthetic data, the Acme Office
-  practice storefront, and a local lab replica on 127.0.0.1 that reproduces an engagement's kinds of
-  weaknesses. Nothing in the Lab contacts a real system.
-- **Recovery and audit.** A recovery journal saves the original state before any change and verifies
-  each restore. The audit log is append-only.
+## Inside Vedette
 
-## Install (Windows)
+**Start with the project overview.** Scout summarizes what changed since your last report. Review the work still in progress and see which findings need a decision.
 
-1. Download `Vedette-Setup.exe` from the latest release:
-   **[github.com/sinnes7kx/vedette-releases/releases/latest](https://github.com/sinnes7kx/vedette-releases/releases/latest)**.
-2. Optional: check the file against the SHA-256 in the release notes:
-   `Get-FileHash .\Vedette-Setup.exe -Algorithm SHA256` in PowerShell.
-3. Run it and accept the licence agreement. It installs for your Windows account only, needs no
-   administrator rights and includes its own Python. The installer isn't code-signed yet, so Windows
-   SmartScreen may warn you: choose **More info → Run anyway**.
-4. Open **Vedette** from the Start menu (or the finish page).
+[![Vedette Overview with a project summary and Scout’s briefing](website/overview.png)](website/overview@2x.webp)
 
-**Updating:** Vedette checks the releases page once an hour and shows **"vX.Y.Z available"** in the
-sidebar. Download that installer and run it over the existing installation: projects, engagements,
-recorded logins and settings are kept. Vedette 0.2.x can't see the new releases page, so install 0.3.0
-once by hand; later versions announce themselves.
+**Keep the review connected to the report.** Record who approved the work, which systems are covered and when the authorization applies. Review findings by severity and status, then compare them with earlier results. A retest letter gives the client a focused update without making them reread the entire assessment.
 
-**Requirements:** Windows 10 or 11 (64-bit) and Microsoft Edge. Optional scanning tools (nmap, ZAP,
-the browser engine and others) are installed later from **System & tools**.
+| [Engagements and scope](website/scope@2x.webp) | [Findings and reports](website/review@2x.webp) |
+| --- | --- |
+| [![Engagement records and authorization details](website/scope.png)](website/scope@2x.webp) | [![Findings organized by severity and review status](website/review.png)](website/review@2x.webp) |
 
-## Getting started
+## What a client sees
 
-1. Open **Testing Lab** to try the guided exercises and the local Acme Office storefront.
-2. For an authorized assessment, open **Engagements & scope**, record the permission and scope, activate
-   the engagement and run a website checkup. Optional tools are installed from **System & tools**, each
-   verified against a pinned SHA-256 hash.
-3. Prove the issues, record fixes with **Check fixes**, and export a signed report from
-   **Findings & reports**.
-   
-## Review API traffic captured in ZAP
+[![Sample report with five issues on one system, one high, one medium and three low](assets/report-summary.svg)](website/report@2x.webp)
 
-In an active engagement, open **Import findings, review traffic, or review a Terraform plan**. Choose
-**OWASP ZAP findings** for a Traditional JSON or XML alert report. For traffic, export your recorded
-messages as HAR with ZAP's [Import/Export add-on](https://www.zaproxy.org/docs/desktop/addons/import-export/)
-and choose **HAR traffic coverage**. Vedette groups in-scope records by method, origin and URL path; it
-excludes headers, query strings, bodies and credentials. Attach an OpenAPI 3 JSON file to see which
-documented operations were exercised, and save a snapshot to compare captures over time or include the
-coverage in a retest letter.
+In the [sample assessment](website/report@2x.webp), five issues were reported. Only one was confirmed. That distinction matters when a team decides what to fix first. The summary also names two checks with incomplete or missing results, so the reader can see where coverage ends.
 
-## Run from source
+**Report Studio** brings the plain-language summary, technical evidence and fix plan into one document. Preview the client’s copy before exporting it.
 
-Needs Python 3.13 and Node 22. In PowerShell, from the repository root:
+[![Report Studio showing the report editor and document preview](website/studio.png)](website/studio@2x.webp)
 
-```powershell
-py -3.13 -m venv backend\.venv
-backend\.venv\Scripts\python -m pip install -e "backend[dev,toolkit]"
-npm --prefix frontend install
-```
+## Plans
 
-Start the API, which serves http://127.0.0.1:8787:
+| Plan | Designed for | Included |
+| --- | --- | --- |
+| **Scout** | Individual projects | One active engagement, HTML reports, recovery and audit history. Free for individual use. |
+| **Pro** | Independent consultants | Everything in Scout, plus PDF and Word exports, custom branding, fix plans and CVSS scores. |
+| **Team** | Firms delivering client work | Everything in Pro, plus white-label reports, document signatures and audit exports in CSV and JSON Lines. |
 
-```powershell
-backend\.venv\Scripts\python -m vedette.main
-```
+## Windows and data storage
 
-In a second terminal, start the UI dev server at http://127.0.0.1:5173. It forwards requests to the API
-and adds the session token itself, so the browser never holds it:
+- **Requirements** — Windows 10 or 11 (64-bit) with Microsoft Edge. The installer includes Python and installs for your Windows account.
+- **Project data** — Vedette stores engagement data on your computer. You choose when to export or share a report. Optional integrations can send data to services you configure.
+- **Existing installations** — Open **System → Updates** to check for updates. Manage a Pro or Team licence under **System → Licence**.
 
-```powershell
-npm --prefix frontend run dev
-```
-
-## Tests
-
-```powershell
-cd backend; .venv\Scripts\python -m pytest -q
-npm --prefix frontend run build
-```
-
-Tests use loopback fixtures only and never contact a public host. The **Platform tests** workflow runs
-both on every pull request.
-
-## Architecture
-
-The UI talks only to the local API on 127.0.0.1, which requires a per-installation token and refuses
-requests from other websites. The API holds the scope gate, the job engine, the tool adapters, the
-proof checks and the report signer; data lives in a local SQLite database changed only through
-migrations.
-
-The earlier Tkinter app was removed from this repository; git history keeps it.
+Only assess systems you own or have explicit written permission to test. Record the approved scope and time window for each engagement. See the [Vedette licence agreement](website/EULA.txt) for terms of use.
