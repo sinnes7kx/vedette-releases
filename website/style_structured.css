@@ -2425,9 +2425,6 @@ nav a[aria-current=location] {
   gap: 0;
 }
 
-.intro .intro-text small {
-  margin: 0 0 18px;
-}
 
 .intro .intro-h1 {
   margin: 0;
@@ -2608,9 +2605,9 @@ header .brand:is(:hover, :focus-visible) {
 .intro {
   position: relative;
   isolation: isolate;
-  padding-block: clamp(52px,6vw,88px);
+  padding-block: clamp(48px,5vw,72px) 24px;
   grid-template-columns: 1.15fr .85fr;
-  gap: 3%;
+  gap: 24px 3%;
 }
 .intro::before {
   content: "";
@@ -2634,6 +2631,22 @@ header .brand:is(:hover, :focus-visible) {
 .art img { opacity: .84; width: 44%; filter: drop-shadow(0 0 16px #b39cff85); }
 .radar-sweep { background: conic-gradient(transparent 283deg,#a58cff06 306deg,#ab90ff33 359deg,#e1daff80); }
 .intro small::before { display: none; }
+.hero-summary {
+  grid-column: 1 / -1;
+  justify-self: start;
+  text-align: left;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.intro .hero-summary small {
+  justify-content: flex-start;
+  margin: 0 0 5px;
+  font-size: clamp(9px, 1.2vw, 10.5px);
+  letter-spacing: .13em;
+  font-weight: 500;
+}
 .intro small, section small {
   color: var(--violet);
   text-transform: uppercase;
@@ -2658,12 +2671,6 @@ header .brand:is(:hover, :focus-visible) {
   letter-spacing: .0125em;
 }
 .tagline em { color: #cbbeff; white-space: nowrap; }
-.intro .intro-text small {
-  order: 1;
-  margin: 28px 0 0;
-  font-weight: 400;
-  letter-spacing: .18em;
-}
 
 .intro .button, #download .button {
   min-height: 35px;
@@ -2726,12 +2733,11 @@ h2, #report h2 { font-weight: 300; letter-spacing: .005em; }
   padding-inline: clamp(20px,4vw,60px);
 }
 @media(max-width:850px) {
-  .intro { grid-template-columns: 1fr; gap: 24px; padding-block: 34px 46px; }
+  .intro { grid-template-columns: 1fr; gap: 24px; padding-block: 34px 20px; }
   .intro .art { order: -1; width: clamp(160px,42vw,224px); }
   .intro::before { mask-image: radial-gradient(ellipse 65% 36% at 50% 24%,black,transparent); }
   .intro .intro-h1 { font-size: clamp(56px,16vw,84px); }
   .intro .tagline { font-size: clamp(18px,5.25vw,28px); }
-  .intro .intro-text small { font-size: 9px; letter-spacing: .12em; margin-top: 21px; }
   .intro .button { padding-inline: 12px; font-size: 13px; }
   .expand span { display: none; }
   .expand { padding: 12px; }
