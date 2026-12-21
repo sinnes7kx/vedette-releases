@@ -9,6 +9,8 @@
   --muted: #aaabb5;
   --accent: #d6d7e1;
   --line: #ffffff19;
+  --kali-light: #5cabff;
+  --kali: #1983f5;
   --ease: cubic-bezier(.22,1,.36,1);
   --width: 1220px;
   --gutter: clamp(20px,5.5vw,88px);
@@ -234,12 +236,86 @@ main {
   margin-bottom: 23px;
 }
 
-.kali {
-  margin: 0 0 5px;
-  font-size: clamp(11px, 1.2vw, 10px);
-  letter-spacing: .13em;
+.feats {
+  display:inline;
+  margin: 0 0 -25px;
+  font-size: clamp(14px, 1.0vw, 14px);
+  letter-spacing: .1em;
   font-weight: 400;
 }
+
+.big {
+  font-size: clamp(16px, 1.0vw, 16px);
+  letter-spacing: .1em;
+  font-weight: 500;
+  bottom: 0;
+  margin-left: 16px;
+
+}
+
+.kali {
+  display:flex;
+  flex-wrap: nowrap;
+  margin: 0 0 -25px;
+  font-size: clamp(8px, 1.0vw, 9px);
+  letter-spacing: .1em;
+  font-weight: 400;
+  font-style: oblique;
+}
+
+.kali em {
+  margin-left: 5px;
+  font-size: clamp(14px, 1.2vw, 18px);
+  color: var(--kali);
+  letter-spacing: .1em;
+  font-weight: 400;
+  font-style: oblique;
+}
+
+.neon {
+  margin-left: 5px;
+  color: var(--kali);
+  font-style: oblique;
+  font-size: clamp(9px, 1.0vw, 10.5px);
+  letter-spacing: .1em;
+  font-weight: 200;
+  text-shadow: 0 0 .1vh var(--kali), 0 0 .1vh var(--kali), 0 0 .1vh var(--kali), 0 0 .1vh var(--kali), 0 0 .1vh var(--kali);
+  transition: text-shadow .42s ease-in-out, filter .42s ease-in-out, font-weight .42s ease-in-out , letter-spacing .42s ease-in-out;
+  animation: flicker 8s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+
+ from {
+    text-shadow: 0 0 .1vh var(--kali), 0 0 .1vh var(--kali), 0 0 1vh var(--kali);
+    color:var(--kali-light);
+    filter:brightness(1);
+    font-weight: 200;   
+    letter-spacing: .1em; 
+ }
+
+to {
+      text-shadow: 0 0 .1vh var(--kali-light), 0 0 1vh var(--kali-light), 0 0 .1vh var(--kali-light);
+      filter:brightness(1.14);
+      color: var(--kali);
+      font-weight: 200;
+      letter-spacing: .1em;
+  }
+
+}
+/* ------------------------------------- */
+
+
+
+
+
+
+
+
+
+
+/* ------------------------------------- */
+
 
 .intro small::before {
   content: "";
@@ -420,10 +496,10 @@ main {
   padding: 8px;
   border: 1px solid #c7c9d632;
   background: #17181e;
-  box-shadow: 0 26px 70px #0005,0 0 60px #a7a9be0b;
+  box-shadow: 0 26px 30px #0005,0 0 30px #a7a9be0b;
   border-radius: 13px;
   overflow: hidden;
-  cursor: zoom-in;
+  cursor: default;
 }
 
 .product-window:hover {
@@ -469,7 +545,7 @@ main {
   border: 0;
   background: transparent;
   color: var(--muted);
-  padding: 11px 15px;
+  padding: 0;
   font-size: 14px;
 }
 
@@ -537,7 +613,7 @@ main {
 }
 
 .tour-bar {
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
@@ -579,10 +655,11 @@ main {
 .steps button {
   border: 1px solid var(--line);
   border-radius: 7px;
-  width: 40px;
-  height: 40px;
+  width: 50px;
   padding: 0;
   font-size: 19px;
+  text-align: center;
+  justify-self: center;
 }
 
 #zoom {
@@ -735,7 +812,7 @@ figure img {
   border-radius: 16px;
   background: radial-gradient(ellipse at 93% 0%, var(--light), transparent 64%),
               linear-gradient(145deg, #181922, #101117 88%);
-  transition: box-shadow var(--hover), border-color var(--hover);
+  transition: box-shadow ease-in-out .32s, border-color ease-in-out .32s;
 }
 .grid .plan-pro {
   --ink: #d3bbff;
@@ -769,8 +846,8 @@ figure img {
 .plan-pro { --shine-delay: 3.8s; }
 .plan-team { --shine-delay: 7.4s; }
 @media (prefers-reduced-motion: no-preference) {
-  #plans.in-view .plan-art { animation: plan-shine 11s ease-in-out var(--shine-delay) infinite; }
-  #plans.in-view .plan-glint { animation: plan-spark 11s ease-in-out var(--shine-delay) infinite; }
+  #plans.in-view .plan-art { animation: plan-shine 9s ease-in-out var(--shine-delay) infinite; }
+  #plans.in-view .plan-glint { animation: plan-spark 9s ease-in-out var(--shine-delay) infinite; }
 }
 @keyframes plan-shine {
   0%, 17%, 100% { color: var(--ink); }
@@ -2221,7 +2298,7 @@ nav a[aria-current=location] {
   background: none;
   padding: 0;
   border: 0;
-  cursor: zoom-in;
+  cursor: default;
   border-radius: 6px;
 }
 
@@ -2451,7 +2528,7 @@ nav a[aria-current=location] {
 
 .brand {
   color: var(--text);
-  cursor: pointer;
+  cursor: default;
 }
 
 @media (max-width: 850px) {
@@ -2665,7 +2742,7 @@ header .brand:is(:hover, :focus-visible) {
 .intro .hero-summary small {
   justify-content: flex-start;
   margin: 0 0 5px;
-  font-size: clamp(11px, 1.2vw, 10.5px);
+  font-size: clamp(13px, 1.2vw, 11.5px);
   letter-spacing: .13em;
   font-weight: 500;
 }
