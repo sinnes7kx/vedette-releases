@@ -1528,13 +1528,6 @@ header {
   padding: 0 4px;
 }
 
-.intro-p {  
-  font-size: 16px;
-  margin: 22px auto 0;
-  max-width: 540px;
-  color: #aeb0bc;
-  margin-left: 6em;
-}
 
 .intro-text {
   display: flex;
@@ -2510,10 +2503,6 @@ nav a[aria-current=location] {
   font-size: clamp(40px, 4.7vw, 68px);
 }
 
-.intro .intro-p {
-  margin: 22px auto 0;
-  max-width: 575px;
-}
 
 .intro .actions {
   margin-top: 25px;
@@ -2598,8 +2587,8 @@ header .brand { justify-self: start; }
 #links a:hover, #links a[aria-current] { color: white; background: #c4b5ff12; }
 #links a[aria-current] { box-shadow: inset 0 -1px #b8a4ff80; }
 #open-palette, .header-actions .button {
-  min-height: 34px;
-  padding: 0 12px;
+  min-height: 32px;
+  padding: 0 10px;
   gap: 9px;
   font-size: 13px;
   border-radius: 8px;
@@ -2706,21 +2695,35 @@ header .brand { justify-self: start; }
   font-weight: 400;
   letter-spacing: .18em;
 }
-.intro .intro-p { max-width: 485px; text-wrap: balance; line-height: 1.65; }
+
 .intro .button, #download .button {
-  min-height: 42px;
-  border-radius: 9px;
-  padding-inline: 18px;
+  min-height: 35px;
+  padding: 6px 14px;
+  border-radius: 8px;
   font-weight: 500;
-  font-size: 14px;
+  font-size: 13px;
 }
-.intro .primary, #download .primary {
-  background: linear-gradient(115deg,#f3f0ff,#d6cdff);
-  box-shadow: 0 4px 24px #9474fc20;
+.button, .expand, #open-palette {
+  transition: color .55s ease, background-color .55s ease,
+              border-color .55s ease, box-shadow .55s ease;
 }
-.intro .primary:hover, #download .primary:hover {
-  background: #fff;
-  box-shadow: 0 5px 30px #9474fc45;
+.button, .expand { box-shadow: 0 2px 14px #b69cff10; }
+.button:is(:hover, :focus-visible), .expand:is(:hover, :focus-visible),
+#open-palette:is(:hover, :focus-visible) {
+  box-shadow: 0 2px 20px #b69cff30;
+  border-color: #c4b5ff63;
+}
+.intro .button.primary, #download .button.primary {
+  background-image: linear-gradient(115deg,#ffffff70,transparent);
+  background-color: #d6cdff;
+  box-shadow: 0 2px 16px #ab93ff26;
+}
+.intro .primary:is(:hover, :focus-visible), #download .primary:is(:hover, :focus-visible) {
+  background-color: #f4f1ff;
+  box-shadow: 0 3px 24px #ab93ff50;
+}
+@media (pointer: coarse) {
+  .intro .button, #download .button { min-height: 42px; }
 }
 
 /* Product sections */
@@ -2733,7 +2736,7 @@ h2, #report h2 { font-weight: 300; letter-spacing: .005em; }
   align-items: center;
   gap: 9px;
   border: 1px solid var(--line);
-  padding: 10px 14px;
+  padding: 8px 12px;
   border-radius: 8px;
   font-size: 13px;
   color: #d1d1e2;
@@ -2758,7 +2761,8 @@ h2, #report h2 { font-weight: 300; letter-spacing: .005em; }
 }
 .grid li::before, #report a, .questions details[open] summary { color: var(--violet); }
 #download {
-  background: radial-gradient(ellipse at left,#9671ff12,transparent 70%);
+  text-wrap: pretty;
+  background: radial-gradient(ellipse 50% 50% at center, #9671ff16, #9671ff09 55%, transparent 100%);
   padding-inline: clamp(20px,4vw,60px);
 }
 @media(max-width:850px) {
@@ -2767,7 +2771,6 @@ h2, #report h2 { font-weight: 300; letter-spacing: .005em; }
   .intro::before { mask-image: radial-gradient(ellipse 65% 36% at 50% 24%,black,transparent); }
   .intro .intro-h1 { font-size: clamp(56px,16vw,84px); }
   .intro .tagline { font-size: clamp(18px,5.25vw,28px); }
-  .intro .intro-p { margin-top: 16px; }
   .intro .intro-text small { font-size: 9px; letter-spacing: .12em; margin-top: 21px; }
   .intro .button { padding-inline: 12px; font-size: 13px; }
   .expand span { display: none; }
