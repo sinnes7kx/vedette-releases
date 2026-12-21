@@ -261,8 +261,6 @@ function placeContact(contact){
   contact.dot.style.top=`${50+Math.sin(radians)*radius}%`
 }
 function pulseContact(contact,now){
-  contact.dot.classList.remove('radar-hit')
-  void contact.dot.offsetWidth
   contact.dot.classList.add('radar-hit')
   contact.hitAt=now
 }
@@ -279,6 +277,7 @@ let lastSweep=null
 if('IntersectionObserver' in window){
   new IntersectionObserver(entries=>{
     radarVisible=entries[0].isIntersecting
+    sweep.style.animationPlayState = radarVisible ? 'running' : 'paused'
     lastSweep=null
   }).observe(art)
 }
@@ -337,15 +336,29 @@ function resetEyes(){
 document.documentElement.addEventListener('pointerleave',resetEyes)
 window.addEventListener('blur',resetEyes)
 reduceMotion.addEventListener('change',resetEyes)
-if ('IntersectionObserver' in window && !reduceMotion.matches) {
-  document.body.classList.add('cinema-ready')
-  const observer = new IntersectionObserver(entries=>{
-    for(const entry of entries) if(entry.isIntersecting){
-      entry.target.classList.add('reveal-section')
-      observer.unobserve(entry.target)
+
+// Keep the radar echoes in the margins. Only visible sections need to animate.
+if ('IntersectionObserver' in window) {
+  const visibility = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      entry.target.classList.toggle('in-view', entry.isIntersecting)
     }
-  },{threshold:.12})
-  document.querySelectorAll('.showcase,.features,.story,.stack,#guide').forEach(section=>observer.observe(section))
+  })
+  document.querySelectorAll('section:not(.intro)').forEach((section, index) => {
+    const field = document.createElement('div')
+    field.className = 'echo-field'
+    field.setAttribute('aria-hidden', 'true')
+    for (let i = 0; i < 8; i++) {
+      const spark = document.createElement('i')
+      const seed = index * 11 + i * 7
+      spark.style.top = (6 + i * 12 + seed % 9) + '%'
+      spark.style[i % 2 ? 'right' : 'left'] = 'calc(var(--gutter) * ' + (0.16 + seed % 5 * 0.16).toFixed(2) + ')'
+      spark.style.setProperty('--phase', -(seed % 31) / 3 + 's')
+      field.append(spark)
+    }
+    section.append(field)
+    visibility.observe(field)
+  })
 }
 
 // Search the website locally; the palette navigates only to existing content.
@@ -435,18 +448,20 @@ palette.addEventListener('pointercancel',()=>paletteBackdrop=false)
 
 // Highlight the current main section without adding extra navigation items.
 const sectionLinks=[...document.querySelectorAll('#links a')]
+const destinations=sectionLinks.map(link=>document.querySelector(link.hash))
+let activeLink=null
 let navFrame=0
 function updateNavigation(){
   navFrame=0
   let active=null
-  for(const link of sectionLinks){
-    const section=document.querySelector(link.getAttribute('href'))
-    if(section && section.getBoundingClientRect().top<=Math.min(window.innerHeight*.36,230))active=link
-  }
-  sectionLinks.forEach(link=>{
-    if(link===active)link.setAttribute('aria-current','location')
-    else link.removeAttribute('aria-current')
+  const marker=Math.min(window.innerHeight*.36,230)
+  destinations.forEach((section,index)=>{
+    if(section.getBoundingClientRect().top<=marker)active=sectionLinks[index]
   })
+  if(active===activeLink)return
+  activeLink?.removeAttribute('aria-current')
+  active?.setAttribute('aria-current','location')
+  activeLink=active
 }
 window.addEventListener('scroll',()=>{if(!navFrame)navFrame=requestAnimationFrame(updateNavigation)},{passive:true})
 window.addEventListener('resize',updateNavigation)
