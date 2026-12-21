@@ -2632,6 +2632,7 @@ header .brand:is(:hover, :focus-visible) {
 .radar-sweep { background: conic-gradient(transparent 283deg,#a58cff06 306deg,#ab90ff33 359deg,#e1daff80); }
 .intro small::before { display: none; }
 .hero-summary {
+  max-width: 64ch;
   grid-column: 1 / -1;
   justify-self: start;
   text-align: left;
