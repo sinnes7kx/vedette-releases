@@ -344,6 +344,7 @@ if ('IntersectionObserver' in window) {
       entry.target.classList.toggle('in-view', entry.isIntersecting)
     }
   })
+  visibility.observe(document.querySelector('.vedette-particles'))
   document.querySelectorAll('section:not(.intro)').forEach((section, index) => {
     const field = document.createElement('div')
     field.className = 'echo-field'
@@ -446,23 +447,42 @@ palette.addEventListener('pointerdown',event=>{paletteBackdrop=event.button===0&
 palette.addEventListener('click',event=>{if(paletteBackdrop&&outsidePalette(event))palette.close();paletteBackdrop=false})
 palette.addEventListener('pointercancel',()=>paletteBackdrop=false)
 
-// Highlight the current main section without adding extra navigation items.
-const sectionLinks=[...document.querySelectorAll('#links a')]
-const destinations=sectionLinks.map(link=>document.querySelector(link.hash))
-let activeLink=null
-let navFrame=0
-function updateNavigation(){
-  navFrame=0
-  let active=null
-  const marker=Math.min(window.innerHeight*.36,230)
-  destinations.forEach((section,index)=>{
-    if(section.getBoundingClientRect().top<=marker)active=sectionLinks[index]
-  })
-  if(active===activeLink)return
-  activeLink?.removeAttribute('aria-current')
-  active?.setAttribute('aria-current','location')
-  activeLink=active
+// One frame for the reading indicator, section dots, Scout and top navigation.
+const progress=document.createElement('div');progress.className='vedette-reading-progress';progress.setAttribute('aria-hidden','true');document.body.append(progress);
+const sections=[['top','Home'],['workbench','Workbench'],['tour','Product tour'],['features','Features'],['report','Reporting'],['plans','Plans'],['guide','Support']].map(([id,label])=>({id,label,el:document.getElementById(id)})).filter(x=>x.el);
+const dots=document.createElement('nav');dots.className='vedette-section-nav';dots.setAttribute('aria-label','Section navigation');for(const item of sections){const a=document.createElement('a');a.href='#'+item.id;a.setAttribute('aria-label',item.label);const span=document.createElement('span');span.textContent=item.label;a.append(span);dots.append(a);item.dot=a}document.body.append(dots);
+const scoutGuide=document.querySelector('#scout-guide'),context=document.createElement('p');context.id='scout-context';if(scoutGuide)scoutGuide.append(context);
+const tips={top:'Start with the product tour to explore Vedette.',workbench:'Explore how Workbench connects assessment results.',tour:'Choose a workspace view or enlarge its screenshot.',features:'Explore briefings, retest letters and signed reports.',report:'Open the sample report to see how evidence is presented.',plans:'Compare Scout, Pro and Team by your workflow.',guide:'Find installation, licence and update information.'};
+const topLinks = new Map([...document.querySelectorAll('#links a')].map(a => [a.hash.slice(1), a]))
+let previousSection, previousLink, navFrame
+function updateNavigation() {
+  navFrame = 0
+  const max = document.documentElement.scrollHeight - innerHeight
+  const marker = Math.min(220, innerHeight * .35)
+  let current = sections[0], active
+  for (const section of sections) {
+    if (section.id !== 'top' && section.el.getBoundingClientRect().top > marker) break
+    current = section
+    if (topLinks.has(section.id)) active = topLinks.get(section.id)
+  }
+  progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0) + ')'
+  document.body.classList.toggle('vedette-scrolled', scrollY > 70)
+  if (current !== previousSection) {
+    previousSection?.dot.removeAttribute('aria-current')
+    current.dot.setAttribute('aria-current', 'location')
+    context.textContent = tips[current.id]
+    previousSection = current
+  }
+  if (active !== previousLink) {
+    previousLink?.removeAttribute('aria-current')
+    active?.setAttribute('aria-current', 'location')
+    previousLink = active
+  }
 }
-window.addEventListener('scroll',()=>{if(!navFrame)navFrame=requestAnimationFrame(updateNavigation)},{passive:true})
-window.addEventListener('resize',updateNavigation)
+function queueNavigation() {
+  if (!navFrame) navFrame = requestAnimationFrame(updateNavigation)
+}
+window.addEventListener('scroll', queueNavigation, {passive: true})
+window.addEventListener('resize', queueNavigation)
+if ('ResizeObserver' in window) new ResizeObserver(queueNavigation).observe(document.body)
 updateNavigation()

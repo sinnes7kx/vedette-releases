@@ -12,6 +12,62 @@
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="style_structured.css?v=motion1">
   <script defer src="site.js?v=motion1"></script>
+<style>
+@media(prefers-reduced-motion:no-preference){
+.intro{position:relative;isolation:isolate}.intro > .vedette-particles{position:absolute;inset:0 -4%;width:auto;height:auto;max-width:none;display:block;pointer-events:none;overflow:hidden;z-index:2;mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 94%,transparent)}
+.vedette-particles i{position:absolute;width:2px;height:2px;border-radius:50%;background:#e2d7ff;box-shadow:0 0 5px #c5aaff,0 0 12px #a88aff88;animation:vedette-drift 12s ease-in-out infinite alternate}
+@keyframes vedette-drift{from{transform:translate(0,0);opacity:.48}to{transform:translate(15px,-24px);opacity:.95}}
+}
+
+.vedette-reading-progress{position:fixed;top:0;left:0;height:2px;width:100%;transform:scaleX(0);transform-origin:left;background:#c4b2f6;opacity:.65;z-index:9999;pointer-events:none}
+#links a[aria-current="location"]{color:#e2d7ff;border-color:#a68bdf55;background:#a68bdf12}
+@media(prefers-reduced-motion:no-preference){.intro .button,.header-actions .button{transition:background-color var(--hover),border-color var(--hover),box-shadow var(--hover)}.intro .button:hover,.header-actions .button:hover{box-shadow:0 0 18px #b69aff19}}
+
+.intro .vedette-ambient{position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 280px 220px at var(--mx,70%) var(--my,40%),#b39aff13,transparent 90%);opacity:0;transition:opacity .4s}
+.intro:hover .vedette-ambient{opacity:1}
+.intro .art{translate:var(--rx,0px) var(--ry,0px);transition:translate .35s ease}
+.vedette-section-nav{position:fixed;right:18px;top:50%;translate:0 -50%;display:grid;gap:14px;z-index:20}
+.vedette-section-nav a{width:9px;height:9px;border:1px solid #b5a3d97a;border-radius:50%;position:relative;background:#14131a}
+.vedette-section-nav a[aria-current]{background:#cbbaff;box-shadow:0 0 8px #b29aff55}
+.vedette-section-nav a span{position:absolute;right:18px;top:50%;translate:0 -50%;white-space:nowrap;opacity:0;pointer-events:none;background:#17151e;padding:5px 9px;border-radius:5px;color:#ddd3f3;font-size:12px}
+.vedette-section-nav a:is(:hover,:focus-visible) span{opacity:1}
+body.vedette-scrolled > header{background-color:#101014f2;box-shadow:0 4px 20px #0002}
+body.vedette-scrolled > header .brand img{max-height:22px}
+.vedette-hotspot-wrap{position:relative}
+.vedette-hotspot{position:absolute;right:12px;bottom:12px;z-index:2;border:1px solid #b9a4f477;background:#15131fee;color:#e5dcff;border-radius:20px;padding:7px 12px;cursor:pointer;font:inherit;font-size:12px}
+.vedette-hotspot-note{position:absolute;right:12px;bottom:52px;z-index:3;max-width:min(330px,85%);background:#15131ff5;border:1px solid #b9a4f455;border-radius:9px;padding:14px;color:#e5dcff;font-size:13px;line-height:1.6;box-shadow:0 8px 24px #0005}
+.vedette-compare{margin:18px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vedette-compare button{cursor:pointer}
+.vedette-compare button[aria-pressed=true]{border-color:#bca9ed;color:#e3d8ff;background:#bca9ed18}
+#plans .vedette-plan-focus{outline:1px solid #bca9ed88;outline-offset:3px}
+#plans .vedette-plan-muted{opacity:.64}
+.vedette-plan-summary{font-size:13px;color:#c5b8e3}
+#scout-context{font-size:13px;color:#c5b8e3;border-top:1px solid #ffffff15;padding-top:10px}
+@media(max-width:1100px){.vedette-section-nav{display:none}}
+@media(prefers-reduced-motion:reduce){.intro .vedette-ambient{display:none}.intro .art{translate:none;transition:none}}
+.intro > .vedette-particles{position:absolute;inset:0 -4%;width:auto;height:auto;max-width:none;display:block;pointer-events:none;overflow:hidden;z-index:2;mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 94%,transparent)}
+.vedette-particles i{position:absolute;border-radius:50%;background:#e2d7ff;box-shadow:0 0 5px #c5aaff,0 0 12px #a88aff88}
+@media(prefers-reduced-motion:reduce){.vedette-particles i{animation:none;opacity:.65}}
+.intro > .intro-text,.intro > .hero-summary{position:relative;z-index:3}
+.intro::before{mask-image:radial-gradient(ellipse 75% 65% at 50% 43%,black 15%,transparent 100%)}
+@media(max-width:850px){.intro > .vedette-particles{inset:0}}
+.intro .art{cursor:default;transition:translate .18s ease,filter .3s ease}
+.intro .art.vedette-tracking{filter:drop-shadow(0 0 20px #b69aff55)}
+.vedette-reticle{position:absolute;inset:0;pointer-events:none;z-index:5;opacity:0;transition:opacity .2s}
+.vedette-tracking .vedette-reticle{opacity:1}
+.vedette-reticle::before{content:"";position:absolute;left:var(--tx,50%);top:var(--ty,50%);width:24px;height:24px;border:1px solid #e0d5ffb0;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 12px #b69aff88}
+.vedette-reticle::after{content:"";position:absolute;left:var(--tx,50%);top:var(--ty,50%);width:4px;height:4px;background:#eee7ff;border-radius:50%;transform:translate(-50%,-50%)}
+.vedette-tracking .radar-sweep{animation:none!important;transform:rotate(var(--bearing,0deg));transition:transform .08s linear}
+@media(prefers-reduced-motion:reduce){.vedette-reticle{transition:none}}
+.intro > .vedette-particles{position:absolute;inset:0;display:block;width:auto;height:auto;z-index:2;pointer-events:none;opacity:1;visibility:visible}
+.intro > .vedette-particles > i{display:block;position:absolute;opacity:.8;background:#e2d7ff}
+@media(max-width:600px){.vedette-particles i:nth-child(2n){display:none}}
+/* Restrained radar-side atmosphere */
+.intro > .vedette-particles{inset:0 auto 0 0;width:54%;mask-image:linear-gradient(to right,#000 0%,#000 65%,transparent 100%);opacity:.48}
+.intro > .vedette-particles > i{width:1.5px!important;height:1.5px!important;box-shadow:0 0 4px #b69aff88;background:#cbbaff}
+.intro > .vedette-particles > i:nth-child(3n){display:none}
+@media(max-width:850px){.intro > .vedette-particles{inset:0 0 auto;width:100%;height:clamp(170px,44vw,250px);mask-image:linear-gradient(to bottom,#000 0%,#000 65%,transparent 100%)}}
+</style>
 </head>
 
 <body id="top">
@@ -51,6 +107,7 @@
 
 <main>
 <section class="intro">
+  <span class="vedette-particles" aria-hidden="true"><i style="left:1.33%;top:3.33%;width:3px;height:3px;animation-delay:0s;animation-duration:12s"></i><i style="left:10.00%;top:13.33%;width:2px;height:2px;animation-delay:-1.7s;animation-duration:13s"></i><i style="left:18.67%;top:11.67%;width:2px;height:2px;animation-delay:-3.4s;animation-duration:14s"></i><i style="left:22.67%;top:10.00%;width:2px;height:2px;animation-delay:-5.1s;animation-duration:15s"></i><i style="left:31.33%;top:8.33%;width:2px;height:2px;animation-delay:-6.8s;animation-duration:16s"></i><i style="left:35.33%;top:6.67%;width:2px;height:2px;animation-delay:-8.5s;animation-duration:17s"></i><i style="left:44.00%;top:5.00%;width:2px;height:2px;animation-delay:-10.2s;animation-duration:18s"></i><i style="left:48.00%;top:3.33%;width:3px;height:3px;animation-delay:-11.9s;animation-duration:19s"></i><i style="left:56.67%;top:13.33%;width:2px;height:2px;animation-delay:-13.6s;animation-duration:20s"></i><i style="left:65.33%;top:11.67%;width:2px;height:2px;animation-delay:-15.299999999999999s;animation-duration:21s"></i><i style="left:69.33%;top:10.00%;width:2px;height:2px;animation-delay:-17s;animation-duration:22s"></i><i style="left:78.00%;top:8.33%;width:2px;height:2px;animation-delay:-18.7s;animation-duration:23s"></i><i style="left:82.00%;top:6.67%;width:2px;height:2px;animation-delay:-20.4s;animation-duration:24s"></i><i style="left:90.67%;top:5.00%;width:2px;height:2px;animation-delay:-22.099999999999998s;animation-duration:12s"></i><i style="left:94.67%;top:3.33%;width:3px;height:3px;animation-delay:-23.8s;animation-duration:13s"></i><i style="left:3.33%;top:30.00%;width:2px;height:2px;animation-delay:-25.5s;animation-duration:14s"></i><i style="left:12.00%;top:28.33%;width:2px;height:2px;animation-delay:-27.2s;animation-duration:15s"></i><i style="left:16.00%;top:26.67%;width:2px;height:2px;animation-delay:-28.9s;animation-duration:16s"></i><i style="left:24.67%;top:25.00%;width:2px;height:2px;animation-delay:-30.599999999999998s;animation-duration:17s"></i><i style="left:28.67%;top:23.33%;width:2px;height:2px;animation-delay:-32.3s;animation-duration:18s"></i><i style="left:37.33%;top:21.67%;width:2px;height:2px;animation-delay:-34s;animation-duration:19s"></i><i style="left:41.33%;top:20.00%;width:3px;height:3px;animation-delay:-35.699999999999996s;animation-duration:20s"></i><i style="left:50.00%;top:30.00%;width:2px;height:2px;animation-delay:-37.4s;animation-duration:21s"></i><i style="left:58.67%;top:28.33%;width:2px;height:2px;animation-delay:-39.1s;animation-duration:22s"></i><i style="left:62.67%;top:26.67%;width:2px;height:2px;animation-delay:-40.8s;animation-duration:23s"></i><i style="left:71.33%;top:25.00%;width:2px;height:2px;animation-delay:-42.5s;animation-duration:24s"></i><i style="left:75.33%;top:23.33%;width:2px;height:2px;animation-delay:-44.199999999999996s;animation-duration:12s"></i><i style="left:84.00%;top:21.67%;width:2px;height:2px;animation-delay:-45.9s;animation-duration:13s"></i><i style="left:88.00%;top:20.00%;width:3px;height:3px;animation-delay:-47.6s;animation-duration:14s"></i><i style="left:96.67%;top:30.00%;width:2px;height:2px;animation-delay:-49.3s;animation-duration:15s"></i><i style="left:5.33%;top:45.00%;width:2px;height:2px;animation-delay:-51s;animation-duration:16s"></i><i style="left:9.33%;top:43.33%;width:2px;height:2px;animation-delay:-52.699999999999996s;animation-duration:17s"></i><i style="left:18.00%;top:41.67%;width:2px;height:2px;animation-delay:-54.4s;animation-duration:18s"></i><i style="left:22.00%;top:40.00%;width:2px;height:2px;animation-delay:-56.1s;animation-duration:19s"></i><i style="left:30.67%;top:38.33%;width:2px;height:2px;animation-delay:-57.8s;animation-duration:20s"></i><i style="left:34.67%;top:36.67%;width:3px;height:3px;animation-delay:-59.5s;animation-duration:21s"></i><i style="left:43.33%;top:46.67%;width:2px;height:2px;animation-delay:-61.199999999999996s;animation-duration:22s"></i><i style="left:52.00%;top:45.00%;width:2px;height:2px;animation-delay:-62.9s;animation-duration:23s"></i><i style="left:56.00%;top:43.33%;width:2px;height:2px;animation-delay:-64.6s;animation-duration:24s"></i><i style="left:64.67%;top:41.67%;width:2px;height:2px;animation-delay:-66.3s;animation-duration:12s"></i><i style="left:68.67%;top:40.00%;width:2px;height:2px;animation-delay:-68s;animation-duration:13s"></i><i style="left:77.33%;top:38.33%;width:2px;height:2px;animation-delay:-69.7s;animation-duration:14s"></i><i style="left:81.33%;top:36.67%;width:3px;height:3px;animation-delay:-71.39999999999999s;animation-duration:15s"></i><i style="left:90.00%;top:46.67%;width:2px;height:2px;animation-delay:-73.1s;animation-duration:16s"></i><i style="left:98.67%;top:45.00%;width:2px;height:2px;animation-delay:-74.8s;animation-duration:17s"></i><i style="left:2.67%;top:60.00%;width:2px;height:2px;animation-delay:-76.5s;animation-duration:18s"></i><i style="left:11.33%;top:58.33%;width:2px;height:2px;animation-delay:-78.2s;animation-duration:19s"></i><i style="left:15.33%;top:56.67%;width:2px;height:2px;animation-delay:-79.89999999999999s;animation-duration:20s"></i><i style="left:24.00%;top:55.00%;width:2px;height:2px;animation-delay:-81.6s;animation-duration:21s"></i><i style="left:28.00%;top:53.33%;width:3px;height:3px;animation-delay:-83.3s;animation-duration:22s"></i><i style="left:36.67%;top:63.33%;width:2px;height:2px;animation-delay:-85s;animation-duration:23s"></i><i style="left:45.33%;top:61.67%;width:2px;height:2px;animation-delay:-86.7s;animation-duration:24s"></i><i style="left:49.33%;top:60.00%;width:2px;height:2px;animation-delay:-88.39999999999999s;animation-duration:12s"></i><i style="left:58.00%;top:58.33%;width:2px;height:2px;animation-delay:-90.1s;animation-duration:13s"></i><i style="left:62.00%;top:56.67%;width:2px;height:2px;animation-delay:-91.8s;animation-duration:14s"></i><i style="left:70.67%;top:55.00%;width:2px;height:2px;animation-delay:-93.5s;animation-duration:15s"></i><i style="left:74.67%;top:53.33%;width:3px;height:3px;animation-delay:-95.2s;animation-duration:16s"></i><i style="left:83.33%;top:63.33%;width:2px;height:2px;animation-delay:-96.89999999999999s;animation-duration:17s"></i><i style="left:92.00%;top:61.67%;width:2px;height:2px;animation-delay:-98.6s;animation-duration:18s"></i><i style="left:96.00%;top:60.00%;width:2px;height:2px;animation-delay:-100.3s;animation-duration:19s"></i><i style="left:4.67%;top:75.00%;width:2px;height:2px;animation-delay:-102s;animation-duration:20s"></i><i style="left:8.67%;top:73.33%;width:2px;height:2px;animation-delay:-103.7s;animation-duration:21s"></i><i style="left:17.33%;top:71.67%;width:2px;height:2px;animation-delay:-105.39999999999999s;animation-duration:22s"></i><i style="left:21.33%;top:70.00%;width:3px;height:3px;animation-delay:-107.1s;animation-duration:23s"></i><i style="left:30.00%;top:80.00%;width:2px;height:2px;animation-delay:-108.8s;animation-duration:24s"></i><i style="left:38.67%;top:78.33%;width:2px;height:2px;animation-delay:-110.5s;animation-duration:12s"></i><i style="left:42.67%;top:76.67%;width:2px;height:2px;animation-delay:-112.2s;animation-duration:13s"></i><i style="left:51.33%;top:75.00%;width:2px;height:2px;animation-delay:-113.89999999999999s;animation-duration:14s"></i><i style="left:55.33%;top:73.33%;width:2px;height:2px;animation-delay:-115.6s;animation-duration:15s"></i><i style="left:64.00%;top:71.67%;width:2px;height:2px;animation-delay:-117.3s;animation-duration:16s"></i><i style="left:68.00%;top:70.00%;width:3px;height:3px;animation-delay:-119s;animation-duration:17s"></i><i style="left:76.67%;top:80.00%;width:2px;height:2px;animation-delay:-120.7s;animation-duration:18s"></i><i style="left:85.33%;top:78.33%;width:2px;height:2px;animation-delay:-122.39999999999999s;animation-duration:19s"></i><i style="left:89.33%;top:76.67%;width:2px;height:2px;animation-delay:-124.1s;animation-duration:20s"></i><i style="left:98.00%;top:75.00%;width:2px;height:2px;animation-delay:-125.8s;animation-duration:21s"></i><i style="left:2.00%;top:90.00%;width:2px;height:2px;animation-delay:-127.5s;animation-duration:22s"></i><i style="left:10.67%;top:88.33%;width:2px;height:2px;animation-delay:-129.2s;animation-duration:23s"></i><i style="left:14.67%;top:86.67%;width:3px;height:3px;animation-delay:-130.9s;animation-duration:24s"></i><i style="left:23.33%;top:96.67%;width:2px;height:2px;animation-delay:-132.6s;animation-duration:12s"></i><i style="left:32.00%;top:95.00%;width:2px;height:2px;animation-delay:-134.29999999999998s;animation-duration:13s"></i><i style="left:36.00%;top:93.33%;width:2px;height:2px;animation-delay:-136s;animation-duration:14s"></i><i style="left:44.67%;top:91.67%;width:2px;height:2px;animation-delay:-137.7s;animation-duration:15s"></i><i style="left:48.67%;top:90.00%;width:2px;height:2px;animation-delay:-139.4s;animation-duration:16s"></i><i style="left:57.33%;top:88.33%;width:2px;height:2px;animation-delay:-141.1s;animation-duration:17s"></i><i style="left:61.33%;top:86.67%;width:3px;height:3px;animation-delay:-142.79999999999998s;animation-duration:18s"></i></span>
   <div class="intro-text">
     <h1 class="intro-h1">Vedette</h1>
     <p class="tagline">Prove it. Fix it. <em>Prove the fix.</em></p>
@@ -81,7 +138,12 @@
 
   <div class="hero-summary">
     <small><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="currentColor"><path d="M0 0h7v7H0zm9 0h7v7H9zM0 9h7v7H0zm9 0h7v7H9z"/></svg>Ethical hacking toolkit for Windows</small>
-    <span>Vedette supports Windows versions of tools available in Kali Linux. Review HTTP traffic, check cookies and TLS settings, and document fixes.</span>
+    <span><br><b>• Capture HTTP traffic live.<br>
+      • Send HTML requests.<br>
+      • XSS payloads. <br>
+      • SQL-injections.<br>
+      • Export complete reports.<br>
+      + more tools.</b><br><br>Vedette supports Windows versions of tools available in Kali Linux.</span>
   </div>
 </section>
 
@@ -96,6 +158,7 @@
 
 </section>
 
+
 <section id="tour" class="showcase" aria-labelledby="tour-title">
   <div class="section-head">
     <div><small>Product tour</small><h2 id="tour-title">Explore the workspace.</h2><p>Review HTTP traffic, track findings and verify fixes in one workspace. Turn your evidence into a client-ready report.</p></div>
@@ -103,7 +166,7 @@
   <select id="screen-picker" aria-label="Choose a Vedette screen"></select>
   <div class="tour-navigation">
   <div class="screens" role="group" aria-label="Choose a screen">
-    <button data-screen="proxy" data-image="proxy2.png" aria-pressed="true"
+    <button data-screen="proxy" data-image="bcn3.png" aria-pressed="true"
       data-heading="Match a request to its response"
       data-caption="The history lists 2,000 requests. The highlighted row shows a JavaScript file that loaded in 69 milliseconds. The two panes below show what the browser requested and the headers the server returned."
       data-alt="Proxy history with a JavaScript request selected and its 200 OK response displayed alongside it.">Proxy</button>
@@ -145,7 +208,7 @@
     </div>
   </div>
   <button class="preview product-window" aria-label="Enlarge Vedette screenshot" aria-haspopup="dialog">
-    <img src="proxy2.png" width="1909" height="1017" alt="Proxy history with a JavaScript request selected and its 200 OK response displayed alongside it." loading="lazy" draggable="false">
+    <img src="bcn3.png" width="1909" height="1017" alt="Proxy history with a JavaScript request selected and its 200 OK response displayed alongside it." loading="lazy" draggable="false">
   </button>
 </section>
 <dialog id="image-viewer" aria-labelledby="viewer-title">
@@ -294,5 +357,14 @@
     <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14V2M3 7l5-5 5 5"/></svg>
   </a>
 </footer>
+<script>
+(()=>{const motion=matchMedia('(prefers-reduced-motion: no-preference)');
+const intro=document.querySelector('.intro'),art=document.querySelector('.intro .art');
+if(intro&&art&&motion.matches&&matchMedia('(hover:hover) and (pointer:fine)').matches){const ambient=document.createElement('span');ambient.className='vedette-ambient';ambient.setAttribute('aria-hidden','true');intro.append(ambient);intro.addEventListener('pointermove',e=>{if(!motion.matches)return;const b=intro.getBoundingClientRect();const x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;ambient.style.setProperty('--mx',x*100+'%');ambient.style.setProperty('--my',y*100+'%');art.style.setProperty('--rx',(x-.5)*8+'px');art.style.setProperty('--ry',(y-.5)*6+'px')},{passive:true});intro.addEventListener('pointerleave',()=>{art.style.setProperty('--rx','0px');art.style.setProperty('--ry','0px')})}
+const preview=document.querySelector('#tour .preview');if(preview){const wrap=document.createElement('div');wrap.className='vedette-hotspot-wrap';preview.before(wrap);wrap.append(preview);const btn=document.createElement('button');btn.type='button';btn.className='vedette-hotspot';btn.textContent='＋ Explore this view';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','vedette-hotspot-note');const note=document.createElement('div');note.className='vedette-hotspot-note';note.id='vedette-hotspot-note';note.hidden=true;wrap.append(btn,note);function updateNote(){const selected=document.querySelector('[data-screen][aria-pressed="true"]');if(selected)note.textContent=selected.dataset.heading+' — '+selected.dataset.caption}btn.addEventListener('click',()=>{note.hidden=!note.hidden;btn.setAttribute('aria-expanded',String(!note.hidden));updateNote()});wrap.addEventListener('keydown',e=>{if(e.key==='Escape'&&!note.hidden){note.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus()}});const heading=document.querySelector('#screen-heading');if(heading)new MutationObserver(updateNote).observe(heading,{childList:true,subtree:true,characterData:true});}
+const plans=document.querySelector('#plans');if(plans){const grid=plans.querySelector('.grid'),bar=document.createElement('div');bar.className='vedette-compare';bar.setAttribute('role','group');bar.setAttribute('aria-label','Highlight plan differences');const summary=document.createElement('p');summary.className='vedette-plan-summary';summary.setAttribute('aria-live','polite');const options=[['all','All plans','Compare the complete plan summaries.'],['scout','Individual','Scout is free for individual projects, with one active engagement.'],['pro','Consultant','Pro adds unlimited engagements, Workbench and advanced reporting.'],['team','Firm','Team adds white-label reports, signatures and scheduled runs.']];for(const [id,label,copy] of options){const b=document.createElement('button');b.type='button';b.className='button';b.textContent=label;b.setAttribute('aria-pressed',String(id==='all'));bar.append(b);b.addEventListener('click',()=>{for(const other of bar.querySelectorAll('button'))other.setAttribute('aria-pressed',String(other===b));for(const card of grid.querySelectorAll('article')){const chosen=card.classList.contains('plan-'+id);card.classList.toggle('vedette-plan-focus',id!=='all'&&chosen);card.classList.toggle('vedette-plan-muted',id!=='all'&&!chosen)}summary.textContent=copy})}summary.textContent=options[0][2];grid.before(bar,summary)}
+if(art){const reticle=document.createElement('span');reticle.className='vedette-reticle';reticle.setAttribute('aria-hidden','true');art.append(reticle);art.addEventListener('pointermove',e=>{const b=art.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;art.classList.add('vedette-tracking');art.style.setProperty('--tx',x/b.width*100+'%');art.style.setProperty('--ty',y/b.height*100+'%');art.style.setProperty('--bearing',(Math.atan2(y-b.height/2,x-b.width/2)*180/Math.PI+90)+'deg')});art.addEventListener('pointerleave',()=>art.classList.remove('vedette-tracking'));art.addEventListener('pointercancel',()=>art.classList.remove('vedette-tracking'))}
+})();
+</script>
 </body>
 </html>
