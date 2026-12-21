@@ -10,8 +10,8 @@
   <title>Vedette — Local-first security reporting for Windows</title>
   <meta name="description" content="Organize authorized assessment findings, track fixes and deliver clear client reports in Vedette for Windows.">
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="style_structured.css?v=signal1">
-  <script defer src="site.js?v=signal1"></script>
+  <link rel="stylesheet" href="style_structured.css?v=screens2">
+  <script defer src="site.js?v=screens2"></script>
 </head>
 
 <body id="top">
@@ -87,11 +87,11 @@
 
 <section id="workbench" class="showcase" aria-labelledby="workbench-title">
   <div class="section-head">
-    <div><small>Visual workflows · Pro and Team</small><h2 id="workbench-title">The Workbench.</h2><p>Follow the lines from left to right. This workflow brings several results together, compares them with the previous run and sends a notification if a problem returns.</p></div>
+    <div><small>Visual workflows · Pro and Team</small><h2 id="workbench-title">Workbench and pipelines.</h2><p>Follow the lines from left to right. This workflow brings several results together, compares them with the previous run and sends a notification if a problem returns.</p></div>
   </div>
 
   <button class="workbench-preview product-window" aria-label="Enlarge Workbench screenshot" aria-haspopup="dialog">
-    <img src="workbench.png" srcset="workbench@2x.webp 2x" width="1920" height="1016" alt="Workbench diagram with parallel branches feeding a comparison step and a conditional notification." draggable="false">
+    <img src="pipelines.png" width="1920" height="1017" alt="Workbench showing the Weekly pentest pipeline, a list of saved flows and a panel explaining the selected flow." draggable="false">
   </button>
 
 </section>
@@ -103,10 +103,10 @@
   <select id="screen-picker" aria-label="Choose a Vedette screen"></select>
   <div class="tour-navigation">
   <div class="screens" role="group" aria-label="Choose a screen">
-    <button data-screen="proxy" aria-pressed="true"
+    <button data-screen="proxy" data-image="proxy2.png" aria-pressed="true"
       data-heading="Match a request to its response"
-      data-caption="Proxy pairs each browser request with the server’s reply. In this example, the request on the left contains the search term “jacket”. The response on the right shows the demo shop’s results page."
-      data-alt="Seven HTTP exchanges above a selected search request for “jacket” and its 200 OK response.">Proxy</button>
+      data-caption="The history lists 2,000 requests. The highlighted row shows a JavaScript file that loaded in 69 milliseconds. The two panes below show what the browser requested and the headers the server returned."
+      data-alt="Proxy history with a JavaScript request selected and its 200 OK response displayed alongside it.">Proxy</button>
     <button data-screen="overview" aria-pressed="false"
       data-heading="Pick up where you left off"
       data-caption="The dashboard shows active engagements, running jobs and anything waiting for recovery. Scout explains what changed since the previous run. In this project, the first run sets the baseline for future comparisons."
@@ -119,18 +119,18 @@
       data-heading="Compare results over time"
       data-caption="Each row summarizes one completed run, newest first. The previous run lists one critical and three high findings. Neither appears in the latest summary. The counts show what changed, while the individual findings explain why."
       data-alt="Four completed benchmark runs with severity totals. The newest lists one medium, one low and two informational findings.">Scans</button>
-    <button data-screen="review" aria-pressed="false"
-      data-heading="Separate open questions from confirmed findings"
-      data-caption="All 14 findings in this example are still awaiting review. Filter by severity, review status or follow-up to narrow the list. Include older runs to see how the latest results compare with the original assessment."
-      data-alt="Findings dashboard with one medium, five low and eight informational results above a table of 15 tests.">Findings</button>
-    <button class="secondary-screen" data-screen="lab" aria-pressed="false"
+    <button data-screen="review" data-image="findings.png" aria-pressed="false"
+      data-heading="Track review and verification separately"
+      data-caption="A finding can be verified and still be waiting for review. The two labels on each row show whether Vedette has evidence for the finding and whether a reviewer has made a decision."
+      data-alt="Findings across all engagements, with severity filters and separate review and verification labels.">Findings</button>
+    <button class="secondary-screen" data-screen="lab" data-image="lab2.png" aria-pressed="false"
       data-heading="Learn with fictional projects"
       data-caption="Choose a short lesson, a guided exercise or a practice shop. The sites and their data run on your PC. The progress indicator keeps track of completed missions so you can resume a lesson later."
-      data-alt="Testing Lab showing progress through 28 missions and two fictional stores, Pinecrest and Acme Office Supply.">Testing Lab</button>
-    <button data-screen="studio" aria-pressed="false"
-      data-heading="Write for the person reading the report"
-      data-caption="Choose an executive summary or a technical report, then check the live preview as you edit. For a follow-up, switch to a retest letter to show the client which fixes held and what remains open."
-      data-alt="Report Studio with the Technical option selected and a preview of the confidential Acme Portal report showing medium overall risk.">Report Studio</button>
+      data-alt="Testing Lab showing 4 of 28 missions completed and two fictional stores, Pinecrest and Acme Office Supply.">Testing Lab</button>
+    <button data-screen="studio" data-image="scope2.png" aria-pressed="false"
+      data-heading="Show what the evidence supports"
+      data-caption="Report Studio places the document settings beside a live preview. In this executive report, solid lines mark steps backed by evidence. Dashed lines show possible consequences that have not been demonstrated."
+      data-alt="Report Studio with Executive selected and a preview of three diagrams followed by the report’s limitations.">Report Studio</button>
   </div>
   <details class="more-screens"><summary>More views</summary><div class="more-options"></div></details>
   </div>
@@ -145,7 +145,7 @@
     </div>
   </div>
   <button class="preview product-window" aria-label="Enlarge Vedette screenshot" aria-haspopup="dialog">
-    <img src="proxy.png" srcset="proxy@2x.webp 2x" width="1920" height="1014" alt="Seven HTTP exchanges above a selected search request for “jacket” and its 200 OK response." loading="lazy" draggable="false">
+    <img src="proxy2.png" width="1909" height="1017" alt="Proxy history with a JavaScript request selected and its 200 OK response displayed alongside it." loading="lazy" draggable="false">
   </button>
 </section>
 <dialog id="image-viewer" aria-labelledby="viewer-title">
@@ -196,10 +196,10 @@
   <div>
     <small>CLIENT REPORTING</small>
     <h2>Give every finding<br>a clear next step.</h2>
-    <p>The sample report lists five issues, but only one was confirmed. Its first page explains the risk in plain language and points out gaps in coverage. Engineers can follow the fix plan for the details.</p>
-    <a href="report@2x.webp" data-report-link>Open sample page ↗</a>
+    <p>This sample report covers six issues on a fictional site. Three have stored proof. The first page shows which fixes to prioritize, followed by a plain-language summary and diagrams that separate evidence from possible impact.</p>
+    <a href="Report2.png" data-report-link>Open sample report ↗</a>
   </div>
-  <figure><button class="report-preview" type="button" aria-label="Enlarge sample report" aria-haspopup="dialog"><img loading="lazy" src="report.png" width="943" height="1100" srcset="report@2x.webp 2x" alt="Sample report with a high overall risk rating, five issues on one system and two checks with incomplete or missing results." draggable="false"></button></figure>
+  <figure><button class="report-preview" type="button" aria-label="Enlarge sample report" aria-haspopup="dialog"><img loading="lazy" src="Report2.png" width="1057" height="3482" alt="Vedette benchmark report with one critical, three high, one medium and one low issue. Three have stored proof." draggable="false"></button></figure>
 </section>
 <section class="stack" id="plans">
   <small>PLANS</small>
@@ -255,7 +255,7 @@
     <div id="download">
       <h3><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M0 0h7v7H0zm9 0h7v7H9zM0 9h7v7H0zm9 0h7v7H9z"/></svg>Windows 10 and 11</h3>
       <p>Public downloads are currently unavailable. Explore a sample report directly in your browser.</p>
-      <a class="button primary" href="report@2x.webp" data-report-link>Open sample report ↗</a>
+      <a class="button primary" href="Report2.png" data-report-link>Open sample report ↗</a>
     </div>
   </div>
   <div class="questions">

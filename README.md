@@ -2,7 +2,7 @@
 
 **Vedette is a local-first Windows workspace for security assessment and reporting.** Keep the approved scope, findings and evidence together. When a client asks what changed after a fix, you can show the original finding, the retest result and what still needs attention.
 
-[View a sample report](website/report@2x.webp) · [Explore the workspace](#inside-vedette) · [Compare plans](#plans) · [Read the licence](website/EULA.txt)
+[View a sample report](website/Report2.png) · [Explore the workspace](#inside-vedette) · [Compare plans](#plans) · [Read the licence](website/EULA.txt)
 
 > **Availability**
 > Public downloads are currently unavailable. You can explore the screenshots and sample report here without installing Vedette. This repository contains the public website and release information.
@@ -15,19 +15,25 @@
 
 **Keep the review connected to the report.** Record who approved the work, which systems are covered and when the authorization applies. Review findings by severity and status, then compare them with earlier results. A retest letter gives the client a focused update without making them reread the entire assessment.
 
-| [Engagements and scope](website/scope@2x.webp) | [Findings and reports](website/review@2x.webp) |
+| [Engagements and scope](website/scope@2x.webp) | [Findings and reports](website/findings.png) |
 | --- | --- |
-| [![Engagement records and authorization details](website/scope.png)](website/scope@2x.webp) | [![Findings organized by severity and review status](website/review.png)](website/review@2x.webp) |
+| [![Engagement records and authorization details](website/scope.png)](website/scope@2x.webp) | [![Findings organized by severity and review status](website/findings.png)](website/findings.png) |
+
+[![Workbench showing a visual pipeline and its reporting steps](website/pipelines.png)](website/pipelines.png)
+
+| [HTTP history](website/proxy2.png) | [Testing Lab](website/lab2.png) |
+| --- | --- |
+| [![Request and response panes](website/proxy2.png)](website/proxy2.png) | [![Testing Lab with 4 of 28 missions complete](website/lab2.png)](website/lab2.png) |
 
 ## What a client sees
 
-[![Sample report with five issues on one system, one high, one medium and three low](assets/report-summary.svg)](website/report@2x.webp)
+[![Sample report with six issues on one system, one critical, three high, one medium and one low](assets/report-summary.svg)](website/Report2.png)
 
-In the [sample assessment](website/report@2x.webp), five issues were reported. Only one was confirmed. That distinction matters when a team decides what to fix first. The summary also names two checks with incomplete or missing results, so the reader can see where coverage ends.
+In the [sample assessment](website/Report2.png), three of the six issues have stored proof. The other three were detected by a tool and remain unproven. The report lists the highest priorities first and explains the limits of the assessment.
 
 **Report Studio** brings the plain-language summary, technical evidence and fix plan into one document. Preview the client’s copy before exporting it.
 
-[![Report Studio showing the report editor and document preview](website/studio.png)](website/studio@2x.webp)
+[![Report Studio showing the executive report and evidence diagrams](website/scope2.png)](website/scope2.png)
 
 ## Plans
 

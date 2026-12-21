@@ -51,6 +51,7 @@ function setViewerMode(mode) {
 }
 
 function fitWidth() {
+  if (viewer.classList.contains("portrait-view")) return canvas.clientWidth
   const ratio = viewImage.naturalWidth / Math.max(1,viewImage.naturalHeight)
   return Math.max(1, Math.min(canvas.clientWidth, (window.innerHeight*.96-82)*ratio, viewImage.naturalWidth || canvas.clientWidth))
 }
@@ -96,7 +97,10 @@ function selectScreen(index) {
   for (const image of [preview.querySelector('img'), canvas.querySelector('img')]) {
     if (image === canvas.querySelector('img') && viewer.classList.contains('single-view')) continue
     image.getAnimations().forEach(animation => animation.cancel())
-    if(image===viewImage) image.src=screen.dataset.screen+'@2x.webp'
+    if (screen.dataset.image) {
+      image.removeAttribute('srcset')
+      image.src = screen.dataset.image
+    } else if(image===viewImage) image.src=screen.dataset.screen+'@2x.webp'
     else {image.src=screen.dataset.screen+'.png';image.srcset=screen.dataset.screen+'@2x.webp 2x'}
     image.alt = screen.dataset.alt
     if (!reduceMotion.matches && image === preview.querySelector('img')) image.animate([{opacity:.55},{opacity:1}], {duration:420,easing:'ease-out'})
@@ -124,7 +128,7 @@ preview.addEventListener('click', () => {
 })
 workbench.addEventListener('click', () => {
   setViewerMode('workbench')
-  canvas.querySelector('img').src = 'workbench@2x.webp'
+  viewImage.src = workbench.querySelector('img').src
   viewImage.alt = workbench.querySelector('img').alt
   document.querySelector('#viewer-title').textContent = 'Workbench'
   resetZoom()
@@ -133,7 +137,7 @@ workbench.addEventListener('click', () => {
 })
 function openReport() {
   setViewerMode('report')
-  viewImage.src='report@2x.webp'
+  viewImage.src = document.querySelector('.report-preview img').src
   viewImage.alt = document.querySelector('.report-preview img').alt
   document.querySelector('#viewer-title').textContent='Sample report'
   resetZoom()
@@ -174,6 +178,7 @@ zoomOut.addEventListener('click',()=>changeZoom(zoomFactor/1.3))
 zoomIn.addEventListener('click',()=>changeZoom(zoomFactor*1.3))
 canvas.addEventListener('wheel',event=>{
   if(!viewer.open) return
+  if(viewer.classList.contains('portrait-view') && !event.ctrlKey) return
   event.preventDefault()
   changeZoom(zoomFactor*Math.exp(-event.deltaY*.002),event)
 },{passive:false})

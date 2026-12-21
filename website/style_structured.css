@@ -2294,7 +2294,7 @@ nav a[aria-current=location] {
 /* The report uses a portrait-sized lightbox rather than the
    full-width application screenshot frame. */
 #image-viewer.portrait-view {
-  width: min(94vw, max(280px, calc(82.3dvh - 70px)));
+  width: min(94vw, 940px);
   max-width: 94vw;
   max-height: 96dvh;
   padding: 0;
@@ -2348,7 +2348,9 @@ nav a[aria-current=location] {
   background: transparent;
 }
 
-#image-viewer.portrait-view .canvas img {
+#image-viewer.portrait-view .canvas:not(.actual) img {
+  width: 100%;
+  max-height: none;
   border-radius: 4px;
 }
 
@@ -2389,7 +2391,8 @@ nav a[aria-current=location] {
 }
 
 #report figure img {
-  max-height: min(480px, 52vw);
+  width: 100%;
+  height: auto;
 }
 
 #report h2 {
@@ -2476,9 +2479,7 @@ nav a[aria-current=location] {
     gap: 28px;
   }
 
-  #report figure img {
-    max-height: min(480px, 105vw);
-  }
+
 }
 
 @media (max-width: 420px) {
@@ -2750,4 +2751,13 @@ h2, #report h2 { font-weight: 300; letter-spacing: .005em; }
   #workbench { padding-top: 46px; }
   #download { margin-top: 22px; padding-top: 18px; max-width: none; }
 }
-#report figure img { height: auto; aspect-ratio: auto 943 / 1100; object-fit: contain; }
+#report figure { width: min(100%, 440px); }
+#report .report-preview {
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  align-items: start;
+}
+#report .report-preview img {
+  max-height: none;
+  mask-image: linear-gradient(black 88%, transparent);
+}

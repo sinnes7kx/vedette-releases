@@ -1,20 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="232" viewBox="0 0 1000 232">
-  <title>Sample report — Five issues, one high, one medium and three low</title>
+  <title>Sample report — Six issues, one critical, three high, one medium and one low</title>
   <rect width="1000" height="232" rx="16" fill="#11111c"/>
   <g transform="translate(126 116) rotate(-90)" fill="none" stroke-width="16">
     <circle r="76" stroke="#262637"/>
-    <circle r="76" pathLength="100" stroke="#ff8995" stroke-dasharray="19 81"/>
-    <circle r="76" pathLength="100" stroke="#ffd28c" stroke-dasharray="19 81" stroke-dashoffset="-20"/>
-    <circle r="76" pathLength="100" stroke="#bba7ff" stroke-dasharray="59 41" stroke-dashoffset="-40"/>
+    <circle r="76" pathLength="120" stroke="#ff6689" stroke-dasharray="19 101"/>
+    <circle r="76" pathLength="120" stroke="#ffa499" stroke-dasharray="59 61" stroke-dashoffset="-20"/>
+    <circle r="76" pathLength="120" stroke="#ffd28c" stroke-dasharray="19 101" stroke-dashoffset="-80"/>
+    <circle r="76" pathLength="120" stroke="#bba7ff" stroke-dasharray="19 101" stroke-dashoffset="-100"/>
   </g>
   <g font-family="Segoe UI, Helvetica, Arial, sans-serif" fill="#f7f6ff">
-    <text x="126" y="134" font-size="54" font-weight="600" text-anchor="middle">5</text>
+    <text x="126" y="134" font-size="54" font-weight="600" text-anchor="middle">6</text>
     <text x="268" y="65" font-size="17" font-weight="600" letter-spacing="2.5" fill="#c5b6ff">SAMPLE REPORT</text>
-    <text x="266" y="121" font-size="40" font-weight="600" letter-spacing="-1">Five issues on one system</text>
+    <text x="266" y="121" font-size="40" font-weight="600" letter-spacing="-1">Six issues on one system</text>
     <g font-size="24">
-      <circle cx="277" cy="170" r="7" fill="#ff8995"/><text x="298" y="178">1 high</text>
-      <circle cx="443" cy="170" r="7" fill="#ffd28c"/><text x="464" y="178">1 medium</text>
-      <circle cx="660" cy="170" r="7" fill="#bba7ff"/><text x="681" y="178">3 low</text>
+      <circle cx="277" cy="170" r="7" fill="#ff6689"/><text x="298" y="178">1 critical</text>
+      <circle cx="445" cy="170" r="7" fill="#ffa499"/><text x="466" y="178">3 high</text>
+      <circle cx="594" cy="170" r="7" fill="#ffd28c"/><text x="615" y="178">1 medium</text>
+      <circle cx="790" cy="170" r="7" fill="#bba7ff"/><text x="811" y="178">1 low</text>
     </g>
   </g>
 </svg>
