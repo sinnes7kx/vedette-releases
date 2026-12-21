@@ -294,6 +294,18 @@ document.documentElement.addEventListener('pointerleave',resetEyes)
 window.addEventListener('blur',resetEyes)
 reduceMotion.addEventListener('change',resetEyes)
 
+// Reveal each section once, independently of its looping background effects.
+if ('IntersectionObserver' in window && !reduceMotion.matches) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      entry.target.classList.add('reveal-section')
+      reveal.unobserve(entry.target)
+    }
+  }, { threshold: .12 })
+  document.querySelectorAll('section:not(.intro)').forEach(section => reveal.observe(section))
+}
+
 // Pause decorative motion outside the viewport.
 if ('IntersectionObserver' in window) {
   const visibility = new IntersectionObserver(entries => {
