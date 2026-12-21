@@ -16,7 +16,7 @@
 @media(prefers-reduced-motion:no-preference){
 .vedette-reveal{opacity:0;translate:0 8px;transition:opacity .65s ease,translate .65s ease}
 .vedette-reveal.vedette-visible,.vedette-reveal:focus-within{opacity:1;translate:0 0}
-.intro{position:relative;isolation:isolate}.vedette-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2;mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 94%,transparent)}
+.intro{position:relative;isolation:isolate}.intro > .vedette-particles{position:absolute;inset:0 -4%;width:auto;height:auto;max-width:none;display:block;pointer-events:none;overflow:hidden;z-index:2;mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 94%,transparent)}
 .vedette-particles i{position:absolute;width:2px;height:2px;border-radius:50%;background:#e2d7ff;box-shadow:0 0 5px #c5aaff,0 0 12px #a88aff88;animation:vedette-drift 12s ease-in-out infinite alternate}
 @keyframes vedette-drift{from{transform:translate(0,0);opacity:.48}to{transform:translate(15px,-24px);opacity:.95}}
 }
@@ -54,9 +54,12 @@ body.vedette-scrolled > header .brand img{max-height:22px}
 #scout-context{font-size:13px;color:#c5b8e3;border-top:1px solid #ffffff15;padding-top:10px}
 @media(max-width:1100px){.vedette-section-nav{display:none}}
 @media(prefers-reduced-motion:reduce){.intro .vedette-ambient{display:none}.intro .art{translate:none;transition:none}}
-.vedette-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2;mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 94%,transparent)}
+.intro > .vedette-particles{position:absolute;inset:0 -4%;width:auto;height:auto;max-width:none;display:block;pointer-events:none;overflow:hidden;z-index:2;mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 94%,transparent)}
 .vedette-particles i{position:absolute;border-radius:50%;background:#e2d7ff;box-shadow:0 0 5px #c5aaff,0 0 12px #a88aff88}
 @media(prefers-reduced-motion:reduce){.vedette-particles i{animation:none;opacity:.65}}
+.intro > .intro-text,.intro > .hero-summary{position:relative;z-index:3}
+.intro::before{mask-image:radial-gradient(ellipse 75% 65% at 50% 43%,black 15%,transparent 100%)}
+@media(max-width:850px){.intro > .vedette-particles{inset:0}}
 </style>
 </head>
 
@@ -349,7 +352,7 @@ body.vedette-scrolled > header .brand img{max-height:22px}
 <script>
 (()=>{const motion=matchMedia('(prefers-reduced-motion: no-preference)');
 const art=document.querySelector('.intro');
-if(art){const layer=document.createElement('span');layer.className='vedette-particles';layer.setAttribute('aria-hidden','true');for(let i=0;i<(innerWidth<600?36:85);i++){const p=document.createElement('i');p.style.left=(2+(i*37)%96)+'%';p.style.top=(3+(i*23)%94)+'%';p.style.width=p.style.height=(i%7===0?3:2)+'px';p.style.animationDuration=(12+i%13)+'s';p.style.animationDelay=(-i*1.7)+'s';layer.append(p)}art.append(layer)}
+if(art){const layer=document.createElement('span');layer.className='vedette-particles';layer.setAttribute('aria-hidden','true');for(let i=0;i<(innerWidth<600?36:85);i++){const p=document.createElement('i');const col=i%15,row=Math.floor(i/15);p.style.left=((col+.2+((i*17)%7)/10)/15*100)+'%';p.style.top=((row+.2+((i*13)%7)/10)/Math.ceil((innerWidth<600?36:85)/15)*100)+'%';p.style.width=p.style.height=(i%7===0?3:2)+'px';p.style.animationDuration=(12+i%13)+'s';p.style.animationDelay=(-i*1.7)+'s';layer.append(p)}art.append(layer)}
 if(motion.matches){
 
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){e.target.classList.add('vedette-visible');observer.unobserve(e.target)}}},{threshold:0,rootMargin:'0px 0px -24px 0px'});document.querySelectorAll('main section:not(.intro) .section-head, }
