@@ -231,111 +231,7 @@ for (const surface of [preview, canvas]) {
 }
 selectScreen(0)
 
-const light = document.querySelector('.cursor-light')
 const art = document.querySelector('.art')
-const clues = [...document.querySelectorAll('.arg-clue')]
-const noLight = 'button,a,img,summary,select,input,textarea,dialog,[role=button],[contenteditable]'
-const followCursor = matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)')
-// A small fictional mystery, saved only in the visitor's session.
-let discovered=new Set(), solved=false
-try {
-  const saved=JSON.parse(sessionStorage.getItem('vedette-observatory')||'{}')
-  discovered=new Set(Array.isArray(saved.fragments)?saved.fragments.filter(n=>Number.isInteger(n)&&n>=0&&n<3):[])
-  solved=Boolean(saved.solved)&&discovered.size===3
-} catch {}
-let discoveryTimer=null, pendingClue=null, toastTimer=null
-const toast=document.querySelector('#arg-toast')
-const argStatus=document.querySelector('#arg-status')
-const reward=document.querySelector('#arg-reward')
-function syncArg(){
-  try{sessionStorage.setItem('vedette-observatory',JSON.stringify({fragments:[...discovered],solved}))}catch{}
-  const words=['THE','OWL','REMEMBERS']
-  argStatus.textContent=discovered.size
-    ? 'Recovered: '+words.map((word,i)=>discovered.has(i)?word:'•••').join(' / ')+(discovered.size===3?' — search the phrase.':'')
-    : 'Three signals are hidden around the observatory.'
-  reward.hidden=!solved
-  reward.textContent=solved?'Observer unlocked. The owl remembers those who look closely.':''
-  document.body.classList.toggle('observer-unlocked',solved)
-}
-function notifyArg(message){
-  clearTimeout(toastTimer)
-  toast.textContent=message
-  toast.classList.add('visible')
-  toastTimer=setTimeout(()=>toast.classList.remove('visible'),2700)
-}
-function cancelDiscovery(){
-  clearTimeout(discoveryTimer)
-  pendingClue=null
-}
-function scheduleDiscovery(clue){
-  if(clue===pendingClue)return
-  cancelDiscovery()
-  if(!clue)return
-  pendingClue=clue
-  discoveryTimer=setTimeout(()=>{
-    if(!held || pendingClue!==clue)return
-    discovered.add(Number(clue.dataset.fragment))
-    syncArg()
-    notifyArg(discovered.size===3?'All three signals recovered. Ask Scout.':'Signal recovered · '+discovered.size+'/3')
-    pendingClue=null
-  },360)
-}
-syncArg()
-let held = false
-function hideLight() {
-  held = false
-  document.body.classList.remove('flashlight-held')
-  light.style.opacity = '0'
-  art.classList.remove('reveal')
-  clues.forEach(clue=>clue.classList.remove('in-beam'))
-  cancelDiscovery()
-}
-function moveLight(event) {
-  if (!held || !followCursor.matches || event.pointerType !== 'mouse') return
-  if (!(event.buttons & 1)) return hideLight()
-  if(event.target.closest(noLight)) {
-    light.style.opacity='0'
-    art.classList.remove('reveal')
-    clues.forEach(clue=>clue.classList.remove('in-beam'))
-    cancelDiscovery()
-    return
-  }
-  let candidate=null
-  for(const clue of clues){
-    const bounds=clue.getBoundingClientRect()
-    const dx=event.clientX-(bounds.left+bounds.width/2)
-    const dy=event.clientY-(bounds.top+bounds.height/2)
-    const within=Math.hypot(dx,dy)<96
-    clue.style.setProperty('--x',(event.clientX-bounds.left)+'px')
-    clue.style.setProperty('--y',(event.clientY-bounds.top)+'px')
-    clue.classList.toggle('in-beam',within)
-    if(within && !discovered.has(Number(clue.dataset.fragment)))candidate=clue
-  }
-  scheduleDiscovery(candidate)
-  light.style.transform = `translate3d(${event.clientX - 360}px, ${event.clientY - 360}px, 0)`
-  light.style.opacity = '1'
-}
-document.addEventListener('pointerdown', event => {
-  if (event.button !== 0 || event.pointerType !== 'mouse' || !followCursor.matches || event.target.closest(noLight)) return
-  held = true
-  document.body.classList.add('flashlight-held')
-  window.getSelection()?.removeAllRanges()
-  moveLight(event)
-})
-document.addEventListener('pointermove', moveLight)
-document.addEventListener('selectstart', event => { if (held) event.preventDefault() })
-document.addEventListener('dragstart', event => { if (held) event.preventDefault() })
-document.addEventListener('mousedown', event => {
-  if (held && !event.target.closest('button,a,summary,select,input,textarea')) event.preventDefault()
-})
-window.addEventListener('pointerup', hideLight)
-window.addEventListener('pointercancel', hideLight)
-window.addEventListener('blur', hideLight)
-document.addEventListener('visibilitychange', hideLight)
-document.documentElement.addEventListener('pointerleave', hideLight)
-window.addEventListener('scroll', hideLight)
-followCursor.addEventListener('change', hideLight)
-
 const guide = document.querySelector('#scout-guide')
 guide.addEventListener('click', event => {
   const link = event.target.closest('a')
@@ -464,7 +360,6 @@ let activeIndex=0, matched=[]
 function renderPalette(){
   const terms=paletteInput.value.toLowerCase().trim().split(/\s+/).filter(Boolean)
   matched=entries.filter(item=>terms.every(term=>(item.name+' '+item.description).toLowerCase().includes(term)))
-  if(discovered.size===3 && terms.join(' ')==='the owl remembers') matched=[{name:'Open secret transmission',description:'A message from Scout',secret:true}]
   paletteResults.replaceChildren()
   paletteInput.removeAttribute('aria-activedescendant')
   if(!matched.length){
@@ -493,7 +388,6 @@ function setPaletteActive(index,scroll=true){
 function chooseEntry(index){
   const item=matched[index];if(!item)return
   palette.close()
-  if(item.secret){solved=true;syncArg();guide.showPopover();notifyArg('Observer unlocked');return}
   if(Number.isInteger(item.index))selectScreen(item.index)
   const dest=document.getElementById(item.target)
   dest?.scrollIntoView({behavior:reduceMotion.matches?'auto':'smooth',block:'start'})
@@ -506,7 +400,6 @@ function openPalette(){
   if(viewer.open)return
   if(palette.open){palette.close();return}
   if(guide.matches(':popover-open'))guide.hidePopover()
-  hideLight()
   paletteInput.value=''
   renderPalette()
   palette.showModal()

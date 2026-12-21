@@ -72,12 +72,6 @@ a:hover, summary:hover {
   color: #11121a;
 }
 
-body.flashlight-held, body.flashlight-held * {
-  user-select: none !important;
-  -webkit-user-select: none !important;
-  -webkit-user-drag: none;
-}
-
 img {
   max-width: 100%;
 }
@@ -393,39 +387,6 @@ main {
     transform: translate(-50%,-50%) scale(1.35);
     opacity: 0;
   }
-}
-
-.secret {
-  position: absolute;
-  top: 7%;
-  width: 100%;
-  text-align: center;
-  color: #e0cef6;
-  opacity: 0;
-  font: 12px Consolas, monospace;
-  letter-spacing: .08em;
-  pointer-events: none;
-  mask-image: radial-gradient(circle at var(--x) var(--y),#000 45px,transparent 140px);
-}
-
-.art.reveal .secret {
-  opacity: 1;
-}
-
-/* ============================================================
-   06 / FLASHLIGHT
-   ============================================================ */
-
-.cursor-light {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 30;
-  width: 720px;
-  height: 720px;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(closest-side,#c9b9ee1c 0%,#c9b9ee09 45%,transparent 100%);
 }
 
 /* ============================================================
@@ -823,13 +784,43 @@ li::before {
 
 footer {
   border-top: 1px solid var(--line);
-  padding: 25px 0 80px;
+  padding: 18px 0;
+  /* Keep the last link clear of Scout at the bottom of the page. */
+  padding-right: max(0px, 86px - max(var(--gutter), (100vw - var(--width)) / 2));
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 24px;
   color: var(--muted);
   font-size: 13px;
+}
+
+footer .back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  color: #e2dcff;
+  font-size: 15px;
+  text-shadow: 0 0 12px #b19dff70;
+}
+.back-top svg { filter: drop-shadow(0 0 5px #b19dff88); }
+footer .back-top:is(:hover, :focus-visible) {
+  color: white;
+  text-shadow: 0 0 14px #b19dffcf;
+}
+@media (max-width: 700px) {
+  footer {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px 16px;
+    padding: 16px 0;
+  }
+  footer .back-top { grid-area: 1 / 2; justify-self: end; }
+  footer a { justify-self: start; min-height: 32px; display: flex; align-items: center; }
+}
+@media (max-width: 360px) {
+  footer { font-size: 12px; column-gap: 10px; }
 }
 
 footer .brand {
@@ -1087,22 +1078,11 @@ footer .brand img {
 
 }
 
-@media (pointer:coarse) {
-  .cursor-light {
-    display: none;
-  }
-
-}
-
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
-  }
-
-  .cursor-light {
-    display: none;
   }
 
   .blip {
@@ -1597,12 +1577,6 @@ header {
   border-color: #c2b1ed79;
 }
 
-.secret {
-  top: 0;
-  color: #d5c9e8;
-  font-size: 10px;
-}
-
 .showcase::before {
   background: radial-gradient(ellipse at 50% 46%,#b39cdb10,transparent 70%);
 }
@@ -2067,10 +2041,10 @@ nav a[aria-current=location] {
 }
 
 /* ============================================================
-   19 / FINAL HERO, REPORT, FLASHLIGHT ARG & SCOUT
+   19 / FINAL HERO, REPORT & SCOUT
    ============================================================ */
 
-/* Quiet silver typography, original Scout sphere, and the optional observatory mystery. */
+/* Silver typography and Scout. */
 
 .intro {
   gap: 28px;
@@ -2174,10 +2148,6 @@ nav a[aria-current=location] {
   box-shadow: 0 0 5px #fff3;
 }
 
-.observer-unlocked #scout .face {
-  box-shadow: 0 0 0 3px #d5c6ef70,0 0 25px #a381f5a0;
-}
-
 .report-preview {
   width: 100%;
   display: grid;
@@ -2200,91 +2170,6 @@ nav a[aria-current=location] {
 
 .art img {
   pointer-events: auto;
-}
-
-.arg-clue {
-  position: absolute;
-  pointer-events: none;
-  z-index: 2;
-  color: #d5c9e8;
-  opacity: 0;
-  font: 11px Consolas,monospace;
-  letter-spacing: .17em;
-  white-space: nowrap;
-  mask-image: radial-gradient(circle at var(--x, -100px) var(--y,-100px),#000 38px,transparent 125px);
-  transition: none;
-}
-
-.arg-clue.in-beam {
-  opacity: 1;
-}
-
-.arg-first {
-  top: 0;
-  left: 0;
-  width: 100%;
-  text-align: center;
-}
-
-#workbench .arg-second {
-  bottom: 16px;
-  left: 46%;
-  transform: translateX(-50%);
-}
-
-#report {
-  position: relative;
-}
-
-#report .arg-third {
-  bottom: 17px;
-  left: 30%;
-  transform: translateX(-50%);
-}
-
-#arg-guide {
-  border-top: 1px solid var(--line);
-  margin-top: 11px;
-  padding-top: 10px;
-}
-
-#arg-guide p {
-  color: #b7a9d0;
-  font-size: 12px;
-}
-
-#arg-status {
-  color: #d6cce9;
-  font-size: 12px;
-  line-height: 1.55;
-  display: block;
-}
-
-#arg-reward {
-  color: #ede5ff;
-}
-
-#arg-toast {
-  position: fixed;
-  z-index: 32;
-  left: 50%;
-  bottom: 27px;
-  transform: translate(-50%,8px);
-  color: #e4def0;
-  font: 12px Consolas,monospace;
-  background: #1b1924ed;
-  padding: 11px 15px;
-  border: 1px solid #c4b5e03e;
-  border-radius: 7px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .35s ease,transform .35s ease;
-  white-space: nowrap;
-}
-
-#arg-toast.visible {
-  opacity: 1;
-  transform: translate(-50%,0);
 }
 
 @media(max-width:850px) {
@@ -2310,17 +2195,6 @@ nav a[aria-current=location] {
 
 }
 
-@media(prefers-reduced-motion:reduce),(pointer:coarse) {
-  .arg-clue {
-    display: none;
-  }
-
-  #arg-guide {
-    display: none;
-  }
-
-}
-
 /* ============================================================
    20 / FINAL SCOUT APPEARANCE
    ============================================================ */
@@ -2341,10 +2215,6 @@ nav a[aria-current=location] {
 
 #scout:hover .face {
   box-shadow: inset 0 0 0 1px #fff7,0 0 19px #c2b9e36b;
-}
-
-.observer-unlocked #scout .face {
-  box-shadow: 0 0 0 3px #d5c6ef70,0 0 25px #a381f5a0;
 }
 
 /* ============================================================
@@ -2578,14 +2448,42 @@ header {
 .brand { gap: 9px; font-size: 19px; letter-spacing: -.035em; }
 header .brand { justify-self: start; }
 .brand img { width: 28px; }
-#links { gap: 4px; font-weight: 500; }
-#links a {
-  padding: 8px 15px;
-  border-radius: 7px;
-  font-size: 13px;
+#links { gap: 3px; font-weight: 400; }
+@media (min-width: 851px) {
+  #links {
+    padding: 3px;
+    background: linear-gradient(180deg, #e1d9ff09, #bba7ff04);
+    border: 1px solid #d5ccff16;
+    border-radius: 20px;
+  }
 }
-#links a:hover, #links a[aria-current] { color: white; background: #c4b5ff12; }
-#links a[aria-current] { box-shadow: inset 0 -1px #b8a4ff80; }
+#links a, header .brand, .menu, footer .back-top {
+  transition: color .55s ease, background-color .55s ease,
+              box-shadow .55s ease, text-shadow .55s ease;
+}
+#links a {
+  padding: 6px 17px;
+  border-radius: 16px;
+  color: #c1c0d0;
+  font-size: 13px;
+  letter-spacing: .025em;
+}
+#links a[aria-current] {
+  color: #ede8ff;
+  background-color: #bda7ff14;
+  box-shadow: inset 0 0 0 1px #cec1ff24;
+}
+#links a:is(:hover, :focus-visible), .menu:is(:hover, :focus-visible, [aria-expanded=true]) {
+  color: white;
+  background-color: #c4b5ff1c;
+  text-shadow: 0 0 9px #cebdff99;
+  box-shadow: inset 0 0 0 1px #c4b5ff35, 0 0 17px #ac90ff24;
+}
+header .brand:is(:hover, :focus-visible) {
+  color: white;
+  text-shadow: 0 0 14px #c4b5ff99;
+}
+.menu { border-radius: 10px; }
 #open-palette, .header-actions .button {
   min-height: 32px;
   padding: 0 10px;
@@ -2625,7 +2523,7 @@ header .brand { justify-self: start; }
     background: #15151f;
     box-shadow: 0 14px 36px #0009;
   }
-  #links a { padding: 13px; font-size: 15px; }
+  #links a { padding: 13px; font-size: 15px; border-radius: 7px; }
   #open-palette { width: 38px; min-height: 40px; padding: 0; }
   .header-actions { gap: 3px; }
   .header-actions .button { padding-inline: 10px; font-size: 12px; }

@@ -15,8 +15,6 @@
 </head>
 
 <body id="top">
-<div class="cursor-light" aria-hidden="true"></div>
-<div id="arg-toast" role="status" aria-live="polite"></div>
 
 <button id="scout" popovertarget="scout-guide" aria-label="Scout website guide">
   <span class="face" aria-hidden="true"><span class="scout-eyes"></span></span>
@@ -31,7 +29,7 @@
   <a href="#tour" data-view="studio">Report Studio</a>
   <a href="#plans">Compare plans</a>
   <a href="#guide">Getting started</a>
-  <div id="arg-guide"><p>Some signals are visible only through the flashlight.</p><span id="arg-status" aria-live="polite"></span><p id="arg-reward" hidden></p></div></aside>
+</aside>
 
 <header>
   <a class="brand" href="#top"><img src="mark.svg" alt="">Vedette</a>
@@ -78,7 +76,6 @@
     <span class="radar-sweep" aria-hidden="true"></span>
     <span class="radar" aria-hidden="true"></span>
     <img src="mark.svg" alt="">
-    <span class="secret arg-clue arg-first" data-fragment="0" aria-hidden="true">01 / THE</span>
   </div>
 </section>
 
@@ -95,7 +92,6 @@
     <img src="workbench.png" srcset="workbench@2x.webp 2x" width="1920" height="1016" alt="Vedette Workbench visual workflow editor" draggable="false">
   </button>
 
-  <span class="arg-clue arg-second" data-fragment="1" aria-hidden="true">02 / OWL</span>
 </section>
 
 <section id="tour" class="showcase" aria-labelledby="tour-title">
@@ -178,7 +174,6 @@
     <a href="report@2x.webp" data-report-link>Open sample page ↗</a>
   </div>
   <figure><button class="report-preview" type="button" aria-label="Enlarge sample report" aria-haspopup="dialog"><img loading="lazy" src="report.png" width="943" height="1100" srcset="report@2x.webp 2x" alt="Vedette sample assessment report with an executive summary and coverage limitations" draggable="false"></button></figure>
-  <span class="arg-clue arg-third" data-fragment="2" aria-hidden="true">03 / REMEMBERS</span>
 </section>
 <section class="stack" id="plans">
   <small>PLANS</small>
@@ -223,7 +218,9 @@
   <b class="brand"><img src="mark.svg" alt="">Vedette</b>
   <a href="EULA.txt">Licence agreement</a>
   <a href="#guide">Getting started</a>
-  <a href="#top">Back to top ↑</a>
+  <a class="back-top" href="#top">Back to top
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14V2M3 7l5-5 5 5"/></svg>
+  </a>
 </footer>
 </body>
 </html>
