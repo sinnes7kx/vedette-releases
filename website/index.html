@@ -86,10 +86,6 @@
 <section id="workbench" class="showcase" aria-labelledby="workbench-title">
   <div class="section-head">
     <div><small>Visual workflows · Pro and Team</small><h2 id="workbench-title">The Workbench.</h2><p>Follow the lines from left to right. This workflow brings several results together, compares them with the previous run and sends a notification if a problem returns.</p></div>
-    <button class="expand" type="button" aria-haspopup="dialog" aria-label="Expand Workbench preview">
-      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.4"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
-      <span>Expand</span>
-    </button>
   </div>
 
   <button class="workbench-preview product-window" aria-label="Enlarge Workbench screenshot" aria-haspopup="dialog">
@@ -250,29 +246,43 @@
     </article>
   </div>
 </section>
-<section id="guide">
-  <div><small>GETTING STARTED</small><h2>Before you install.</h2></div>
+<section id="guide" aria-labelledby="guide-title">
+  <div class="guide-intro">
+    <small>Getting started</small>
+    <h2 id="guide-title">Before you install.</h2>
+    <div id="download">
+      <h3><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M0 0h7v7H0zm9 0h7v7H9zM0 9h7v7H0zm9 0h7v7H9z"/></svg>Windows 10 and 11</h3>
+      <p>Public downloads are currently unavailable. Explore a sample report directly in your browser.</p>
+      <a class="button primary" href="report@2x.webp" data-report-link>Open sample report ↗</a>
+    </div>
+  </div>
   <div class="questions">
-    <details open><summary>What do I need to run Vedette?</summary>
-      <p>Use a 64-bit Windows 10 or 11 PC with Microsoft Edge. The installer includes Python and installs for your Windows account.</p></details>
-    <details><summary>Where does my work live?</summary>
-      <p>Vedette stores engagement data on your computer. You choose when to export a report or share it with a client. Optional integrations can send data to services you configure.</p></details>
-    <details><summary>What does Pro add to Scout?</summary>
+    <div>
+      <h3>What permissions do I need?</h3>
+      <p>Only assess systems you own or have explicit written permission to test. Record the approved scope and time window for each engagement. Read the <a href="EULA.txt">licence agreement</a>.</p>
+    </div>
+    <div>
+      <h3>What do I need to run Vedette?</h3>
+      <p>Use a 64-bit Windows 10 or 11 PC with Microsoft Edge. The installer includes Python and installs for your Windows account.</p>
+    </div>
+    <div>
+      <h3>Where does my work live?</h3>
+      <p>Vedette stores engagement data on your computer. You choose when to export a report or share it with a client. Optional integrations can send data to services you configure.</p>
+    </div>
+    <div>
+      <h3>What does Pro add to Scout?</h3>
       <p>Pro includes Scout and removes its limits on active engagements, recorded logins and concurrent scans. It adds Workbench, more assessment options, imports from Burp Suite, ZAP and Terraform, and support for OpenAPI, Swagger and Postman.</p>
-      <p>For client work, Pro adds retest letters, PDF and Word exports, fix plans, CVSS scores and your logo and colours. Vedette’s mark remains on Pro reports. Removing it and signing documents require Team. Shared seats are not currently available.</p></details>
-    <details><summary>How do I activate a paid plan?</summary>
-      <p>Open System → Licence and import your Pro or Team licence file. Vedette checks the signature offline. If your licence expires, the app returns to Scout.</p></details>
-    <details><summary>How do I get updates?</summary>
-      <p>Open System → Updates and choose Check for updates. You can also enable checks at startup. Review the release notes before installing.</p></details>
-    <details><summary>What permissions do I need?</summary>
-      <p>Only assess systems you own or have explicit written permission to test. Record the approved scope and time window for each engagement. Read the <a href="EULA.txt">licence agreement</a>.</p></details>
+      <p>For client work, Pro adds retest letters, PDF and Word exports, fix plans, CVSS scores and your logo and colours. Vedette’s mark remains on Pro reports. Removing it and signing documents require Team. Shared seats are not currently available.</p>
+    </div>
+    <div>
+      <h3>How do I activate a paid plan?</h3>
+      <p>Open System → Licence and import your Pro or Team licence file. Vedette checks the signature offline. If your licence expires, the app returns to Scout.</p>
+    </div>
+    <div>
+      <h3>How do I get updates?</h3>
+      <p>Open System → Updates and choose Check for updates. You can also enable checks at startup. Review the release notes before installing.</p>
+    </div>
   </div>
-</section>
-<section id="download">
-  <div><small>VEDETTE FOR WINDOWS</small><h2>Windows 10 and 11</h2>
-    <p>Public downloads are currently unavailable. Explore a sample report directly in your browser.</p>
-  </div>
-  <a class="button primary" href="report@2x.webp" data-report-link>Open sample report ↗</a>
 </section>
 <footer>
   <b class="brand"><img src="mark.svg" alt="">Vedette</b>

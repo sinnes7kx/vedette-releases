@@ -31,7 +31,6 @@ screens.filter(button => button.classList.contains('secondary-screen')).forEach(
 const picker = document.querySelector('#screen-picker')
 const preview = document.querySelector('.preview')
 const workbench = document.querySelector('.workbench-preview')
-document.querySelector('.expand').addEventListener('click', () => workbench.click())
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
 const viewer = document.querySelector('#image-viewer')
 const canvas = viewer.querySelector('.canvas')
@@ -341,7 +340,7 @@ if ('IntersectionObserver' in window && !reduceMotion.matches) {
       observer.unobserve(entry.target)
     }
   },{threshold:.12})
-  document.querySelectorAll('.showcase,.features,.story,.stack,#guide,#download').forEach(section=>observer.observe(section))
+  document.querySelectorAll('.showcase,.features,.story,.stack,#guide').forEach(section=>observer.observe(section))
 }
 
 // Search the website locally; the palette navigates only to existing content.
@@ -354,7 +353,7 @@ const entries=[
   {name:'Sample report',description:'Client-ready assessment summary',target:'report'},
   ...screens.map((screen,index)=>({name:screen.textContent,description:screen.dataset.heading,keywords:screen.dataset.caption,target:'tour',index})),
   {name:'Plans',description:'Compare editions',target:'plans'},
-  {name:'Support',description:'Frequently asked questions and help',target:'guide'},
+  {name:'Support',description:'Permissions and installation requirements',target:'guide'},
   {name:'Availability',description:'Windows availability and sample report',target:'download'},
   {name:'Back to top',description:'Return to the Vedette homepage',target:'top'}
 ]
@@ -430,7 +429,7 @@ palette.addEventListener('click',event=>{if(paletteBackdrop&&outsidePalette(even
 palette.addEventListener('pointercancel',()=>paletteBackdrop=false)
 
 // Highlight the current main section without adding extra navigation items.
-const sectionLinks=[...document.querySelectorAll('header a[href^="#"]')].filter(link=>link.getAttribute('href')!=='#top')
+const sectionLinks=[...document.querySelectorAll('#links a')]
 let navFrame=0
 function updateNavigation(){
   navFrame=0
