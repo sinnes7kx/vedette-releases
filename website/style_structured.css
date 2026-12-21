@@ -1,16 +1,4 @@
-/*
- * VEDETTE — EDITABLE WEBSITE STYLESHEET
- *
- * Use your editor’s search to find the numbered sections below.
- * For final hero typography, see section 19. For the Scout orb,
- * see section 20. The original source order and responsive cascade
- * are preserved: a later matching declaration may override an earlier one.
- */
-
-
-/* ============================================================
-   01 / DESIGN TOKENS & GLOBAL DEFAULTS
-   ============================================================ */
+/* 01 - DESIGN TOKENS & GLOBAL DEFAULTS */
 
 :root {
   color-scheme: dark;
@@ -122,9 +110,7 @@ header > .button {
   display: none;
 }
 
-/* ============================================================
-   03 / BUTTONS
-   ============================================================ */
+/* 03 - BUTTONS */
 
 .button {
   display: inline-flex;
@@ -166,9 +152,7 @@ header > .button {
   height: 18px;
 }
 
-/* ============================================================
-   04 / PAGE LAYOUT & TYPE
-   ============================================================ */
+/* 04 - PAGE LAYOUT & TYPE */
 
 section, footer {
   width: min(var(--width),calc(100% - var(--gutter)*2));
@@ -223,9 +207,7 @@ small {
   color: #bcbecb;
 }
 
-/* ============================================================
-   05 / HERO, LOGO & RADAR
-   ============================================================ */
+/* 05 - HERO, LOGO & RADAR */
 
 main {
   position: relative;
