@@ -16,9 +16,9 @@
 @media(prefers-reduced-motion:no-preference){
 .vedette-reveal{opacity:0;translate:0 8px;transition:opacity .65s ease,translate .65s ease}
 .vedette-reveal.vedette-visible,.vedette-reveal:focus-within{opacity:1;translate:0 0}
-.intro{position:relative;isolation:isolate}.vedette-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1;mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 82%,transparent)}
-.vedette-particles i{position:absolute;width:2px;height:2px;border-radius:50%;background:#cbbaff;box-shadow:0 0 7px #b29aff;animation:vedette-drift 12s ease-in-out infinite alternate}
-@keyframes vedette-drift{from{transform:translate(0,0);opacity:.12}to{transform:translate(8px,-14px);opacity:.55}}
+.intro{position:relative;isolation:isolate}.vedette-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2;mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 94%,transparent)}
+.vedette-particles i{position:absolute;width:2px;height:2px;border-radius:50%;background:#e2d7ff;box-shadow:0 0 5px #c5aaff,0 0 12px #a88aff88;animation:vedette-drift 12s ease-in-out infinite alternate}
+@keyframes vedette-drift{from{transform:translate(0,0);opacity:.48}to{transform:translate(15px,-24px);opacity:.95}}
 }
 
 .vedette-reading-progress{position:fixed;top:0;left:0;height:2px;width:100%;transform:scaleX(0);transform-origin:left;background:#c4b2f6;opacity:.65;z-index:9999;pointer-events:none}
@@ -54,6 +54,9 @@ body.vedette-scrolled > header .brand img{max-height:22px}
 #scout-context{font-size:13px;color:#c5b8e3;border-top:1px solid #ffffff15;padding-top:10px}
 @media(max-width:1100px){.vedette-section-nav{display:none}}
 @media(prefers-reduced-motion:reduce){.intro .vedette-ambient{display:none}.intro .art{translate:none;transition:none}}
+.vedette-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2;mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 94%,transparent)}
+.vedette-particles i{position:absolute;border-radius:50%;background:#e2d7ff;box-shadow:0 0 5px #c5aaff,0 0 12px #a88aff88}
+@media(prefers-reduced-motion:reduce){.vedette-particles i{animation:none;opacity:.65}}
 </style>
 </head>
 
@@ -345,9 +348,10 @@ body.vedette-scrolled > header .brand img{max-height:22px}
 </footer>
 <script>
 (()=>{const motion=matchMedia('(prefers-reduced-motion: no-preference)');
-if(motion.matches){
 const art=document.querySelector('.intro');
-if(art){const layer=document.createElement('span');layer.className='vedette-particles';layer.setAttribute('aria-hidden','true');for(let i=0;i<(innerWidth<600?24:58);i++){const p=document.createElement('i');p.style.left=(2+(i*37)%96)+'%';p.style.top=(3+(i*23)%94)+'%';p.style.width=p.style.height=(i%7===0?2:1)+'px';p.style.animationDuration=(12+i%13)+'s';p.style.animationDelay=(-i*1.7)+'s';layer.append(p)}art.append(layer)}
+if(art){const layer=document.createElement('span');layer.className='vedette-particles';layer.setAttribute('aria-hidden','true');for(let i=0;i<(innerWidth<600?36:85);i++){const p=document.createElement('i');p.style.left=(2+(i*37)%96)+'%';p.style.top=(3+(i*23)%94)+'%';p.style.width=p.style.height=(i%7===0?3:2)+'px';p.style.animationDuration=(12+i%13)+'s';p.style.animationDelay=(-i*1.7)+'s';layer.append(p)}art.append(layer)}
+if(motion.matches){
+
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){e.target.classList.add('vedette-visible');observer.unobserve(e.target)}}},{threshold:0,rootMargin:'0px 0px -24px 0px'});document.querySelectorAll('main section:not(.intro) .section-head, }
 
 const progress=document.createElement('div');progress.className='vedette-reading-progress';progress.setAttribute('aria-hidden','true');document.body.append(progress);
