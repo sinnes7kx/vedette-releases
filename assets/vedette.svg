@@ -33,16 +33,16 @@
       <circle cx="60" cy="-88" r="2"/><circle cx="-65" cy="84" r="2"/>
     </g>
   </g>
-  <svg x="704" y="106" width="172" height="132" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 344" fill="#fff">
+  <svg x="704" y="106" width="172" height="132" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 344" fill="#d9d7ea">
   <path d="M225 158C165 78 64 105 21 5c-1 35 15 75 34 97C25 123 7 151 5 186c25-46 77-62 123-45 47 17 74 47 93 98l-21 20c13 30 20 57 25 80 5-23 12-50 25-80l-21-20c19-51 46-81 93-98 46-17 98-1 123 45-2-35-20-63-50-84 19-22 35-62 34-97-43 100-144 73-204 153Z"/>
   <path d="M46 162c12-4 23-6 32-7 12 38 47 78 107 59l11 14C126 269 72 224 46 162Zm358 0c-12-4-23-6-32-7-12 38-47 78-107 59l-11 14c70 41 124-4 150-66Z"/>
 </svg>
   <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
     <g fill="#c6b7ff" transform="translate(60 63)">
       <path d="M0 0h7v7H0zm9 0h7v7H9zM0 9h7v7H0zm9 0h7v7H9z"/>
-      <text x="30" y="13" font-size="14" font-weight="600" letter-spacing="2">LOCAL-FIRST SECURITY FOR WINDOWS</text>
+      <text x="30" y="13" font-size="14" font-weight="400" letter-spacing="2.6">LOCAL-FIRST SECURITY FOR WINDOWS</text>
     </g>
-    <text x="55" y="190" font-size="108" font-weight="600" letter-spacing="-5" fill="#faf9ff">Vedette</text>
-    <text x="60" y="263" font-size="37" letter-spacing="-1" fill="#f3f1ff">Prove it. Fix it. <tspan fill="#cbbeff" font-family="Georgia, serif" font-style="italic">Prove the fix.</tspan></text>
+    <text x="55" y="190" font-size="108" font-weight="300" letter-spacing="0.5" fill="#faf9ff">Vedette</text>
+    <text x="60" y="263" font-size="36" font-weight="300" letter-spacing="0.45" fill="#f3f1ff">Prove it. Fix it. <tspan fill="#cbbeff" font-family="Georgia, serif" font-weight="400" font-style="italic">Prove the fix.</tspan></text>
   </g>
 </svg>
