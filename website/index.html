@@ -10,8 +10,8 @@
   <title>Vedette — Local-first security reporting for Windows</title>
   <meta name="description" content="Organize authorized assessment findings, track fixes and deliver clear client reports in Vedette for Windows.">
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="style_structured.css?v=motion1">
-  <script defer src="site.js?v=motion1"></script>
+  <link rel="stylesheet" href="style_structured.css?v=glint1">
+  <script defer src="site.js?v=glint1"></script>
 <style>
 @media(prefers-reduced-motion:no-preference){
 .intro{position:relative;isolation:isolate}.intro > .vedette-particles{position:absolute;inset:0 -4%;width:auto;height:auto;max-width:none;display:block;pointer-events:none;overflow:hidden;z-index:2;mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 94%,transparent)}
@@ -23,9 +23,6 @@
 #links a[aria-current="location"]{color:#e2d7ff;border-color:#a68bdf55;background:#a68bdf12}
 @media(prefers-reduced-motion:no-preference){.intro .button,.header-actions .button{transition:background-color var(--hover),border-color var(--hover),box-shadow var(--hover)}.intro .button:hover,.header-actions .button:hover{box-shadow:0 0 18px #b69aff19}}
 
-.intro .vedette-ambient{position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 280px 220px at var(--mx,70%) var(--my,40%),#b39aff13,transparent 90%);opacity:0;transition:opacity .4s}
-.intro:hover .vedette-ambient{opacity:1}
-.intro .art{translate:var(--rx,0px) var(--ry,0px);transition:translate .35s ease}
 .vedette-section-nav{position:fixed;right:18px;top:50%;translate:0 -50%;display:grid;gap:14px;z-index:20}
 .vedette-section-nav a{width:9px;height:9px;border:1px solid #b5a3d97a;border-radius:50%;position:relative;background:#14131a}
 .vedette-section-nav a[aria-current]{background:#cbbaff;box-shadow:0 0 8px #b29aff55}
@@ -44,21 +41,12 @@ body.vedette-scrolled > header .brand img{max-height:22px}
 .vedette-plan-summary{font-size:13px;color:#c5b8e3}
 #scout-context{font-size:13px;color:#c5b8e3;border-top:1px solid #ffffff15;padding-top:10px}
 @media(max-width:1100px){.vedette-section-nav{display:none}}
-@media(prefers-reduced-motion:reduce){.intro .vedette-ambient{display:none}.intro .art{translate:none;transition:none}}
 .intro > .vedette-particles{position:absolute;inset:0 -4%;width:auto;height:auto;max-width:none;display:block;pointer-events:none;overflow:hidden;z-index:2;mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 94%,transparent)}
 .vedette-particles i{position:absolute;border-radius:50%;background:#e2d7ff;box-shadow:0 0 5px #c5aaff,0 0 12px #a88aff88}
 @media(prefers-reduced-motion:reduce){.vedette-particles i{animation:none;opacity:.65}}
 .intro > .intro-text,.intro > .hero-summary{position:relative;z-index:3}
 .intro::before{mask-image:radial-gradient(ellipse 75% 65% at 50% 43%,black 15%,transparent 100%)}
 @media(max-width:850px){.intro > .vedette-particles{inset:0}}
-.intro .art{cursor:default;transition:translate .18s ease,filter .3s ease}
-.intro .art.vedette-tracking{filter:drop-shadow(0 0 20px #b69aff55)}
-.vedette-reticle{position:absolute;inset:0;pointer-events:none;z-index:5;opacity:0;transition:opacity .2s}
-.vedette-tracking .vedette-reticle{opacity:1}
-.vedette-reticle::before{content:"";position:absolute;left:var(--tx,50%);top:var(--ty,50%);width:24px;height:24px;border:1px solid #e0d5ffb0;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 12px #b69aff88}
-.vedette-reticle::after{content:"";position:absolute;left:var(--tx,50%);top:var(--ty,50%);width:4px;height:4px;background:#eee7ff;border-radius:50%;transform:translate(-50%,-50%)}
-.vedette-tracking .radar-sweep{animation:none!important;transform:rotate(var(--bearing,0deg));transition:transform .08s linear}
-@media(prefers-reduced-motion:reduce){.vedette-reticle{transition:none}}
 .intro > .vedette-particles{position:absolute;inset:0;display:block;width:auto;height:auto;z-index:2;pointer-events:none;opacity:1;visibility:visible}
 .intro > .vedette-particles > i{display:block;position:absolute;opacity:.8;background:#e2d7ff}
 @media(max-width:600px){.vedette-particles i:nth-child(2n){display:none}}
@@ -276,6 +264,9 @@ body.vedette-scrolled > header .brand img{max-height:22px}
           <path d="M60 50V18a32 32 0 0 1 23 10Z" fill="currentColor" opacity=".14"/>
           <path d="M60 50l23-22M60 14v8m36 28h-8M60 86v-8M24 50h8"/>
           <circle cx="60" cy="50" r="2" fill="currentColor"/>
+          <g transform="translate(83 28)">
+            <path class="plan-glint" fill="white" stroke="none" d="M0-9Q1-1 7 0Q1 1 0 9Q-1 1-7 0Q-1-1 0-9"/>
+          </g>
       </svg>
       <h3>Scout</h3><p>Free for individual projects.</p>
       <ul><li>One active engagement</li><li>One recorded login per engagement</li><li>One scan at a time</li><li>HTML reports</li><li>Recovery and audit history</li></ul>
@@ -289,6 +280,9 @@ body.vedette-scrolled > header .brand img{max-height:22px}
             <path d="M0-20Q2-2 17 0Q2 2 0 20Q-2 2-17 0Q-2-2 0-20" fill="currentColor"/>
             <circle cx="31" cy="-29" r="2" fill="white"/>
             <circle cx="-24" cy="-30" r="1.5" fill="currentColor"/>
+          </g>
+          <g transform="translate(91 21)">
+            <path class="plan-glint" fill="white" stroke="none" d="M0-9Q1-1 7 0Q1 1 0 9Q-1 1-7 0Q-1-1 0-9"/>
           </g>
       </svg>
       <h3>Pro</h3><p>For independent consultants.</p>
@@ -304,6 +298,9 @@ body.vedette-scrolled > header .brand img{max-height:22px}
             <path d="M68 67V37l17-9 17 9v30l-17 9Z" fill="#233046"/>
             <path d="M18 41l17 9 17-9M35 50v19M68 37l17 9 17-9M85 46v30"/>
             <path d="M68 37l17 9v30l-17-9ZM18 41l17 9v19l-17-9Z" fill="currentColor" opacity=".16"/>
+          </g>
+          <g transform="translate(85 28)">
+            <path class="plan-glint" fill="white" stroke="none" d="M0-9Q1-1 7 0Q1 1 0 9Q-1 1-7 0Q-1-1 0-9"/>
           </g>
       </svg>
       <h3>Team</h3><p>For firms delivering client work.</p>
@@ -358,12 +355,9 @@ body.vedette-scrolled > header .brand img{max-height:22px}
   </a>
 </footer>
 <script>
-(()=>{const motion=matchMedia('(prefers-reduced-motion: no-preference)');
-const intro=document.querySelector('.intro'),art=document.querySelector('.intro .art');
-if(intro&&art&&motion.matches&&matchMedia('(hover:hover) and (pointer:fine)').matches){const ambient=document.createElement('span');ambient.className='vedette-ambient';ambient.setAttribute('aria-hidden','true');intro.append(ambient);intro.addEventListener('pointermove',e=>{if(!motion.matches)return;const b=intro.getBoundingClientRect();const x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;ambient.style.setProperty('--mx',x*100+'%');ambient.style.setProperty('--my',y*100+'%');art.style.setProperty('--rx',(x-.5)*8+'px');art.style.setProperty('--ry',(y-.5)*6+'px')},{passive:true});intro.addEventListener('pointerleave',()=>{art.style.setProperty('--rx','0px');art.style.setProperty('--ry','0px')})}
+(()=>{
 const preview=document.querySelector('#tour .preview');if(preview){const wrap=document.createElement('div');wrap.className='vedette-hotspot-wrap';preview.before(wrap);wrap.append(preview);const btn=document.createElement('button');btn.type='button';btn.className='vedette-hotspot';btn.textContent='＋ Explore this view';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','vedette-hotspot-note');const note=document.createElement('div');note.className='vedette-hotspot-note';note.id='vedette-hotspot-note';note.hidden=true;wrap.append(btn,note);function updateNote(){const selected=document.querySelector('[data-screen][aria-pressed="true"]');if(selected)note.textContent=selected.dataset.heading+' — '+selected.dataset.caption}btn.addEventListener('click',()=>{note.hidden=!note.hidden;btn.setAttribute('aria-expanded',String(!note.hidden));updateNote()});wrap.addEventListener('keydown',e=>{if(e.key==='Escape'&&!note.hidden){note.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus()}});const heading=document.querySelector('#screen-heading');if(heading)new MutationObserver(updateNote).observe(heading,{childList:true,subtree:true,characterData:true});}
 const plans=document.querySelector('#plans');if(plans){const grid=plans.querySelector('.grid'),bar=document.createElement('div');bar.className='vedette-compare';bar.setAttribute('role','group');bar.setAttribute('aria-label','Highlight plan differences');const summary=document.createElement('p');summary.className='vedette-plan-summary';summary.setAttribute('aria-live','polite');const options=[['all','All plans','Compare the complete plan summaries.'],['scout','Individual','Scout is free for individual projects, with one active engagement.'],['pro','Consultant','Pro adds unlimited engagements, Workbench and advanced reporting.'],['team','Firm','Team adds white-label reports, signatures and scheduled runs.']];for(const [id,label,copy] of options){const b=document.createElement('button');b.type='button';b.className='button';b.textContent=label;b.setAttribute('aria-pressed',String(id==='all'));bar.append(b);b.addEventListener('click',()=>{for(const other of bar.querySelectorAll('button'))other.setAttribute('aria-pressed',String(other===b));for(const card of grid.querySelectorAll('article')){const chosen=card.classList.contains('plan-'+id);card.classList.toggle('vedette-plan-focus',id!=='all'&&chosen);card.classList.toggle('vedette-plan-muted',id!=='all'&&!chosen)}summary.textContent=copy})}summary.textContent=options[0][2];grid.before(bar,summary)}
-if(art){const reticle=document.createElement('span');reticle.className='vedette-reticle';reticle.setAttribute('aria-hidden','true');art.append(reticle);art.addEventListener('pointermove',e=>{const b=art.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;art.classList.add('vedette-tracking');art.style.setProperty('--tx',x/b.width*100+'%');art.style.setProperty('--ty',y/b.height*100+'%');art.style.setProperty('--bearing',(Math.atan2(y-b.height/2,x-b.width/2)*180/Math.PI+90)+'deg')});art.addEventListener('pointerleave',()=>art.classList.remove('vedette-tracking'));art.addEventListener('pointercancel',()=>art.classList.remove('vedette-tracking'))}
 })();
 </script>
 </body>

@@ -248,62 +248,19 @@ guide.addEventListener('click', event => {
   guide.hidePopover()
 })
 
-// Sweep-synchronized pulses. A contact relocates after its echo fades,
-// so no contact is tied to a real device, network, or visitor.
+// Place contacts once. Their CSS delays match the sweep angle clockwise from north.
 const radar = document.querySelector('.radar')
-const sweep = document.querySelector('.radar-sweep')
-const contacts=[]
-function placeContact(contact){
-  contact.angle=Math.random()
-  const radius=31+Math.random()*17
-  const radians=contact.angle*Math.PI*2-Math.PI/2
-  contact.dot.style.left=`${50+Math.cos(radians)*radius}%`
-  contact.dot.style.top=`${50+Math.sin(radians)*radius}%`
-}
-function pulseContact(contact,now){
-  contact.dot.classList.add('radar-hit')
-  contact.hitAt=now
-}
-for(let i=0;i<13;i++){
-  const dot=document.createElement('i')
-  dot.className='blip'
+for (let i = 0; i < 12; i++) {
+  const turn = (i * .618034 + .04) % 1
+  const angle = turn * Math.PI * 2
+  const radius = 30 + (i * 7) % 17
+  const dot = document.createElement('i')
+  dot.className = 'blip'
+  dot.style.left = 50 + radius * Math.sin(angle) + '%'
+  dot.style.top = 50 - radius * Math.cos(angle) + '%'
+  dot.style.setProperty('--turn', turn)
   radar.append(dot)
-  const contact={dot,angle:0,hitAt:0}
-  placeContact(contact)
-  contacts.push(contact)
 }
-let radarVisible=true
-let lastSweep=null
-if('IntersectionObserver' in window){
-  new IntersectionObserver(entries=>{
-    radarVisible=entries[0].isIntersecting
-    sweep.style.animationPlayState = radarVisible ? 'running' : 'paused'
-    lastSweep=null
-  }).observe(art)
-}
-setInterval(()=>{
-  if(!radarVisible || document.hidden || reduceMotion.matches){lastSweep=null;return}
-  const angle=sweep.getAnimations()[0]?.effect?.getComputedTiming().progress
-  if(angle==null)return
-  const now=performance.now()
-  if(lastSweep==null){
-    lastSweep=angle
-    contacts.slice(0,4).forEach((contact,index)=>pulseContact(contact,now-index*300))
-    return
-  }
-  for(const contact of contacts){
-    if(contact.hitAt && now-contact.hitAt>4400){
-      contact.dot.classList.remove('radar-hit')
-      contact.hitAt=0
-      placeContact(contact)
-    }
-    const crossed=lastSweep<=angle
-      ? contact.angle>lastSweep && contact.angle<=angle
-      : contact.angle>lastSweep || contact.angle<=angle
-    if(crossed && !contact.hitAt) pulseContact(contact,now)
-  }
-  lastSweep=angle
-},90)
 
 document.addEventListener('click', event => {
   if (!more.contains(event.target)) more.open = false
@@ -337,24 +294,29 @@ document.documentElement.addEventListener('pointerleave',resetEyes)
 window.addEventListener('blur',resetEyes)
 reduceMotion.addEventListener('change',resetEyes)
 
-// Keep the radar echoes in the margins. Only visible sections need to animate.
+// Pause decorative motion outside the viewport.
 if ('IntersectionObserver' in window) {
   const visibility = new IntersectionObserver(entries => {
     for (const entry of entries) {
       entry.target.classList.toggle('in-view', entry.isIntersecting)
     }
   })
+  visibility.observe(document.querySelector('.art'))
+  visibility.observe(document.querySelector('#plans'))
   visibility.observe(document.querySelector('.vedette-particles'))
   document.querySelectorAll('section:not(.intro)').forEach((section, index) => {
     const field = document.createElement('div')
     field.className = 'echo-field'
     field.setAttribute('aria-hidden', 'true')
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 26; i++) {
       const spark = document.createElement('i')
-      const seed = index * 11 + i * 7
-      spark.style.top = (6 + i * 12 + seed % 9) + '%'
-      spark.style[i % 2 ? 'right' : 'left'] = 'calc(var(--gutter) * ' + (0.16 + seed % 5 * 0.16).toFixed(2) + ')'
-      spark.style.setProperty('--phase', -(seed % 31) / 3 + 's')
+      const seed = index * 13 + i * 7
+      const edge = i < 12
+      const x = edge ? 1 + (seed % 11) * .85 : 12 + (seed * 3) % 76
+      spark.style.top = (3 + (i * 37 + index * 11) % 94) + '%'
+      spark.style[i % 2 ? 'right' : 'left'] = x + '%'
+      spark.style.setProperty('--phase', -(seed % 37) / 3 + 's')
+      spark.style.setProperty('--shift', (seed % 17 - 8) * 1.5 + 'px')
       field.append(spark)
     }
     section.append(field)
