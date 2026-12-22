@@ -257,7 +257,7 @@ main {
   display: block;
   margin-top: 16px;
   max-width: 52ch;
-  font-size: 14px;
+  font-size: 18px;
   line-height: 1.55;
   letter-spacing: .025em;
   font-style: italic;
@@ -271,7 +271,8 @@ main {
   animation: flicker 8s ease-in-out infinite alternate;
 }
 @keyframes flicker {
-  from { text-shadow: 0 0 5px #1983f544; }
+  0% { text-shadow: 0 0 5px #1983f544; }
+  33% { text-shadow: 0 0 5px #1983f544; }
   to { text-shadow: 0 0 10px #1983f5aa; }
 }
 /* ------------------------------------- */
