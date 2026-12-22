@@ -2,7 +2,7 @@
 
 **Vedette is a local-first Windows workspace for security assessment and reporting.** Keep the approved scope, findings and evidence together. When a client asks what changed after a fix, you can show the original finding, the retest result and what still needs attention.
 
-[View a sample report](website/Report2.png) · [Explore the workspace](#inside-vedette) · [Compare plans](#plans) · [Read the licence](website/EULA.txt)
+[Website](https://sinnes7kx.github.io/vedette-releases/) · [View a sample report](website/Report2.png) · [Explore the workspace](#inside-vedette) · [Compare plans](#plans) · [Read the licence](website/EULA.txt)
 
 > **Availability**
 > Public downloads are currently unavailable. You can explore the screenshots and sample report here without installing Vedette. This repository contains the public website and release information.
