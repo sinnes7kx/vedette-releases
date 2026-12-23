@@ -785,6 +785,9 @@ figure img {
 .price { margin-top: 22px; color: #bfc1d1; font-size: 14px; line-height: 1.5; }
 .price b { margin-right: 4px; font-size: 34px; font-weight: 400; line-height: 1.15; letter-spacing: -.03em; color: var(--ink); }
 .price em { display: block; margin-top: 4px; font-size: 13px; font-style: normal; }
+.price .soon { color: var(--ink); }
+/* Keeps the three cards' lists level while Pro and Team carry the extra line */
+@media (min-width: 851px) { .plan-scout .price { padding-bottom: 23.5px; } }
 .grid ul {
   display: grid;
   gap: 13px;
