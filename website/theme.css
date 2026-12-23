@@ -135,6 +135,7 @@
   & .plan-table[data-plan=team] { --ink: #2a68b0; --edge: #b3c9e4; --light: #589fec2e; }
   & .plan-table :is(th, td, p) { color: var(--muted); }
   & .plan-table td.none { color: #c93a55; }
+  & .plan-table :is(td.none + td, td.has)::before { color: #1c8552; }
   & .plan-table tbody th { color: #1d1b28; }
   & .plan-table tr > :nth-child(3) { color: var(--ink); }
   & .plan-table :is(tbody tr, p) { border-color: #1d1b281a; }
