@@ -86,7 +86,7 @@
   & .intro :is(.intro-h1, .tagline) { color: var(--text); }
   & .intro .intro-h1 { text-shadow: 0 0 22px #8f78e03d; }
   & .tagline em { color: var(--violet); }
-  & .kali .neon { animation: none; text-shadow: none; }
+  & .kali .neon { --glint: #8fcbff; --glow: #1266c44d; --glow-rest: #1266c400; text-shadow: none; }
   & .dial { color: #6a50c499; }
   & .dial g { color: #5a3fc0; filter: none; }
   & .orbit {
@@ -98,6 +98,8 @@
   & .blip { background: #5a3fc0; box-shadow: 0 0 7px #7a5fd899; }
   & .blip::after { border-color: #6246c080; }
   & .art img { filter: brightness(0) drop-shadow(0 4px 14px #6246c04d); }
+  & .art.holding img { filter: brightness(0) drop-shadow(0 4px 18px #6246c099); }
+  & .art.holding .radar-sweep { filter: saturate(1.5) brightness(.85); }
   & .intro > .vedette-particles > i, & .echo-field i { background: #8d74dc; box-shadow: none; }
   & .echo-field i::after { border-color: #6246c066; }
 

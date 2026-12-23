@@ -268,12 +268,6 @@ main {
   color: var(--kali-light);
   font-weight: 400;
   text-shadow: 0 0 8px #1983f566;
-  animation: flicker 8s ease-in-out infinite alternate;
-}
-@keyframes flicker {
-  0% { text-shadow: 0 0 5px #1983f544; }
-  33% { text-shadow: 0 0 5px #1983f544; }
-  to { text-shadow: 0 0 10px #1983f5aa; }
 }
 /* ------------------------------------- */
 
@@ -2838,3 +2832,39 @@ p { text-wrap: pretty; }
 @media (max-width: 850px) {
   .product-window::after { inset: 4px; border-radius: 4px; }
 }
+
+/* The Kali line sits just above the divider. */
+.intro { padding-bottom: 18px; }
+.kali { margin-top: clamp(30px, 4vw, 56px); }
+
+/* Every few seconds a glint crosses "Kali Linux" and its glow lifts. */
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .kali .neon {
+    --glint: #f2f9ff;
+    --glow: #1983f5ff; --glow-rest: #1983f573;
+    margin-inline: -.12em;
+    padding-inline: .12em;
+    color: transparent;
+    text-shadow: none;
+    background: linear-gradient(105deg, var(--kali-light) 42%, var(--glint) 50%, var(--kali-light) 58%) 100% 0 / 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: drop-shadow(0 0 4px var(--glow-rest));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .kali .neon { animation: kali-shine 6.5s ease-in-out infinite; }
+  }
+}
+@keyframes kali-shine {
+  0%, 70% { background-position: 100% 0; filter: drop-shadow(0 0 4px var(--glow-rest)); }
+  82% { filter: drop-shadow(0 0 9px var(--glow)); }
+  92%, 100% { background-position: 0 0; filter: drop-shadow(0 0 4px var(--glow-rest)); }
+}
+
+/* Press and hold the radar to steer it. */
+.art { border-radius: 50%; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.art.holding { cursor: grabbing; }
+.art img, .radar-sweep { transition: filter .25s ease; }
+.art.holding .radar-sweep { filter: brightness(1.6); }
+.art.holding img { filter: drop-shadow(0 0 24px #b39cffc4); }
+@media (prefers-reduced-motion: reduce) { .art { cursor: auto; } }

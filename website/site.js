@@ -257,7 +257,7 @@ guide.addEventListener('click', event => {
   guide.hidePopover()
 })
 
-// One browser-driven sweep. Seek its timeline only while steering the dial.
+// One browser-driven sweep. Press and hold the dial to steer it.
 const radar = document.querySelector('.radar')
 const dial = radar.parentElement
 const period = 25000
@@ -267,13 +267,12 @@ const rotation = dial.querySelector('.radar-sweep').animate(
 )
 rotation.pause()
 rotation.currentTime = period / 8
-let tracking = false, aim = 0, steeringFrame = 0, contactTimer = 0
+let tracking = false, holdTimer = 0, aim = 0, steeringFrame = 0, contactTimer = 0
 let visible = !('IntersectionObserver' in window)
 const turn = () => rotation.currentTime / period % 1
 const shortest = delta => delta - Math.round(delta)
 
-function contact(angle) {
-  const radius = 29 + Math.random() * 18
+function contact(angle, radius = 29 + Math.random() * 18) {
   const dot = document.createElement('i')
   dot.className = 'blip'
   dot.style.left = 50 + radius * Math.sin(angle * Math.PI * 2) + '%'
@@ -299,11 +298,13 @@ function syncSweep() {
   steeringFrame = 0
   if (!visible || document.hidden || reduceMotion.matches) {
     tracking = false
+    dial.classList.remove('holding')
     rotation.pause()
     radar.replaceChildren()
     if (reduceMotion.matches) rotation.currentTime = period / 8
     return
   }
+  dial.classList.toggle('holding', tracking)
   if (tracking) rotation.pause()
   else rotation.play()
   scheduleContact()
@@ -318,26 +319,43 @@ function steer() {
   if (next !== aim) steeringFrame = requestAnimationFrame(steer)
 }
 function releaseSweep() {
+  clearTimeout(holdTimer)
   if (!tracking) return
   tracking = false
   syncSweep()
 }
-dial.addEventListener('pointermove', event => {
-  if (!visible || reduceMotion.matches || event.pointerType === 'touch') return
-  const radius = dial.clientWidth / 2
-  const x = event.offsetX - radius, y = event.offsetY - radius
+function aimAt(event) {
+  const box = dial.getBoundingClientRect(), radius = box.width / 2
+  const x = event.clientX - box.left - radius, y = event.clientY - box.top - radius
   const distance = Math.hypot(x, y)
-  if (distance > radius) return releaseSweep()
-  if (distance < 3) return
-  aim = Math.atan2(x, -y) / (Math.PI * 2)
-  if (!tracking) {
+  if (distance >= 3) aim = Math.atan2(x, -y) / (Math.PI * 2)
+  return distance / radius * 50
+}
+dial.addEventListener('pointerdown', event => {
+  if (!visible || reduceMotion.matches || !event.isPrimary || event.button !== 0) return
+  const reach = aimAt(event)
+  const hold = () => {
     tracking = true
     syncSweep()
+    contact(aim, Math.min(reach, 46))
+    steeringFrame = requestAnimationFrame(steer)
   }
+  clearTimeout(holdTimer)
+  // A short wait on touch screens leaves normal scrolling alone.
+  if (event.pointerType === 'touch') holdTimer = setTimeout(hold, 220)
+  else {
+    dial.setPointerCapture(event.pointerId)
+    hold()
+  }
+})
+dial.addEventListener('pointermove', event => {
+  if (!tracking || !event.isPrimary) return
+  aimAt(event)
   if (!steeringFrame) steeringFrame = requestAnimationFrame(steer)
 })
-dial.addEventListener('pointerleave', releaseSweep)
-dial.addEventListener('pointercancel', releaseSweep)
+dial.addEventListener('touchmove', event => { if (tracking && event.cancelable) event.preventDefault() }, { passive: false })
+dial.addEventListener('contextmenu', event => { if (tracking) event.preventDefault() })
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) dial.addEventListener(type, releaseSweep)
 reduceMotion.addEventListener('change', syncSweep)
 document.addEventListener('visibilitychange', syncSweep)
 syncSweep()
