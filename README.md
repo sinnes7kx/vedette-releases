@@ -1,54 +1,95 @@
-<img src="assets/header.svg" width="100%" alt="Vedette — Prove it. Fix it. Prove the fix. Local-first security for Windows.">
+<p align="center">
+  <a href="https://sinnes7kx.github.io/vedette-releases/"><img src="assets/header.svg" width="100%" alt="Vedette. Prove it. Fix it. Prove the fix. Local-first security for Windows."></a>
+</p>
 
-**Vedette is a local-first Windows workspace for security assessment and reporting.** Keep the approved scope, findings and evidence together. When a client asks what changed after a fix, you can show the original finding, the retest result and what still needs attention.
+<p align="center">
+  <strong>A Windows workspace for authorized security testing.</strong><br>
+  Scope, testing, proof, recovery and client reports in one place, stored on your own PC.
+</p>
 
-[Website](https://sinnes7kx.github.io/vedette-releases/) · [View a sample report](website/Report2.png) · [Explore the workspace](#inside-vedette) · [Compare plans](#plans) · [Read the licence](website/EULA.txt)
+<p align="center">
+  <a href="https://sinnes7kx.github.io/vedette-releases/">Website</a> &nbsp;·&nbsp;
+  <a href="#inside-vedette">Tour</a> &nbsp;·&nbsp;
+  <a href="#new-in-280">New in 2.8.0</a> &nbsp;·&nbsp;
+  <a href="website/Report2.png">Sample report</a> &nbsp;·&nbsp;
+  <a href="#plans">Plans</a> &nbsp;·&nbsp;
+  <a href="website/EULA.txt">Licence</a>
+</p>
 
-> **Availability**
-> Public downloads are currently unavailable. You can explore the screenshots and sample report here without installing Vedette. This repository contains the public website and release information.
+> [!IMPORTANT]
+> **Public downloads are currently unavailable,** including version 2.8.0. You can explore the screenshots and the sample report here without installing Vedette.
 
 ## Inside Vedette
 
-**Start with the project overview.** Scout summarizes what changed since your last report. Review the work still in progress and see which findings need a decision.
+- **Scope.** Record who approved the work, which systems it covers and when. Vedette checks that scope before it contacts a target.
+- **Test.** Capture and replay HTTP traffic, run scans, or draw a routine once and run it again.
+- **Prove.** Each finding shows whether a tool detected it or Vedette verified it with stored evidence.
+- **Recover.** Before a write test changes a value, Vedette saves the original. It then puts it back and checks the result.
+- **Report.** Give the client a clear report. After the fix, send a retest letter that shows what changed.
 
-[![Vedette Overview with a project summary and Scout’s briefing](website/overview.png)](website/overview@2x.webp)
+<a href="website/pipelines.png"><img src="website/pipelines.png" width="100%" alt="Workbench with a weekly test drawn as connected boxes, from schedule and logins to scans, proof and report"></a>
 
-**Keep the review connected to the report.** Record who approved the work, which systems are covered and when the authorization applies. Review findings by severity and status, then compare them with earlier results. A retest letter gives the client a focused update without making them reread the entire assessment.
+<p align="center"><sub><strong>Workbench</strong> (Pro and Team). A weekly test as one flow: crawl, scan, prove, compare with the last run, report.</sub></p>
 
-| [Engagements and scope](website/scope@2x.webp) | [Findings and reports](website/findings.png) |
-| --- | --- |
-| [![Engagement records and authorization details](website/scope.png)](website/scope@2x.webp) | [![Findings organized by severity and review status](website/findings.png)](website/findings.png) |
+<table>
+  <tr>
+    <td width="50%"><a href="website/proxy2.png"><img src="website/proxy2.png" alt="Proxy with the HTTP history above and the selected request and response below"></a></td>
+    <td width="50%"><a href="website/findings.png"><img src="website/findings.png" alt="Findings listed by severity, each with a review label and a detected or verified label"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><strong>Proxy.</strong> Every request beside its response.</sub></td>
+    <td align="center"><sub><strong>Findings.</strong> Review and proof, tracked separately.</sub></td>
+  </tr>
+</table>
 
-[![Workbench showing a visual pipeline and its reporting steps](website/pipelines.png)](website/pipelines.png)
+<p align="center"><sub>Screenshots show earlier versions and practice sites. Select one to enlarge it.</sub></p>
 
-| [HTTP history](website/proxy2.png) | [Testing Lab](website/lab2.png) |
-| --- | --- |
-| [![Request and response panes](website/proxy2.png)](website/proxy2.png) | [![Testing Lab with 4 of 28 missions complete](website/lab2.png)](website/lab2.png) |
+## New in 2.8.0
+
+- **A map of the site.** See the pages in your HTTP history from site to folder to page: red has problems, green is tested, gray is not tested yet. Save an area to return to it in one click.
+- **Scout sets up the next step.** Scout suggests what to try from what you have recorded. One click fills in the target, tool and payloads, and you decide when to start.
+- **Scans, site by site.** Each site has one line with its latest run and worst result. While a scan runs, watch the requests Vedette sends and the answers that come back.
+- **Lessons in a terminal.** The Testing Lab plays an attack beside the server’s code and log, first on the weak version, then on the fixed one. Then you type it yourself. The shop is made up, and nothing you type is run or sent.
+- **Snapshots in Recovery.** Copy your Vedette data with one button and go back to it later. Saved map areas are not included.
+- **curl, in and out.** Copy a request as curl, or paste a curl command into Repeater. Vedette reads the command without running it.
 
 ## What a client sees
 
-[![Sample report with six issues on one system, one critical, three high, one medium and one low](assets/report-summary.svg)](website/Report2.png)
+<a href="website/Report2.png"><img src="assets/report-summary.svg" width="100%" alt="Sample report: six issues, three with stored proof. One critical, three high, one medium and one low."></a>
 
-In the [sample assessment](website/Report2.png), three of the six issues have stored proof. The other three were detected by a tool and remain unproven. The report lists the highest priorities first and explains the limits of the assessment.
+The [sample report](website/Report2.png) covers a fictional practice site. It starts with what to fix first, explains the results in plain language and says what was not tested. Three issues have stored proof. A tool detected the other three, and the report labels them as not proven.
 
-**Report Studio** brings the plain-language summary, technical evidence and fix plan into one document. Preview the client’s copy before exporting it.
+<a href="website/scope2.png"><img src="website/scope2.png" width="100%" alt="Report Studio with document settings on the left and a live preview of three attack paths on the right"></a>
 
-[![Report Studio showing the executive report and evidence diagrams](website/scope2.png)](website/scope2.png)
+<p align="center"><sub><strong>Report Studio.</strong> Solid lines are proven steps. Dashed lines are possible, not demonstrated.</sub></p>
 
 ## Plans
 
-| Plan | Designed for | Included |
-| --- | --- | --- |
-| **Scout** | Individual projects | One active engagement, one recorded login per engagement, one scan at a time, HTML reports, recovery and audit history. Free for individual use. |
-| **Pro** | Independent consultants | Scout features with unlimited engagements and recorded logins, Workbench, imports, integrations and retests. Includes PDF and Word reports, custom logos and colours, fix plans, CVSS scores and retest letters. |
-| **Team** | Firms delivering client work | Pro features plus white-label reports, document signatures, scheduling, CI, signed webhooks, findings exports and audit exports in CSV or JSON Lines. |
+**Scout** is free for individual projects. **Pro** is for independent consultants. **Team** is for firms delivering client work.
 
-Pro reports keep the Vedette mark. Team can remove it when you set your own branding. Shared seats are currently unavailable.
+| | Scout | Pro | Team |
+| :-- | :-: | :-: | :-: |
+| Active engagements | 1 | No limit | No limit |
+| Recorded logins per engagement | 1 | No limit | No limit |
+| Scans at a time | 1 | No limit | No limit |
+| Recovery and audit history | ✓ | ✓ | ✓ |
+| HTML reports | ✓ | ✓ | ✓ |
+| PDF and Word reports, your logo and colours | – | ✓ | ✓ |
+| Workbench, imports and integrations | – | ✓ | ✓ |
+| Retests and retest letters | – | ✓ | ✓ |
+| Fix plans and CVSS scores | – | ✓ | ✓ |
+| White-label reports and document signatures | – | – | ✓ |
+| Scheduling, CI and signed webhooks | – | – | ✓ |
+| Findings exports, audit exports in CSV or JSON Lines | – | – | ✓ |
 
-## Windows and data storage
+Pro reports keep the Vedette mark; Team can remove it when you set your own branding. Shared seats are currently unavailable.
 
-- **Requirements** — Windows 10 or 11 (64-bit) with Microsoft Edge. The installer includes Python and installs for your Windows account.
-- **Project data** — Vedette stores engagement data on your computer. You choose when to export or share a report. Optional integrations can send data to services you configure.
-- **Existing installations** — Open **System → Updates** to check for updates. Manage a Pro or Team licence under **System → Licence**.
+## Requirements and your data
 
-Only assess systems you own or have explicit written permission to test. Record the approved scope and time window for each engagement. See the [Vedette licence agreement](website/EULA.txt) for terms of use.
+- **Windows 10 or 11 (64-bit) with Microsoft Edge.** The installer includes Python and installs for your Windows account.
+- **Your work is stored on your computer.** You choose when to export or share a report. Optional integrations can send data to services you configure.
+- **Already installed?** Check for updates under **System → Updates**. Manage a Pro or Team licence under **System → Licence**.
+
+## Authorized use only
+
+Only assess systems you own or have explicit written permission to test. Record the approved scope and time window for each engagement. The [Vedette licence agreement](website/EULA.txt) sets the terms of use.
