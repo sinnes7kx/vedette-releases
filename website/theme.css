@@ -12,7 +12,7 @@
   color: #bfc0cb;
 }
 #theme-toggle:is(:hover, :focus-visible) { color: #f1f1f5; border-color: #c4b5ff63; box-shadow: 0 2px 20px #b69cff30; }
-.header-actions #theme-toggle svg { display: block; width: 17px; height: 17px; color: inherit; }
+.header-actions #theme-toggle svg { display: block; width: 17px; height: 17px; color: inherit; overflow: visible; filter: drop-shadow(0 1px 4px #b69cffb3); }
 .header-actions #theme-toggle .moon { display: none; }
 #theme-toggle[hidden] { display: none; }
 @media (max-width: 850px) { #theme-toggle { width: 38px; height: 40px; } }
@@ -36,6 +36,7 @@
   & ::selection { background: #d8cdfb; color: #1d1b28; }
   & #theme-toggle { color: #5d5a70; }
   & #theme-toggle:is(:hover, :focus-visible) { color: #2b1d6e; border-color: #6246c04d; box-shadow: none; }
+  & .header-actions #theme-toggle svg { filter: drop-shadow(0 2px 2px #2a1d5c66); }
   & .header-actions #theme-toggle .sun { display: none; }
   & .header-actions #theme-toggle .moon { display: block; }
 
@@ -102,10 +103,12 @@
 
   /* Tour and screenshots */
   & .product-window {
-    border-color: #6246c038; background: linear-gradient(145deg, #e4dcfb, #fff 55%);
+    border-color: #6246c038; background: #fff;
     box-shadow: 0 22px 50px #2a1d5c24;
   }
   & .product-window:hover { border-color: #6246c073; box-shadow: 0 24px 58px #2a1d5c33; }
+  & .product-window::after { box-shadow: inset 0 0 6px 2px #fff, inset 0 0 30px 6px #ffffffb8; }
+  @media (max-width: 850px) { & .product-window::after { box-shadow: inset 0 0 4px 1px #fff, inset 0 0 14px 3px #ffffffa6; } }
   & .more-options { background: #fff; box-shadow: 0 12px 30px #2a1d5c2e; }
   & .more-options button:is(:hover, [aria-pressed=true]) { background: #6246c014; }
   & .steps button:hover { background: #6246c012; }
