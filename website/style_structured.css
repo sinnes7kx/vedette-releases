@@ -850,8 +850,8 @@ figure img {
 .plan-table thead th { padding-bottom: 16px; font-size: 20px; font-weight: 500; letter-spacing: -.02em; }
 .plan-table small { margin-left: 5px; font-size: 13px; letter-spacing: 0; color: inherit; }
 .plan-table tbody th { color: #dbdce8; }
-.plan-table td.none { color: #ff2e43; font-weight: 600; }
-.plan-table td.none::before { content: "\2715" / ""; margin-right: 7px; font-size: .9em; -webkit-text-stroke: 1px currentColor; }
+.plan-table td.none { color: #ff7d8c; font-weight: 500; }
+.plan-table td.none::before { content: "\2715" / ""; margin-right: 7px; font-size: .9em; -webkit-text-stroke: .5px currentColor; }
 /* The chosen plan's column */
 .plan-table tr > :nth-child(3) { color: var(--ink); }
 .plan-table > p {
