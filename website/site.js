@@ -549,3 +549,25 @@ window.addEventListener('scroll', queueNavigation, {passive: true})
 window.addEventListener('resize', queueNavigation)
 if ('ResizeObserver' in window) new ResizeObserver(queueNavigation).observe(document.body)
 updateNavigation()
+
+// Dark is the default. A visitor's choice of light mode is kept in this browser only.
+const themeToggle = document.querySelector('#theme-toggle')
+const themeRoot = document.documentElement
+function applyTheme(light) {
+  if (light) themeRoot.dataset.theme = 'light'
+  else delete themeRoot.dataset.theme
+  themeToggle.setAttribute('aria-pressed', String(light))
+  themeToggle.title = light ? 'Switch to dark mode' : 'Switch to light mode'
+  document.querySelector('meta[name=theme-color]').content = light ? '#f8f7fc' : '#0b0c11'
+  document.querySelector('meta[name=color-scheme]').content = light ? 'light' : 'dark'
+}
+applyTheme(themeRoot.dataset.theme === 'light')
+themeToggle.hidden = false
+themeToggle.addEventListener('click', () => {
+  const light = themeRoot.dataset.theme !== 'light'
+  applyTheme(light)
+  try { localStorage.setItem('vedette-theme', light ? 'light' : 'dark') } catch {}
+})
+window.addEventListener('storage', event => {
+  if (event.key === 'vedette-theme' || event.key === null) applyTheme(event.newValue === 'light')
+})

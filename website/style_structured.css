@@ -2783,3 +2783,44 @@ h2, #report h2 { font-weight: 300; letter-spacing: .005em; }
   max-height: none;
   mask-image: linear-gradient(black 88%, transparent);
 }
+
+/* ============================================================
+   22 / POLISH
+   ============================================================ */
+
+/* Hero list: even rhythm, same tilde markers. */
+.feats { display: grid; gap: 7px; margin: 18px 0 9px; padding: 0; list-style: none; line-height: 1.4; }
+.feats li { display: flex; gap: 9px; }
+.feats li::before { content: "~"; color: var(--violet); }
+.big { display: block; }
+
+/* Fewer stray last words. */
+h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+.questions p { font-size: 15px; max-width: 80ch; }
+
+/* "More views" gets the site's own arrow. */
+.more-screens summary { display: flex; align-items: center; gap: 9px; list-style: none; border-radius: 5px; }
+.more-screens summary::-webkit-details-marker { display: none; }
+.more-screens summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--hover);
+}
+.more-screens[open] summary::after { transform: translateY(1px) rotate(225deg); }
+
+/* Keep the availability note beside the long list of answers. */
+@media (min-width: 851px) and (min-height: 600px) {
+  .guide-intro { position: sticky; top: 100px; }
+}
+@media (max-width: 850px) {
+  #screen-picker { max-width: none; }
+}
+/* On phones the caption is already above the screenshot. */
+@media (max-width: 600px) {
+  .vedette-hotspot, .vedette-hotspot-note { display: none; }
+}
