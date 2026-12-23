@@ -128,6 +128,18 @@
   }
   & .grid .plan-pro { --ink: #7140d2; --edge: #b7a1ea; --light: #9a6cf533; box-shadow: 0 10px 34px #6246c01f; }
   & .grid .plan-team { --ink: #2a68b0; --edge: #b3c9e4; --light: #589fec2e; }
+  & .plan-table {
+    --ink: #7140d2; --edge: #b7a1ea; --light: #9a6cf533;
+    background: radial-gradient(ellipse at 93% 0%, var(--light), transparent 64%), linear-gradient(145deg, #fff, #f3f1fa 88%);
+  }
+  & .plan-table[data-plan=scout] { --ink: #474c66; --edge: #d8d5e6; --light: #949cce24; }
+  & .plan-table[data-plan=team] { --ink: #2a68b0; --edge: #b3c9e4; --light: #589fec2e; }
+  & .plan-table :is(th, td, p) { color: var(--muted); }
+  & .plan-table td.none { color: #6b677c; }
+  & .plan-table tbody th { color: #1d1b28; }
+  & .plan-table[data-plan=scout] tr > :nth-child(2),
+  & .plan-table:not([data-plan=scout]) tr > :nth-child(3) { color: var(--ink); }
+  & .plan-table :is(tbody tr, p) { border-color: #1d1b281a; }
   & .grid p { color: var(--muted); }
   & .grid li { color: #35313f; }
   & .grid ul { border-color: #1d1b281a; }

@@ -817,6 +817,60 @@ figure img {
   .plan-art { width: 76px; top: 5px; }
 }
 
+/* Plan comparison: replaces the cards when a plan button is pressed */
+#plans .grid[hidden], .plan-table[hidden] { display: none; }
+.plan-table {
+  --ink: #d3bbff;
+  --edge: #76609e;
+  --light: #9056fa40;
+  margin-top: 32px;
+  padding: clamp(12px, 2.2vw, 30px);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 93% 0%, var(--light), transparent 64%),
+              linear-gradient(145deg, #181922, #101117 88%);
+}
+.plan-table[data-plan=scout] { --ink: #bdc3dc; --edge: #343643; --light: #949cce10; }
+.plan-table[data-plan=team] { --ink: #b7d7ff; --edge: #43536b; --light: #589fec25; }
+.plan-table table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+}
+.plan-table :is(th, td) {
+  padding: 12px clamp(6px, 1.2vw, 16px);
+  vertical-align: top;
+  font-weight: 400;
+  color: #aeb0c0;
+  overflow-wrap: break-word;
+}
+.plan-table tbody tr { border-top: 1px solid #ffffff14; }
+.plan-table thead th { padding-bottom: 16px; font-size: 20px; font-weight: 500; letter-spacing: -.02em; }
+.plan-table small { margin-left: 5px; font-size: 13px; letter-spacing: 0; color: inherit; }
+.plan-table tbody th { color: #dbdce8; }
+.plan-table td.none { color: #8f91a3; }
+/* The chosen plan's column */
+.plan-table[data-plan=scout] tr > :nth-child(2),
+.plan-table:not([data-plan=scout]) tr > :nth-child(3) { color: var(--ink); }
+.plan-table > p {
+  margin: 0;
+  padding: 16px clamp(6px, 1.2vw, 16px) 0;
+  border-top: 1px solid #ffffff14;
+  font-size: 13px;
+  color: #aeb0c0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plan-table { animation: plan-table-in .24s var(--ease); }
+}
+@keyframes plan-table-in { from { opacity: 0; } }
+@media (max-width: 600px) {
+  .plan-table table { font-size: 13px; }
+  .plan-table thead th { font-size: 17px; }
+}
+
 /* ============================================================
    11 / HELP & DOWNLOAD
    ============================================================ */
