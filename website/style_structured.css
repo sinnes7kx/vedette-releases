@@ -339,6 +339,7 @@ main {
   aspect-ratio: 1;
   border-radius: 50%;
   pointer-events: none;
+  cursor: default;
 }
 
 .orbit {
@@ -359,6 +360,7 @@ main {
   transform: rotate(45deg);
   mask-image: radial-gradient(circle,transparent 0 30%,#000 46% 100%);
   z-index: -1;
+  cursor: default;
 }
 
 .blip {
