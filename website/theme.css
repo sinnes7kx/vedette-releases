@@ -139,7 +139,7 @@
   & .plan-table tbody th { color: #1d1b28; }
   & .plan-table tr > :nth-child(3) { color: var(--ink); }
   & .plan-table :is(tbody tr, p) { border-color: #1d1b281a; }
-  & .grid p { color: var(--muted); }
+  & .grid p, & .price { color: var(--muted); }
   & .grid li { color: #35313f; }
   & .grid ul { border-color: #1d1b281a; }
   & #plans .plan-art { animation: none; }
