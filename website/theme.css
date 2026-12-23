@@ -3,16 +3,16 @@
 #theme-toggle {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border: 1px solid transparent;
   border-radius: 8px;
   background: transparent;
-  color: #bfc0cb;
+  color: #ddd3ff;
 }
 #theme-toggle:is(:hover, :focus-visible) { color: #f1f1f5; border-color: #c4b5ff63; box-shadow: 0 2px 20px #b69cff30; }
-.header-actions #theme-toggle svg { display: block; width: 17px; height: 17px; color: inherit; overflow: visible; filter: drop-shadow(0 1px 4px #b69cffb3); }
+.header-actions #theme-toggle svg { display: block; width: 22px; height: 22px; color: inherit; overflow: visible; filter: drop-shadow(0 0 3px #b69cffb3) drop-shadow(0 0 8px #b69cff80); }
 .header-actions #theme-toggle .moon { display: none; }
 #theme-toggle[hidden] { display: none; }
 @media (max-width: 850px) { #theme-toggle { width: 38px; height: 40px; } }
