@@ -100,8 +100,9 @@
   & .art img { filter: brightness(0) drop-shadow(0 4px 14px #6246c04d); }
   & .art.holding img { filter: brightness(0) drop-shadow(0 4px 18px #6246c099); }
   & .art.holding .radar-sweep { filter: saturate(1.5) brightness(.85); }
-  & .intro > .vedette-particles > i, & .echo-field i { background: #8d74dc; box-shadow: none; }
-  & .echo-field i::after { border-color: #6246c066; }
+  & .intro > .vedette-particles > i, & .echo-field i { background: #000; box-shadow: none; }
+  & .intro > .vedette-particles { opacity: .85; }
+  & .echo-field i::after { border-color: #00000059; }
 
   /* Tour and screenshots */
   & .product-window {
