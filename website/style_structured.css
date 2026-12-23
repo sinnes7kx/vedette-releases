@@ -830,7 +830,6 @@ figure img {
   background: radial-gradient(ellipse at 93% 0%, var(--light), transparent 64%),
               linear-gradient(145deg, #181922, #101117 88%);
 }
-.plan-table[data-plan=scout] { --ink: #bdc3dc; --edge: #343643; --light: #949cce10; }
 .plan-table[data-plan=team] { --ink: #b7d7ff; --edge: #43536b; --light: #589fec25; }
 .plan-table table {
   width: 100%;
@@ -851,10 +850,10 @@ figure img {
 .plan-table thead th { padding-bottom: 16px; font-size: 20px; font-weight: 500; letter-spacing: -.02em; }
 .plan-table small { margin-left: 5px; font-size: 13px; letter-spacing: 0; color: inherit; }
 .plan-table tbody th { color: #dbdce8; }
-.plan-table td.none { color: #8f91a3; }
+.plan-table td.none { color: #ff2e43; font-weight: 600; }
+.plan-table td.none::before { content: "\2715" / ""; margin-right: 7px; font-size: .9em; -webkit-text-stroke: 1px currentColor; }
 /* The chosen plan's column */
-.plan-table[data-plan=scout] tr > :nth-child(2),
-.plan-table:not([data-plan=scout]) tr > :nth-child(3) { color: var(--ink); }
+.plan-table tr > :nth-child(3) { color: var(--ink); }
 .plan-table > p {
   margin: 0;
   padding: 16px clamp(6px, 1.2vw, 16px) 0;
@@ -2638,10 +2637,11 @@ header .brand { justify-self: start; }
 @media (max-width: 540px) {
   .vedette-compare {
     display: grid;
-    grid-template-columns: 1fr 24px 1fr;
-    row-gap: 9px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
   }
-  .vedette-compare .connector:nth-of-type(2) { display: none; }
+  .vedette-compare .connector { display: none; }
+  .vedette-compare button { padding-inline: 6px; }
   .vedette-compare button { min-height: 40px; }
 }
 header .brand:is(:hover, :focus-visible) {
