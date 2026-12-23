@@ -8,7 +8,10 @@
 </p>
 
 <p align="center">
-  <a href="https://sinnes7kx.github.io/vedette-releases/">Website</a> &nbsp;·&nbsp;
+  <a href="https://sinnes7kx.github.io/vedette-releases/"><img src="assets/website-button.svg" height="52" alt="Visit the Vedette website"></a>
+</p>
+
+<p align="center">
   <a href="#inside-vedette">Tour</a> &nbsp;·&nbsp;
   <a href="#new-in-280">New in 2.8.0</a> &nbsp;·&nbsp;
   <a href="website/Report2.png">Sample report</a> &nbsp;·&nbsp;
