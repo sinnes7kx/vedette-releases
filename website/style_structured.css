@@ -2642,10 +2642,8 @@ header .brand { justify-self: start; }
 @media (max-width: 540px) {
   .vedette-compare {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    grid-template-columns: 1fr 24px 1fr 24px 1fr;
   }
-  .vedette-compare .connector { display: none; }
   .vedette-compare button { padding-inline: 6px; }
   .vedette-compare button { min-height: 40px; }
 }
