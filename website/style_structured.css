@@ -1138,6 +1138,7 @@ footer .brand img {
   .art {
     width: min(76%,340px);
     margin: 15px 0 0;
+    cursor: default;
   }
 
   .features,.grid {
@@ -1684,6 +1685,7 @@ header {
   max-width: none;
   margin: 0;
   flex: none;
+  cursor: default;
 }
 
 .intro > div:first-child {
