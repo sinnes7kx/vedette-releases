@@ -48,6 +48,17 @@ const zoomOut = document.querySelector('#zoom-out')
 const zoomIn = document.querySelector('#zoom-in')
 let current = 0
 
+// Each app picture exists twice: shots/<name>.webp, and shots/<name>-light.webp for the website's light mode.
+const pictureFile = name => 'shots/' + name + (document.documentElement.dataset.theme === 'light' ? '-light' : '') + '.webp'
+function showPicture(image, name) {
+  image.dataset.picture = name
+  const file = pictureFile(name)
+  if (image.getAttribute('src') !== file) image.src = file
+}
+function matchPictures() {
+  document.querySelectorAll('img[data-picture]').forEach(image => showPicture(image, image.dataset.picture))
+}
+
 let zoomFactor = 1
 const viewImage = canvas.querySelector('img')
 function updateZoomControls() {
@@ -106,11 +117,7 @@ function selectScreen(index) {
   for (const image of [preview.querySelector('img'), canvas.querySelector('img')]) {
     if (image === canvas.querySelector('img') && viewer.classList.contains('single-view')) continue
     image.getAnimations().forEach(animation => animation.cancel())
-    if (screen.dataset.image) {
-      image.removeAttribute('srcset')
-      image.src = screen.dataset.image
-    } else if(image===viewImage) image.src=screen.dataset.screen+'@2x.webp'
-    else {image.src=screen.dataset.screen+'.png';image.srcset=screen.dataset.screen+'@2x.webp 2x'}
+    showPicture(image, screen.dataset.image)
     image.alt = screen.dataset.alt
     if (!reduceMotion.matches && image === preview.querySelector('img')) image.animate([{opacity:.55},{opacity:1}], {duration:420,easing:'ease-out'})
   }
@@ -137,7 +144,7 @@ preview.addEventListener('click', () => {
 })
 workbench.addEventListener('click', () => {
   setViewerMode('workbench')
-  viewImage.src = workbench.querySelector('img').src
+  showPicture(viewImage, workbench.querySelector('img').dataset.picture)
   viewImage.alt = workbench.querySelector('img').alt
   document.querySelector('#viewer-title').textContent = 'Workbench'
   resetZoom()
@@ -146,6 +153,7 @@ workbench.addEventListener('click', () => {
 })
 function openReport() {
   setViewerMode('report')
+  delete viewImage.dataset.picture
   viewImage.src = document.querySelector('.report-preview img').src
   viewImage.alt = document.querySelector('.report-preview img').alt
   document.querySelector('#viewer-title').textContent='Sample report'
@@ -578,6 +586,7 @@ function applyTheme(light) {
   themeToggle.title = light ? 'Switch to dark mode' : 'Switch to light mode'
   document.querySelector('meta[name=theme-color]').content = light ? '#f8f7fc' : '#0b0c11'
   document.querySelector('meta[name=color-scheme]').content = light ? 'light' : 'dark'
+  matchPictures()
 }
 applyTheme(themeRoot.dataset.theme === 'light')
 themeToggle.hidden = false

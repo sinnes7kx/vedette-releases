@@ -12,7 +12,7 @@
   <meta name="description" content="Organize authorized assessment findings, track fixes and deliver clear client reports in Vedette for Windows.">
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="style_structured.css?v=plans8">
-  <script defer src="site.js?v=hold1"></script>
+  <script defer src="site.js?v=shots1"></script>
 <style>
 @media(prefers-reduced-motion:no-preference){
 .intro{position:relative;isolation:isolate}.intro > .vedette-particles{position:absolute;inset:0 -4%;width:auto;height:auto;max-width:none;display:block;pointer-events:none;overflow:hidden;z-index:2;mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 94%,transparent)}
@@ -149,7 +149,7 @@ body.vedette-scrolled > header .brand img{max-height:22px}
   </div>
 
   <button class="workbench-preview product-window" aria-label="Enlarge Workbench screenshot" aria-haspopup="dialog">
-    <img src="pipelines.png" width="1920" height="1017" alt="Workbench showing the Weekly pentest pipeline, a list of saved flows and a panel explaining the selected flow." draggable="false">
+    <img src="shots/workbench.webp" data-picture="workbench" width="2880" height="1526" alt="Workbench showing the Weekly pentest flow as connected boxes, beside a list of ready-made flows." draggable="false">
   </button>
 
 </section>
@@ -157,39 +157,47 @@ body.vedette-scrolled > header .brand img{max-height:22px}
 
 <section id="tour" class="showcase" aria-labelledby="tour-title">
   <div class="section-head">
-    <div><small>Product tour</small><h2 id="tour-title">Explore the workspace.</h2><p>Review HTTP traffic, track findings and verify fixes in one workspace. Turn your evidence into a client-ready report. Screenshots show earlier versions.</p></div>
+    <div><small>Product tour</small><h2 id="tour-title">Explore the workspace.</h2><p>Review HTTP traffic, track findings and verify fixes in one workspace. Turn your evidence into a client-ready report. Screenshots show a practice shop, and a few details are newer than the current version.</p></div>
   </div>
   <select id="screen-picker" aria-label="Choose a Vedette screen"></select>
   <div class="tour-navigation">
   <div class="screens" role="group" aria-label="Choose a screen">
-    <button data-screen="proxy" data-image="bcn3.png" aria-pressed="true"
+    <button data-screen="fortify" data-image="fortify-shield" aria-pressed="true"
+      data-heading="Learn what stops each attack"
+      data-caption="Your site stands inside four walls, and each kind of problem a scan found is a stone. Watch the attack get in, then find the shield that stops it. This is a drawing: a stone only turns green after Vedette has checked the real fix."
+      data-alt="Fortify with four walls around a site. A cross-site scripting attack is stopped by the Safe output shield.">Fortify</button>
+    <button data-screen="proxy" data-image="proxy" aria-pressed="false"
       data-heading="See what the server sent back"
-      data-caption="Browse a site and its requests are listed here. Select one to see what the browser sent on the left and what the server returned on the right. This practice shop answered with 200 OK and a “challenge solved” message."
-      data-alt="Proxy history with a Socket.IO polling request selected and a 200 OK response containing a challenge completion message.">Proxy</button>
-    <button data-screen="overview" aria-pressed="false"
-      data-heading="Pick up where you left off"
-      data-caption="The dashboard shows active engagements, running jobs and anything waiting for recovery. Scout explains what changed since the previous run. In this project, the first run sets the baseline for future comparisons."
-      data-alt="Demo dashboard with one active engagement, no active jobs and Scout’s first-run briefing.">Overview</button>
-    <button class="secondary-screen" data-screen="scope" aria-pressed="false"
-      data-heading="Keep each approval with its project"
-      data-caption="An engagement records who approved the work and which systems it covers. The demo project has three engagements with the same name. The status column distinguishes the current approval from the two closed records."
-      data-alt="Three Acme Portal engagements with status, scope, authorizer and creation date. Two are closed and one is active.">Engagements</button>
-    <button class="secondary-screen" data-screen="scans" aria-pressed="false"
-      data-heading="Compare results over time"
-      data-caption="Each row summarizes one completed run, newest first. The previous run lists one critical and three high findings. Neither appears in the latest summary. The counts show what changed, while the individual findings explain why."
-      data-alt="Four completed benchmark runs with severity totals. The newest lists one medium, one low and two informational findings.">Scans</button>
-    <button data-screen="review" data-image="findings.png" aria-pressed="false"
+      data-caption="Every request is listed here. Select one to see what was sent on the left and what came back on the right. In this practice shop, a single quote in the search box makes the database fail, which is a sign of SQL injection."
+      data-alt="Proxy history with a product search selected. The request is on the left and the server’s 500 error is on the right.">Proxy</button>
+    <button data-screen="overview" data-image="overview" aria-pressed="false"
+      data-heading="Know what to do next"
+      data-caption="Start a test, or pick up where you left off. Scout shows how far you have come and suggests the next step. Nothing is sent until you start it."
+      data-alt="Overview with a Start a test button and Scout’s five steps from looking around to the report.">Overview</button>
+    <button data-screen="review" data-image="findings" aria-pressed="false"
       data-heading="Track review and verification separately"
-      data-caption="A finding can be verified and still be waiting for review. The two labels on each row show whether Vedette has evidence for the finding and whether a reviewer has made a decision."
-      data-alt="Findings across all engagements, with severity filters and separate review and verification labels.">Findings</button>
-    <button class="secondary-screen" data-screen="lab" data-image="lab2.png" aria-pressed="false"
-      data-heading="Learn with fictional projects"
-      data-caption="Choose a short lesson, a guided exercise or a practice shop. The sites and their data run on your PC. The progress indicator keeps track of completed missions so you can resume a lesson later."
-      data-alt="Testing Lab showing 4 of 28 missions completed and two fictional stores, Pinecrest and Acme Office Supply.">Testing Lab</button>
-    <button data-screen="studio" data-image="scope2.png" aria-pressed="false"
+      data-caption="Open a finding to read what was seen, what was checked and what is still uncertain. One label shows whether Vedette has evidence. The other shows whether a person has reviewed it."
+      data-alt="A finding opened in the list, with what was observed, what was checked and how to fix it.">Findings</button>
+    <button data-screen="studio" data-image="report" aria-pressed="false"
       data-heading="Show what the evidence supports"
-      data-caption="Report Studio places the document settings beside a live preview. In this executive report, solid lines mark steps backed by evidence. Dashed lines show possible consequences that have not been demonstrated."
-      data-alt="Report Studio with Executive selected and a preview of three diagrams followed by the report’s limitations.">Report Studio</button>
+      data-caption="Report Studio places the document settings beside a live preview. Problems Vedette has proof for are kept apart from those a tool only noticed."
+      data-alt="Report Studio with the Executive report selected and a live preview of the document beside the settings.">Report Studio</button>
+    <button class="secondary-screen" data-screen="map" data-image="site-map" aria-pressed="false"
+      data-heading="See the whole site at a glance"
+      data-caption="Pages and folders Vedette has seen, drawn as a map. Red has a problem, green is tested. Open a folder to see what is inside."
+      data-alt="A map of a practice shop. Folders branch out from the site, red where a problem was found and green where pages are tested.">Site map</button>
+    <button class="secondary-screen" data-screen="scope" data-image="engagements" aria-pressed="false"
+      data-heading="Keep each approval with its project"
+      data-caption="An engagement records who approved the work, which systems it covers and when. Vedette checks it before it contacts a target."
+      data-alt="The Engagements page with one active practice engagement, its scope and who authorized it.">Engagements</button>
+    <button class="secondary-screen" data-screen="scans" data-image="scans" aria-pressed="false"
+      data-heading="Every scan, site by site"
+      data-caption="Each site has one line with its worst result. Open it to see every scan and what it found. A scan that could not cover everything says so."
+      data-alt="Scans of a practice shop, each with its status and number of findings by severity.">Scans</button>
+    <button class="secondary-screen" data-screen="lab" data-image="learn" aria-pressed="false"
+      data-heading="See how an attack works, then try it"
+      data-caption="Each short lesson shows an attack from start to finish and what would have stopped it. Then you try it yourself on a made-up company that runs only on your PC."
+      data-alt="Learn the attacks, with seven lessons from easy to hard and four tools to play with.">Learn the attacks</button>
   </div>
   <details class="more-screens"><summary>More views</summary><div class="more-options"></div></details>
   </div>
@@ -204,7 +212,7 @@ body.vedette-scrolled > header .brand img{max-height:22px}
     </div>
   </div>
   <button class="preview product-window" aria-label="Enlarge Vedette screenshot" aria-haspopup="dialog">
-    <img src="bcn3.png" width="1916" height="1017" alt="Proxy history with a Socket.IO polling request selected and a 200 OK response containing a challenge completion message." loading="lazy" draggable="false">
+    <img src="shots/fortify-shield.webp" data-picture="fortify-shield" width="2880" height="1526" alt="Fortify with four walls around a site. A cross-site scripting attack is stopped by the Safe output shield." loading="lazy" draggable="false">
   </button>
 </section>
 <dialog id="image-viewer" aria-labelledby="viewer-title">
