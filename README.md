@@ -13,14 +13,14 @@
 
 <p align="center">
   <a href="#inside-vedette">Tour</a> &nbsp;·&nbsp;
-  <a href="#new-in-280">New in 2.8.0</a> &nbsp;·&nbsp;
+  <a href="#new-in-29">New in 2.9</a> &nbsp;·&nbsp;
   <a href="website/Report2.png">Sample report</a> &nbsp;·&nbsp;
   <a href="#plans">Plans</a> &nbsp;·&nbsp;
   <a href="website/EULA.txt">Licence</a>
 </p>
 
 > [!IMPORTANT]
-> **Public downloads are currently unavailable,** including version 2.8.0. You can explore the screenshots and the sample report here without installing Vedette.
+> **Public downloads are currently unavailable.** You can explore the screenshots and the sample report here without installing Vedette.
 
 ## Inside Vedette
 
@@ -30,31 +30,40 @@
 - **Recover.** Before a write test changes a value, Vedette saves the original. It then puts it back and checks the result.
 - **Report.** Give the client a clear report. After the fix, send a retest letter that shows what changed.
 
-<a href="website/pipelines.png"><img src="website/pipelines.png" width="100%" alt="Workbench with a weekly test drawn as connected boxes, from schedule and logins to scans, proof and report"></a>
+<a href="website/shots/fortify-shield.webp"><picture><source media="(prefers-color-scheme: light)" srcset="website/shots/fortify-shield-light.webp"><img src="website/shots/fortify-shield.webp" width="100%" alt="Fortify: a site inside four walls. A cross-site scripting attack is stopped by the Safe output shield."></picture></a>
 
-<p align="center"><sub><strong>Workbench</strong> (Pro and Team). A weekly test as one flow: crawl, scan, prove, compare with the last run, report.</sub></p>
+<p align="center"><sub><strong>Fortify.</strong> Watch an attack get in, then find the shield that stops it. It is a drawing: a stone only turns green after Vedette has checked the real fix.</sub></p>
 
 <table>
   <tr>
-    <td width="50%"><a href="website/proxy2.png"><img src="website/proxy2.png" alt="Proxy with the HTTP history above and the selected request and response below"></a></td>
-    <td width="50%"><a href="website/findings.png"><img src="website/findings.png" alt="Findings listed by severity, each with a review label and a detected or verified label"></a></td>
+    <td width="50%"><a href="website/shots/site-map.webp"><picture><source media="(prefers-color-scheme: light)" srcset="website/shots/site-map-light.webp"><img src="website/shots/site-map.webp" alt="Site map of a practice shop, red where a problem was found and green where pages are tested"></picture></a></td>
+    <td width="50%"><a href="website/shots/proxy.webp"><picture><source media="(prefers-color-scheme: light)" srcset="website/shots/proxy-light.webp"><img src="website/shots/proxy.webp" alt="Proxy with the HTTP history above and the selected request and response below"></picture></a></td>
   </tr>
   <tr>
+    <td align="center"><sub><strong>Site map.</strong> Red has a problem, green is tested.</sub></td>
     <td align="center"><sub><strong>Proxy.</strong> Every request beside its response.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="website/shots/findings.webp"><picture><source media="(prefers-color-scheme: light)" srcset="website/shots/findings-light.webp"><img src="website/shots/findings.webp" alt="An opened finding with what was observed, what was checked and how to fix it"></picture></a></td>
+    <td width="50%"><a href="website/shots/workbench.webp"><picture><source media="(prefers-color-scheme: light)" srcset="website/shots/workbench-light.webp"><img src="website/shots/workbench.webp" alt="Workbench with a weekly test drawn as connected boxes, from schedule and logins to scans, proof and report"></picture></a></td>
+  </tr>
+  <tr>
     <td align="center"><sub><strong>Findings.</strong> Review and proof, tracked separately.</sub></td>
+    <td align="center"><sub><strong>Workbench</strong> (Pro and Team). A weekly test as one flow.</sub></td>
   </tr>
 </table>
 
-<p align="center"><sub>Screenshots show earlier versions and practice sites. Select one to enlarge it.</sub></p>
+<p align="center"><sub>Screenshots show a practice shop, and a few details are newer than the current version. Select one to enlarge it.</sub></p>
 
-## New in 2.8.0
+## New in 2.9
 
-- **A map of the site.** See the pages in your HTTP history from site to folder to page: red has problems, green is tested, gray is not tested yet. Save an area to return to it in one click.
-- **Scout sets up the next step.** Scout suggests what to try from what you have recorded. One click fills in the target, tool and payloads, and you decide when to start.
-- **Scans, site by site.** Each site has one line with its latest run and worst result. While a scan runs, watch the requests Vedette sends and the answers that come back.
-- **Lessons in a terminal.** The Testing Lab plays an attack beside the server’s code and log, first on the weak version, then on the fixed one. Then you type it yourself. The shop is made up, and nothing you type is run or sent.
-- **Snapshots in Recovery.** Copy your Vedette data with one button and go back to it later. Saved map areas are not included.
-- **curl, in and out.** Copy a request as curl, or paste a curl command into Repeater. Vedette reads the command without running it.
+- **Fortify.** Your site stands inside four walls, and each kind of problem a scan found is a stone. See the attack, find the shield that stops it, then follow the steps to fix it for real.
+- **Learn the attacks.** Seven short lessons, easiest first. Each shows an attack from start to finish and what would have stopped it.
+- **Crack a website.** Two made-up shops with 14 goals and hints when you want them. They run only on your PC.
+- **A curl terminal in the Proxy.** Type a curl command and read the answer below it. Every request is checked against your scope first.
+- **Only test through my VPN (optional).** If the VPN drops, tests of internet sites stop, and a scan that was cut off says so.
+- **A site map you can arrange.** Drag folders and pages where you want them, and write notes on them.
+- **Light mode.** One button switches between light and dark, and Vedette remembers your choice.
 
 ## What a client sees
 
@@ -62,9 +71,9 @@
 
 The [sample report](website/Report2.png) covers a fictional practice site. It starts with what to fix first, explains the results in plain language and says what was not tested. Three issues have stored proof. A tool detected the other three, and the report labels them as not proven.
 
-<a href="website/scope2.png"><img src="website/scope2.png" width="100%" alt="Report Studio with document settings on the left and a live preview of three attack paths on the right"></a>
+<a href="website/shots/report.webp"><picture><source media="(prefers-color-scheme: light)" srcset="website/shots/report-light.webp"><img src="website/shots/report.webp" width="100%" alt="Report Studio with document settings on the left and a live preview of the report on the right"></picture></a>
 
-<p align="center"><sub><strong>Report Studio.</strong> Solid lines are proven steps. Dashed lines are possible, not demonstrated.</sub></p>
+<p align="center"><sub><strong>Report Studio.</strong> Document settings beside a live preview.</sub></p>
 
 ## Plans
 
