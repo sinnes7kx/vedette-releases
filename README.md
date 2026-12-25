@@ -30,7 +30,7 @@
 - **Recover.** Before a write test changes a value, Vedette saves the original. It then puts it back and checks the result.
 - **Report.** Give the client a clear report. After the fix, send a retest letter that shows what changed.
 
-<a href="website/shots/fortify-shield.webp"><picture><source media="(prefers-color-scheme: light)" srcset="website/shots/fortify-shield-light.webp"><img src="website/shots/fortify-shield.webp" width="100%" alt="Fortify: a site inside four walls. A cross-site scripting attack is stopped by the Safe output shield."></picture></a>
+<a href="website/shots/fortify-shield-dark.png"><picture><source media="(prefers-color-scheme: light)" srcset="website/shots/fortify-shield-light.png"><img src="website/shots/fortify-shield-dark.png" width="100%" alt="Fortify: a site inside four walls. A backup theft attack is stopped by the Closed door shield."></picture></a>
 
 <p align="center"><sub><strong>Fortify.</strong> Watch an attack get in, then find the shield that stops it. It is a drawing: a stone only turns green after Vedette has checked the real fix.</sub></p>
 

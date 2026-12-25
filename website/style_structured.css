@@ -450,6 +450,12 @@ main {
   object-fit: contain;
 }
 
+/* The Fortify pictures are 16:9: fill the frame from the top instead of leaving bars at the sides. */
+.preview img[data-picture="fortify-shield"] {
+  object-fit: cover;
+  object-position: top;
+}
+
 #tour {
   border-top: 1px solid var(--line);
   padding-top: 55px;
