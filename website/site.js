@@ -49,7 +49,7 @@ const zoomIn = document.querySelector('#zoom-in')
 let current = 0
 
 // Each app picture exists twice: shots/<name>.webp, and shots/<name>-light.webp for the website's light mode.
-const pictureFile = name => 'shots/' + name + (document.documentElement.dataset.theme === 'light' ? '-light' : '') + '.webp' || '.png'
+const pictureFile = name => 'shots/' + name + (document.documentElement.dataset.theme === 'light' ? '-light' : '') + '.png' || '.webp'
 function showPicture(image, name) {
   image.dataset.picture = name
   const file = pictureFile(name)
